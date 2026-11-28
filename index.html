@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan SAS Ganjil Senin - Sakhi</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent: #f59e0b;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 50%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .float-item {
+      position: absolute;
+      font-size: 1.8rem;
+      opacity: 0.6;
+      animation: floatUp 8s infinite ease-in-out;
+    }
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: 0 15px 35px rgba(2, 132, 199, 0.16);
+      overflow: hidden;
+      border: 4px solid #7dd3fc;
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0369a1, #0284c7, #38bdf8);
+      color: white;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .header h1 { margin: 0; font-size: 1.55rem; }
+    .header p { margin: 6px 0 0; font-size: 0.95rem; opacity: 0.95; }
+
+    .content { padding: 26px 24px; }
+
+    .start-screen { text-align: center; }
+
+    .mascot-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.6rem;
+      margin-bottom: 6px;
+      animation: bounceMascot 2s infinite ease-in-out;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+    }
+    @keyframes bounceMascot {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-14px) scale(1.08); }
+      60% { transform: translateY(-6px) scale(0.98); }
+    }
+
+    .wave-hand {
+      display: inline-block;
+      animation: wave 1.6s infinite;
+      transform-origin: 70% 70%;
+    }
+    @keyframes wave {
+      0% { transform: rotate(0deg); }
+      15% { transform: rotate(18deg); }
+      30% { transform: rotate(-10deg); }
+      45% { transform: rotate(16deg); }
+      60% { transform: rotate(-6deg); }
+      75% { transform: rotate(10deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .welcome-card {
+      background: linear-gradient(135deg, #eff6ff, #fefce8);
+      border: 2.5px dashed #38bdf8;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .welcome-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0369a1;
+      margin: 0 0 6px;
+    }
+    .welcome-sub {
+      margin: 0;
+      font-size: 0.96rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .mapel-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 420px;
+      margin: 0 auto 18px;
+      text-align: left;
+    }
+    .mapel-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      transition: 0.15s;
+    }
+    .mapel-option:hover { border-color: #0284c7; background: #f0f9ff; }
+    .mapel-option input { accent-color: #0284c7; transform: scale(1.2); }
+
+    .input-nama {
+      width: 100%;
+      max-width: 320px;
+      padding: 12px 18px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0369a1;
+      border: 2.5px solid #7dd3fc;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      outline: none;
+      background: #f8fafc;
+    }
+    .input-nama:focus { border-color: #f59e0b; background: #fff; }
+
+    .btn {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+    }
+    .btn:hover { transform: translateY(-2px) scale(1.03); }
+
+    .btn-pulse { animation: pulseBtn 2s infinite; }
+    @keyframes pulseBtn {
+      0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(2, 132, 199, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .kategori-tag {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #4ade80);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 1rem;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+      transform: translateX(4px);
+    }
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #14532d;
+      font-weight: 700;
+    }
+    .option-btn.correct .option-letter { background: var(--green); color: white; }
+    .option-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #7f1d1d;
+    }
+    .option-btn.wrong .option-letter { background: var(--red); color: white; }
+
+    .explanation {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fefce8;
+      border: 1.5px solid #fde047;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .nav-footer {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .result-screen { text-align: center; display: none; }
+    .score-circle {
+      width: 135px;
+      height: 135px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e0f2fe, #fefce8);
+      border: 6px solid #0284c7;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 16px;
+      animation: bounceMascot 2.2s infinite ease-in-out;
+    }
+    .score-num { font-size: 2.6rem; font-weight: 800; color: #0369a1; line-height: 1; }
+    .score-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; margin-top: 4px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .stat-box {
+      padding: 14px;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 12px;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="floating-bg">
+  <span class="float-item" style="top: 8%; left: 7%; animation-delay: 0s;">🚀</span>
+  <span class="float-item" style="top: 14%; right: 9%; animation-delay: 1.5s;">⭐</span>
+  <span class="float-item" style="bottom: 14%; left: 10%; animation-delay: 2.5s;">📘</span>
+  <span class="float-item" style="bottom: 12%; right: 8%; animation-delay: 1s;">🏆</span>
+  <span class="float-item" style="top: 50%; left: 4%; animation-delay: 3s;">⚡</span>
+  <span class="float-item" style="top: 48%; right: 4%; animation-delay: 2s;">🎯</span>
+</div>
+
+<div class="container">
+  <div class="header">
+    <h1>Latihan SAS Ganjil • Hari Senin</h1>
+    <p>Senin, 30 November 2026 • Kelas 5 SD (Kurikulum Merdeka)</p>
+  </div>
+
+  <div class="content">
+    <!-- LAYAR AWAL -->
+    <div class="start-screen" id="startScreen">
+      <div class="mascot-box">👦🏻🚀</div>
+
+      <div class="welcome-card">
+        <div class="welcome-title">Halo Jagoan Sakhi! <span class="wave-hand">👋</span></div>
+        <p class="welcome-sub">
+          Siap taklukkan ujian hari <strong>Senin, 30 November 2026</strong>? Pilih materi yang mau Sakhi latih dulu di bawah ini. Setiap sesi akan diacak <strong>20 soal</strong> baru! 💪🔥
+        </p>
+      </div>
+
+      <div class="mapel-selector">
+        <label class="mapel-option">
+          <input type="radio" name="pilihMapel" value="SEMUA" checked />
+          <span>🎯 Gabungan Senin (Agama + Pancasila • 80 Bank Soal)</span>
+        </label>
+        <label class="mapel-option">
+          <input type="radio" name="pilihMapel" value="AGAMA" />
+          <span>🕌 Khusus Pendidikan Agama & Budi Pekerti (40 Soal)</span>
+        </label>
+        <label class="mapel-option">
+          <input type="radio" name="pilihMapel" value="PANCASILA" />
+          <span>🦅 Khusus Pendidikan Pancasila (40 Soal)</span>
+        </label>
+      </div>
+
+      <input type="text" id="namaSiswa" class="input-nama" value="Sakhi" placeholder="Ketik nama kamu..." />
+      <br />
+      <button class="btn btn-pulse" onclick="mulaiKuis()">Gas Mulai, Sakhi! 🚀</button>
+    </div>
+
+    <!-- LAYAR SOAL -->
+    <div id="quizScreen" style="display: none;">
+      <div class="top-bar">
+        <span class="kategori-tag" id="kategoriText">Mata Pelajaran</span>
+        <span id="nomorSoalText">Soal 1 / 20</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="question-text" id="questionText">Pertanyaan</div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="explanation" id="explanationBox"></div>
+
+      <div class="nav-footer">
+        <button class="btn-secondary" onclick="kembaliMenu()">⬅️ Ganti Mapel</button>
+        <button class="btn" id="nextBtn" onclick="soalBerikutnya()" style="display: none;">Soal Berikutnya ➡️</button>
+      </div>
+    </div>
+
+    <!-- LAYAR HASIL -->
+    <div class="result-screen" id="resultScreen">
+      <div style="font-size: 3rem; margin-bottom: 6px;">🏆🔥🎉</div>
+      <h2 id="ucapanSelamat" style="margin-top: 0; color: #0369a1;">Mantap Sakhi!</h2>
+      <div class="score-circle">
+        <span class="score-num" id="nilaiAkhir">100</span>
+        <span class="score-label">NILAI SAKHI</span>
+      </div>
+      <p id="pesanMotivasi" style="color: #475569; font-weight: 600;"></p>
+
+      <div class="stats-grid">
+        <div class="stat-box" style="background: var(--green-bg); color: var(--green);">
+          ✅ Benar: <span id="jumlahBenar">0</span>
+        </div>
+        <div class="stat-box" style="background: var(--red-bg); color: var(--red);">
+          ❌ Salah: <span id="jumlahSalah">0</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-secondary" onclick="kembaliMenu()">Pilih Mapel Lain</button>
+        <button class="btn" onclick="mulaiKuis()">Acak Soal Baru & Ulangi 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">Jadwal SAS Senin, 30 Nov 2026 • Semangat Sakhi Pasti Bisa! 🌟</div>
+</div>
+
+<script>
+  const JUMLAH_SOAL_PER_SESI = 20;
+
+  // =========================================================================
+  // BANK SOAL KHUSUS HARI SENIN (KELAS 5 KURIKULUM MERDEKA 2026/2027)
+  // mapel: "AGAMA" (40 Soal) & mapel: "PANCASILA" (40 Soal)
+  // Jawaban benar diletakkan di indeks 0, otomatis diacak saat tampil!
+  // =========================================================================
+  const daftarSoal = [
+    // =========================================================================
+    // MAPEL 1: PENDIDIKAN AGAMA ISLAM & BUDI PEKERTI KELAS 5 (SEMESTER GANJIL)
+    // =========================================================================
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Surah Al-Ma'un",
+      tanya: "Nama surah Al-Ma'un diambil dari ayat terakhir yang memiliki arti...",
+      pilihan: ["Barang-barang yang berguna", "Nikmat yang banyak", "Pertolongan", "Orang-orang kafir"],
+      jawaban: 0,
+      pembahasan: "Al-Ma'un artinya barang-barang yang berguna. Surah ini terdiri dari 7 ayat dan termasuk golongan surah Makkiyah."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Surah Al-Ma'un",
+      tanya: "Menurut Surah Al-Ma'un, orang yang menghardik anak yatim dan tidak menganjurkan memberi makan orang miskin termasuk golongan...",
+      pilihan: ["Pendusta agama", "Orang yang bertakwa", "Orang yang sabar", "Ahli ibadah"],
+      jawaban: 0,
+      pembahasan: "Ayat 1-3 Surah Al-Ma'un menegaskan bahwa orang yang menghardik anak yatim dan enggan memberi makan fakir miskin adalah pendusta agama."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Surah Al-Ma'un",
+      tanya: "Bunyi ayat ke-4 Surah Al-Ma'un adalah 'Fawailul lil-mushalliin' yang artinya...",
+      pilihan: ["Maka celakalah orang yang salat", "Tahukah kamu orang yang mendustakan agama", "Yang berbuat ria", "Dan enggan memberikan bantuan"],
+      jawaban: 0,
+      pembahasan: "Ayat 4-5 menjelaskan celakalah orang yang salat namun lalai terhadap salatnya (menunda-nunda atau tidak khusyuk)."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Surah Al-Ma'un",
+      tanya: "Perbuatan melakukan ibadah salat atau sedekah hanya karena ingin dipuji manusia disebut...",
+      pilihan: ["Ria", "Ikhlas", "Tawaduk", "Qanaah"],
+      jawaban: 0,
+      pembahasan: "Ria adalah beramal bukan karena Allah Swt., melainkan ingin dilihat dan dipuji orang lain."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Surah Al-Ma'un",
+      tanya: "Sikap yang mencerminkan pengamalan Surah Al-Ma'un dalam kehidupan sehari-hari adalah...",
+      pilihan: ["Menyayangi anak yatim dan berbagi kepada fakir miskin", "Menunda waktu salat demi bermain game", "Memamerkan sedekah di depan teman", "Enggan meminjamkan alat tulis kepada teman"],
+      jawaban: 0,
+      pembahasan: "Surah Al-Ma'un mengajarkan kepedulian sosial terhadap anak yatim, fakir miskin, dan melaksanakan salat tepat waktu dengan ikhlas."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Asmaul Husna",
+      tanya: "Asmaul Husna Al-Qawiyyu memiliki arti bahwa Allah Swt. Maha...",
+      pilihan: ["Kuat", "Berdiri Sendiri", "Mematikan", "Menghidupkan"],
+      jawaban: 0,
+      pembahasan: "Al-Qawiyyu artinya Allah Maha Kuat; kekuatan-Nya tidak terbatas dan tidak ada satu pun makhluk yang mampu menandingi-Nya."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Asmaul Husna",
+      tanya: "Allah Swt. mengurus seluruh alam semesta secara mandiri tanpa membutuhkan bantuan siapa pun karena Allah bersifat...",
+      pilihan: ["Al-Qayyum", "Al-Mumit", "Al-Muhyi", "Al-Ba'its"],
+      jawaban: 0,
+      pembahasan: "Al-Qayyum artinya Allah Maha Berdiri Sendiri dan terus-menerus mengurus makhluk-Nya."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Asmaul Husna",
+      tanya: "Meneladani sifat Allah Al-Qayyum dapat diterapkan siswa di rumah dengan cara...",
+      pilihan: ["Merapikan tempat tidur dan menyiapkan buku pelajaran sendiri", "Selalu menyuruh orang tua mengerjakan PR", "Menunggu dibangunkan berkali-kali", "Bergantung pada teman saat ulangan"],
+      jawaban: 0,
+      pembahasan: "Sikap mandiri tidak merepotkan orang lain merupakan wujud meneladani Asmaul Husna Al-Qayyum."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Asmaul Husna",
+      tanya: "Asmaul Husna Al-Muhyi dan Al-Mumit secara berurutan memiliki arti...",
+      pilihan: ["Maha Menghidupkan dan Maha Mematikan", "Maha Kuat dan Maha Berdiri Sendiri", "Maha Membangkitkan dan Maha Esa", "Maha Pengasih dan Maha Penyayang"],
+      jawaban: 0,
+      pembahasan: "Al-Muhyi berarti Allah Maha Menghidupkan, sedangkan Al-Mumit berarti Allah Maha Mematikan setiap yang bernyawa."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Asmaul Husna",
+      tanya: "Kelak pada hari kiamat, seluruh manusia akan dibangkitkan kembali dari alam kubur oleh Allah Swt. karena Allah bersifat...",
+      pilihan: ["Al-Ba'its", "Al-Qawiyyu", "Al-Qayyum", "Al-Ahad"],
+      jawaban: 0,
+      pembahasan: "Al-Ba'its artinya Allah Maha Membangkitkan manusia dari kubur untuk dimintai pertanggungjawaban amal."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Saling Menghargai",
+      tanya: "Manusia diciptakan Allah Swt. bersuku-suku dan berbangsa-bangsa agar saling...",
+      pilihan: ["Mengenal dan menghargai", "Membanggakan diri", "Mengejek perbedaan", "Bermusuhan"],
+      jawaban: 0,
+      pembahasan: "Sesuai Q.S. Al-Hujurat ayat 13, Allah menciptakan manusia berbangsa-bangsa dan bersuku-suku agar saling mengenal (lita'arafu)."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Saling Menghargai",
+      tanya: "Manusia yang paling mulia di sisi Allah Swt. bukanlah yang paling kaya atau tampan, melainkan orang yang paling...",
+      pilihan: ["Bertakwa", "Populer", "Kuat fisiknya", "Banyak hartanya"],
+      jawaban: 0,
+      pembahasan: "Inna akramakum 'indallahi atqakum — sesungguhnya orang yang paling mulia di sisi Allah ialah yang paling bertakwa."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Saling Menghargai",
+      tanya: "Dalam Islam, manusia memiliki tugas sebagai khalifah di muka bumi yang artinya...",
+      pilihan: ["Pemimpin dan pemelihara kelestarian bumi", "Penguasa yang bebas merusak alam", "Penghuni bumi sementara tanpa tugas", "Pencipta makhluk hidup"],
+      jawaban: 0,
+      pembahasan: "Khalifah fil ardhi berarti manusia diamanahi Allah untuk menjaga, memakmurkan, dan melestarikan bumi."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Saling Menghargai",
+      tanya: "Ketika teman yang berbeda agama sedang beribadah di tempat ibadahnya, sikap toleransi yang benar adalah...",
+      pilihan: ["Menghormati dan menjaga ketenangan di sekitarnya", "Ikut melakukan ritual ibadahnya", "Mengganggu jalannya ibadah mereka", "Mengejek keyakinannya"],
+      jawaban: 0,
+      pembahasan: "Toleransi beragama berarti menghormati hak beribadah umat lain tanpa mencampuradukkan keyakinan (lakum dinukum waliyadin)."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Zakat & Infak",
+      tanya: "Zakat yang wajib dikeluarkan oleh setiap muslim menjelang hari raya Idulfitri berupa makanan pokok disebut...",
+      pilihan: ["Zakat fitrah", "Zakat mal", "Infak", "Sedekah jariyah"],
+      jawaban: 0,
+      pembahasan: "Zakat fitrah wajib ditunaikan pada bulan Ramadan hingga sebelum salat Idulfitri untuk menyucikan jiwa."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Zakat & Infak",
+      tanya: "Besarnya zakat fitrah yang wajib dikeluarkan untuk setiap jiwa adalah sebanyak...",
+      pilihan: ["2,5 kg atau 3,5 liter beras", "1 kg beras", "5 kg gula pasir", "10 kg gandum"],
+      jawaban: 0,
+      pembahasan: "Ukuran zakat fitrah adalah 1 sha' yang setara dengan 2,5 kg atau 3,5 liter makanan pokok (beras)."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Zakat & Infak",
+      tanya: "Zakat yang dikeluarkan dari harta kekayaan (seperti emas, hasil panen, atau perniagaan) yang telah mencapai nisab dan haul disebut...",
+      pilihan: ["Zakat mal", "Zakat fitrah", "Hadiah", "Wakaf"],
+      jawaban: 0,
+      pembahasan: "Zakat mal (zakat harta) bertujuan membersihkan harta yang telah memenuhi batas minimal (nisab) dan waktu 1 tahun (haul)."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Zakat & Infak",
+      tanya: "Orang yang berhak menerima zakat disebut...",
+      pilihan: ["Mustahik", "Muzaki", "Amil", "Mualaf"],
+      jawaban: 0,
+      pembahasan: "Mustahik adalah 8 golongan penerima zakat, sedangkan Muzaki adalah orang yang wajib membayar zakat."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Zakat & Infak",
+      tanya: "Orang yang tugasnya mengumpulkan dan membagikan harta zakat kepada yang berhak disebut...",
+      pilihan: ["Amil zakat", "Muzaki", "Gharim", "Ibnu sabil"],
+      jawaban: 0,
+      pembahasan: "Amil adalah panitia resmi yang mengelola pengumpulan dan pendistribusian zakat."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Zakat & Infak",
+      tanya: "Pemberian sesuatu yang bersifat materi maupun nonmateri (seperti senyuman dan tenaga) secara sukarela tanpa batas waktu disebut...",
+      pilihan: ["Sedekah", "Zakat fitrah", "Pajak", "Utang"],
+      jawaban: 0,
+      pembahasan: "Sedekah cakupannya sangat luas, meliputi bantuan harta, tenaga, ilmu, hingga senyuman tulus."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Fathu Makkah",
+      tanya: "Peristiwa dibebaskannya kota Makkah oleh Rasulullah saw. bersama kaum muslimin tanpa pertumpahan darah dikenal dengan nama...",
+      pilihan: ["Fathu Makkah", "Haji Wada", "Perang Badar", "Isra Mikraj"],
+      jawaban: 0,
+      pembahasan: "Fathu Makkah terjadi pada bulan Ramadan tahun 8 Hijriah secara damai."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Fathu Makkah",
+      tanya: "Penyebab utama terjadinya peristiwa Fathu Makkah adalah...",
+      pilihan: ["Kaum kafir Quraisy melanggar isi Perjanjian Hudaibiyah", "Kaum muslimin ingin balas dendam", "Penduduk Makkah meminta diserang", "Kota Makkah mengalami kekeringan"],
+      jawaban: 0,
+      pembahasan: "Kafir Quraisy membantu Bani Bakr menyerang Bani Khuza'ah yang bersekutu dengan kaum muslimin sehingga melanggar Perjanjian Hudaibiyah."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Fathu Makkah",
+      tanya: "Sikap mulia Rasulullah saw. terhadap penduduk Makkah saat peristiwa Fathu Makkah adalah...",
+      pilihan: ["Memaafkan kesalahan mereka dan memberi jaminan keamanan", "Menghukum seluruh penduduk Makkah", "Merampas harta benda penduduk Makkah", "Mengusir semua warga dari kota Makkah"],
+      jawaban: 0,
+      pembahasan: "Rasulullah saw. menunjukkan sifat pemaaf yang luar biasa sehingga penduduk Makkah berbondong-bondong masuk Islam."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Haji Wada",
+      tanya: "Ibadah haji terakhir yang dilaksanakan oleh Rasulullah saw. sebelum wafat disebut...",
+      pilihan: ["Haji Wada", "Haji Ifrad", "Umrah Ramadan", "Fathu Makkah"],
+      jawaban: 0,
+      pembahasan: "Haji Wada (Haji Perpisahan) dilaksanakan pada tahun 10 Hijriah."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Haji Wada",
+      tanya: "Surah terakhir yang turun kepada Nabi Muhammad saw. saat melaksanakan Haji Wada di Padang Arafah adalah...",
+      pilihan: ["Q.S. Al-Ma'idah ayat 3", "Q.S. Al-Alaq ayat 1-5", "Q.S. Al-Fatihah", "Q.S. An-Nasr"],
+      jawaban: 0,
+      pembahasan: "Q.S. Al-Ma'idah ayat 3 menegaskan bahwa agama Islam telah disempurnakan oleh Allah Swt."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Surah Al-Ma'un",
+      tanya: "Jumlah ayat dalam Surah Al-Ma'un adalah...",
+      pilihan: ["7 ayat", "5 ayat", "6 ayat", "8 ayat"],
+      jawaban: 0,
+      pembahasan: "Surah Al-Ma'un terdiri dari 7 ayat dan berada pada urutan surah ke-107 dalam Al-Qur'an."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Surah Al-Ma'un",
+      tanya: "Hukum bacaan nun sukun atau tanwin bertemu dengan huruf 'mim' pada lafaz 'fawailul lil-mushalliin' (tanwin bertemu lam) adalah...",
+      pilihan: ["Idgam bilagunnah", "Idgam bigunnah", "Izhar halqi", "Ikhfa haqiqi"],
+      jawaban: 0,
+      pembahasan: "Tanwin bertemu huruf lam (ل) atau ra (ر) dibaca melebur tanpa dengung (idgam bilagunnah)."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Asmaul Husna",
+      tanya: "Ketika mengalami kegagalan dalam lomba, seorang muslim tetap bangkit dan berusaha lagi karena meyakini Allah bersifat Al-Qawiyyu yang memberi...",
+      pilihan: ["Kekuatan dan pertolongan", "Kelemahan", "Rasa malas", "Keputusasaan"],
+      jawaban: 0,
+      pembahasan: "Meyakini Al-Qawiyyu membuat kita memohon kekuatan hanya kepada Allah dan tidak mudah menyerah."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Saling Menghargai",
+      tanya: "Contoh sikap menjaga kelestarian alam sebagai khalifah di bumi adalah...",
+      pilihan: ["Membuang sampah pada tempatnya dan menanam pohon", "Menebang pohon di hutan secara liar", "Membuang limbah plastik ke sungai", "Membakar sampah plastik sembarangan"],
+      jawaban: 0,
+      pembahasan: "Menjaga kebersihan dan menanam pohon adalah wujud tanggung jawab manusia merawat bumi ciptaan Allah."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Zakat & Infak",
+      tanya: "Manfaat utama menunaikan zakat bagi orang yang mampu (muzaki) adalah...",
+      pilihan: ["Membersihkan harta dan menghilangkan sifat kikir", "Membuat harta menjadi habis", "Menambah kesombongan diri", "Mengurangi rezeki dari Allah"],
+      jawaban: 0,
+      pembahasan: "Zakat menyucikan harta dan jiwa dari sifat tamak serta menumbuhkan empati kepada sesama."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Zakat & Infak",
+      tanya: "Musafir yang kehabisan bekal dalam perjalanan untuk kebaikan berhak menerima zakat dan termasuk golongan...",
+      pilihan: ["Ibnu sabil", "Gharim", "Mualaf", "Riqab"],
+      jawaban: 0,
+      pembahasan: "Ibnu sabil adalah orang yang sedang dalam perjalanan jauh (bukan maksiat) dan kehabisan bekal."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Zakat & Infak",
+      tanya: "Orang yang baru masuk Islam dan masih lemah imannya sehingga berhak menerima zakat disebut...",
+      pilihan: ["Mualaf", "Fakir", "Miskin", "Amil"],
+      jawaban: 0,
+      pembahasan: "Mualaf adalah orang yang baru memeluk agama Islam dan perlu dikuatkan hatinya."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Fathu Makkah",
+      tanya: "Saat memasuki kota Makkah dalam peristiwa Fathu Makkah, Rasulullah saw. membersihkan Ka'bah dari...",
+      pilihan: ["360 berhala yang ada di sekeliling Ka'bah", "Harta milik pedagang", "Batu Hajar Aswad", "Pintu Ka'bah"],
+      jawaban: 0,
+      pembahasan: "Rasulullah saw. membersihkan sekitar 360 berhala di sekitar Ka'bah agar kembali menjadi tempat ibadah tauhid."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Fathu Makkah",
+      tanya: "Sahabat Nabi yang diperintahkan mengumandangkan azan pertama kali di atas atap Ka'bah saat Fathu Makkah adalah...",
+      pilihan: ["Bilal bin Rabah", "Abu Bakar Ash-Shiddiq", "Umar bin Khattab", "Ali bin Abi Thalib"],
+      jawaban: 0,
+      pembahasan: "Bilal bin Rabah mengumandangkan azan dengan suara merdu di atas Ka'bah setelah Makkah dibebaskan."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Haji Wada",
+      tanya: "Pesan penting Rasulullah saw. dalam khotbah Haji Wada tentang kedudukan manusia adalah...",
+      pilihan: ["Semua manusia setara, yang membedakan hanyalah ketakwaannya", "Bangsa Arab lebih mulia dari bangsa lain", "Orang kaya lebih tinggi derajatnya", "Harta benda adalah segalanya"],
+      jawaban: 0,
+      pembahasan: "Dalam khotbah Haji Wada, Nabi menegaskan tidak ada kelebihan orang Arab atas non-Arab kecuali karena takwanya."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Haji Wada",
+      tanya: "Dua pedoman hidup yang diwariskan Rasulullah saw. saat Haji Wada agar umat Islam tidak tersesat selamanya adalah...",
+      pilihan: ["Al-Qur'an dan Hadis (Sunnah)", "Harta dan jabatan", "Istana dan pasukan", "Buku sejarah dan syair"],
+      jawaban: 0,
+      pembahasan: "Nabi bersabda telah meninggalkan dua perkara yang jika dipegang teguh tidak akan tersesat: Kitabullah (Al-Qur'an) dan Sunnah Rasul-Nya."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Surah Al-Ma'un",
+      tanya: "Lafaz 'alladziina hum yuraa-uun' dalam Surah Al-Ma'un ayat 6 menjelaskan tentang orang yang...",
+      pilihan: ["Berbuat ria (ingin dipuji)", "Rajin bersedekah", "Menyantuni anak yatim", "Menjaga salatnya"],
+      jawaban: 0,
+      pembahasan: "Ayat ke-6 Surah Al-Ma'un mencela orang-orang yang berbuat ria dalam beramal."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Asmaul Husna",
+      tanya: "Setiap makhluk yang bernyawa pasti akan mengalami kematian. Hal ini membuktikan bahwa Allah memiliki sifat...",
+      pilihan: ["Al-Mumit", "Al-Muhyi", "Al-Qayyum", "Al-Qawiyyu"],
+      jawaban: 0,
+      pembahasan: "Al-Mumit artinya Allah Maha Mematikan setiap makhluk apabila ajalnya telah tiba."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Saling Menghargai",
+      tanya: "Ketika berdiskusi kelompok di kelas, terdapat perbedaan pendapat antar teman. Sikap terpuji yang harus dilakukan adalah...",
+      pilihan: ["Mendengarkan pendapat teman dan bermusyawarah dengan baik", "Memaksakan pendapat sendiri harus diterima", "Marah dan meninggalkan kelompok", "Mengejek usulan teman"],
+      jawaban: 0,
+      pembahasan: "Menghargai pendapat orang lain adalah akhlak terpuji yang menciptakan kerukunan."
+    },
+    {
+      mapel: "AGAMA",
+      kategori: "🕌 Agama & Budi Pekerti • Zakat & Infak",
+      tanya: "Pemberian harta untuk kepentingan umum (seperti tanah untuk masjid atau sekolah) yang pahalanya terus mengalir meskipun pewakaf sudah meninggal disebut...",
+      pilihan: ["Wakaf", "Zakat fitrah", "Fidyah", "Kafarat"],
+      jawaban: 0,
+      pembahasan: "Wakaf merupakan amal jariyah yang pahalanya terus mengalir selama benda wakaf tersebut dimanfaatkan."
+    },
+
+    // =========================================================================
+    // MAPEL 2: PENDIDIKAN PANCASILA KELAS 5 (SEMESTER GANJIL)
+    // =========================================================================
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Sejarah Kelahiran Pancasila",
+      tanya: "Badan yang dibentuk untuk menyelidiki persiapan kemerdekaan Indonesia dan merumuskan dasar negara adalah...",
+      pilihan: ["BPUPKI (Dokuritsu Junbi Cosakai)", "PPKI", "BKR", "KNIP"],
+      jawaban: 0,
+      pembahasan: "BPUPKI dibentuk pada 29 April 1945 dan mengadakan sidang pertama membahas dasar negara."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Sejarah Kelahiran Pancasila",
+      tanya: "Tiga tokoh nasional yang menyampaikan usulan rumusan dasar negara pada sidang pertama BPUPKI adalah...",
+      pilihan: [
+        "Moh. Yamin, Prof. Dr. Soepomo, dan Ir. Soekarno",
+        "Ir. Soekarno, Moh. Hatta, dan Ahmad Soebardjo",
+        "Ki Hajar Dewantara, Moh. Yamin, dan Dr. Radjiman",
+        "Jenderal Soedirman, Bung Tomo, dan Ir. Soekarno"
+      ],
+      jawaban: 0,
+      pembahasan: "Ketiga tokoh tersebut berpidato mengusulkan dasar negara pada tanggal 29 Mei, 31 Mei, dan 1 Juni 1945."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Sejarah Kelahiran Pancasila",
+      tanya: "Tokoh yang pertama kali memperkenalkan istilah 'Pancasila' pada pidatonya tanggal 1 Juni 1945 adalah...",
+      pilihan: ["Ir. Soekarno", "Moh. Yamin", "Prof. Dr. Soepomo", "Drs. Moh. Hatta"],
+      jawaban: 0,
+      pembahasan: "Ir. Soekarno menyampaikan pidato tentang lima dasar negara yang dinamai Pancasila pada 1 Juni 1945."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Sejarah Kelahiran Pancasila",
+      tanya: "Panitia kecil beranggotakan 9 orang yang berhasil merumuskan Piagam Jakarta (Jakarta Charter) pada 22 Juni 1945 disebut...",
+      pilihan: ["Panitia Sembilan", "Panitia Delapan", "PPKI", "TKR"],
+      jawaban: 0,
+      pembahasan: "Panitia Sembilan diketuai oleh Ir. Soekarno dan menghasilkan naskah Piagam Jakarta."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Sejarah Kelahiran Pancasila",
+      tanya: "Perubahan sila pertama pada Piagam Jakarta menjadi 'Ketuhanan Yang Maha Esa' disepakati pada 18 Agustus 1945 demi menjaga...",
+      pilihan: ["Persatuan dan keutuhan bangsa Indonesia", "Keuntungan kelompok tertentu", "Hubungan dengan penjajah", "Keinginan negara lain"],
+      jawaban: 0,
+      pembahasan: "Para pendiri bangsa mengutamakan persatuan nasional dengan menyepakati rumusan sila pertama menjadi Ketuhanan Yang Maha Esa."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Sejarah Kelahiran Pancasila",
+      tanya: "Rumusan Pancasila yang sah dan resmi tercantum di dalam...",
+      pilihan: ["Pembukaan UUD NRI Tahun 1945 alinea keempat", "Batang Tubuh UUD 1945 pasal 1", "Teks Proklamasi Kemerdekaan", "Sumpah Pemuda 1928"],
+      jawaban: 0,
+      pembahasan: "Rumusan sah Pancasila terdapat pada alinea ke-4 Pembukaan UUD NRI Tahun 1945."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Nilai-Nilai Pancasila",
+      tanya: "Kelima sila dalam Pancasila merupakan satu kesatuan yang utuh dan tidak dapat dipisahkan karena...",
+      pilihan: ["Saling menjiwai dan melengkapi satu sama lain", "Setiap sila berdiri sendiri tanpa hubungan", "Hanya sila pertama yang paling penting", "Sila kelima tidak berkaitan dengan sila lainnya"],
+      jawaban: 0,
+      pembahasan: "Sila ke-1 menjiwai sila ke-2 sampai ke-5, sehingga seluruh sila saling berkaitan erat."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Nilai-Nilai Pancasila",
+      tanya: "Pancasila berperan sebagai pandangan hidup bangsa Indonesia yang berarti...",
+      pilihan: ["Pedoman dan petunjuk arah dalam bersikap dan bertingkah laku sehari-hari", "Hiasan dinding di ruang kelas", "Hafalan saat upacara bendera saja", "Peraturan khusus bagi pejabat negara"],
+      jawaban: 0,
+      pembahasan: "Sebagai pandangan hidup (way of life), Pancasila menjadi pedoman perilaku seluruh rakyat Indonesia."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Nilai-Nilai Pancasila",
+      tanya: "Menghormati teman yang sedang menjalankan ibadah sesuai agamanya dan tidak memaksakan agama kepada orang lain merupakan pengamalan sila ke-...",
+      pilihan: ["Satu", "Dua", "Tiga", "Empat"],
+      jawaban: 0,
+      pembahasan: "Kebebasan beragama dan toleransi antarumat beragama adalah nilai utama sila pertama Pancasila."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Nilai-Nilai Pancasila",
+      tanya: "Mengakui persamaan derajat, hak, dan kewajiban asasi setiap manusia tanpa membeda-bedakan suku atau keturunan adalah nilai sila ke-...",
+      pilihan: ["Dua", "Satu", "Tiga", "Lima"],
+      jawaban: 0,
+      pembahasan: "Sila kedua (Kemanusiaan yang adil dan beradab) menjunjung tinggi martabat dan persamaan derajat manusia."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Nilai-Nilai Pancasila",
+      tanya: "Bangga memakai produk buatan dalam negeri dan melestarikan budaya daerah merupakan wujud pengamalan sila ke-...",
+      pilihan: ["Tiga", "Satu", "Dua", "Empat"],
+      jawaban: 0,
+      pembahasan: "Cinta tanah air dan bangga terhadap bangsa Indonesia merupakan pengamalan sila ketiga (Persatuan Indonesia)."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Nilai-Nilai Pancasila",
+      tanya: "Mengutamakan musyawarah untuk mufakat dalam mengambil keputusan bersama dan menghargai pendapat orang lain adalah nilai sila ke-...",
+      pilihan: ["Empat", "Dua", "Tiga", "Lima"],
+      jawaban: 0,
+      pembahasan: "Demokrasi permusyawaratan dan menghargai pendapat orang lain merupakan inti sila keempat."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Nilai-Nilai Pancasila",
+      tanya: "Suka bekerja keras, hidup hemat, tidak bergaya hidup mewah, dan menghargai hasil karya orang lain sesuai dengan sila ke-...",
+      pilihan: ["Lima", "Satu", "Tiga", "Empat"],
+      jawaban: 0,
+      pembahasan: "Keadilan sosial, kerja keras, sikap hemat, dan menghargai karya orang lain merupakan nilai sila kelima."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Nilai-Nilai Pancasila",
+      tanya: "Tradisi gotong royong membersihkan saluran air di lingkungan masyarakat mencerminkan semangat kekeluargaan sesuai Pancasila sila ke-...",
+      pilihan: ["Tiga dan Lima", "Satu saja", "Dua saja", "Empat saja"],
+      jawaban: 0,
+      pembahasan: "Gotong royong memperkuat persatuan (sila ke-3) sekaligus mewujudkan kesejahteraan bersama (sila ke-5)."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Norma dalam Kehidupan",
+      tanya: "Aturan atau ketentuan yang mengikat warga kelompok dalam masyarakat dan menjadi panduan tingkah laku disebut...",
+      pilihan: ["Norma", "Kebebasan", "Hadiah", "Hobi"],
+      jawaban: 0,
+      pembahasan: "Norma adalah kaidah atau aturan yang mengatur perilaku manusia dalam kehidupan bermasyarakat."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Norma dalam Kehidupan",
+      tanya: "Norma yang bersumber dari Tuhan Yang Maha Esa melalui kitab suci dan memiliki sanksi berupa dosa adalah...",
+      pilihan: ["Norma agama", "Norma kesusilaan", "Norma kesopanan", "Norma hukum"],
+      jawaban: 0,
+      pembahasan: "Norma agama berasal dari wahyu Tuhan yang berisi perintah dan larangan bagi umat-Nya."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Norma dalam Kehidupan",
+      tanya: "Norma yang bersumber dari hati nurani manusia tentang baik dan buruk, yang sanksinya berupa rasa menyesal atau bersalah adalah...",
+      pilihan: ["Norma kesusilaan", "Norma hukum", "Norma kesopanan", "Norma agama"],
+      jawaban: 0,
+      pembahasan: "Norma kesusilaan berasal dari bisikan hati nurani (contoh: berkata jujur, tidak mencontek)."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Norma dalam Kehidupan",
+      tanya: "Norma yang bersumber dari pergaulan dan kebiasaan masyarakat setempat (seperti mencium tangan orang tua dan bertutur kata halus) adalah...",
+      pilihan: ["Norma kesopanan", "Norma hukum", "Norma agama", "Norma kesusilaan"],
+      jawaban: 0,
+      pembahasan: "Norma kesopanan mengatur tata krama pergaulan dan sanksinya berupa celaan atau teguran masyarakat."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Norma dalam Kehidupan",
+      tanya: "Norma yang dibuat oleh lembaga negara yang berwenang dan memiliki sanksi paling tegas serta memaksa (seperti denda atau penjara) adalah...",
+      pilihan: ["Norma hukum", "Norma kesopanan", "Norma kesusilaan", "Norma adat"],
+      jawaban: 0,
+      pembahasan: "Norma hukum bersifat tertulis, memaksa, dan memiliki sanksi tegas dari aparat penegak hukum."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Norma dalam Kehidupan",
+      tanya: "Pengendara sepeda motor wajib memakai helm standar SNI dan memiliki SIM. Aturan tersebut merupakan contoh...",
+      pilihan: ["Norma hukum", "Norma agama", "Norma kesopanan", "Norma kesusilaan"],
+      jawaban: 0,
+      pembahasan: "Aturan lalu lintas diatur dalam undang-undang negara sehingga termasuk norma hukum."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Norma dalam Kehidupan",
+      tanya: "Seorang siswa tidak mencontek saat ulangan meskipun tidak diawasi guru karena merasa bersalah jika berbuat curang. Ia telah menaati...",
+      pilihan: ["Norma kesusilaan", "Norma hukum", "Norma kesopanan", "Norma lalu lintas"],
+      jawaban: 0,
+      pembahasan: "Kejujuran yang lahir dari suara hati nurani merupakan wujud pelaksanaan norma kesusilaan."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Norma dalam Kehidupan",
+      tanya: "Berjalan membungkukkan badan dan mengucapkan 'permisi' saat melewati orang yang lebih tua merupakan penerapan...",
+      pilihan: ["Norma kesopanan", "Norma hukum", "Norma negara", "Norma tertulis"],
+      jawaban: 0,
+      pembahasan: "Tata krama menghormati orang yang lebih tua dalam pergaulan termasuk norma kesopanan."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Hak dan Kewajiban",
+      tanya: "Segala sesuatu yang harus kita laksanakan dengan penuh tanggung jawab disebut...",
+      pilihan: ["Kewajiban", "Hak", "Hadiah", "Keinginan"],
+      jawaban: 0,
+      pembahasan: "Kewajiban adalah sesuatu yang wajib dikerjakan sebelum atau seimbang dengan menuntut hak."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Hak dan Kewajiban",
+      tanya: "Segala sesuatu yang mutlak menjadi milik kita dan penggunaannya tergantung pada kita sendiri disebut...",
+      pilihan: ["Hak", "Kewajiban", "Tanggung jawab", "Sanksi"],
+      jawaban: 0,
+      pembahasan: "Hak adalah kuasa atau wewenang yang diterima seseorang sesuai aturan yang berlaku."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Hak dan Kewajiban",
+      tanya: "Pelaksanaan hak dan kewajiban dalam kehidupan sehari-hari harus dilakukan secara...",
+      pilihan: ["Seimbang (mendahulukan kewajiban sebelum menuntut hak)", "Menuntut hak sebanyak-banyaknya tanpa kewajiban", "Melupakan hak orang lain", "Mengabaikan kewajiban di sekolah"],
+      jawaban: 0,
+      pembahasan: "Hak dan kewajiban harus berjalan seimbang agar tercipta ketertiban dan keadilan."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Hak dan Kewajiban",
+      tanya: "Berikut ini yang merupakan hak seorang anak di lingkungan rumah adalah...",
+      pilihan: ["Mendapatkan kasih sayang, perlindungan, dan pendidikan dari orang tua", "Membantu membersihkan kamar tidur", "Menghormati ayah dan ibu", "Mematuhi nasihat orang tua"],
+      jawaban: 0,
+      pembahasan: "Mendapat kasih sayang dan bimbingan adalah hak anak, sedangkan membantu dan menghormati orang tua adalah kewajiban."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Hak dan Kewajiban",
+      tanya: "Contoh kewajiban seorang siswa di lingkungan sekolah adalah...",
+      pilihan: ["Mematuhi tata tertib sekolah dan menghormati guru", "Mendapatkan nilai ulangan yang adil", "Menggunakan fasilitas perpustakaan sekolah", "Mendapat bimbingan belajar dari guru"],
+      jawaban: 0,
+      pembahasan: "Menaati tata tertib dan menghormati guru merupakan kewajiban utama peserta didik di sekolah."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Hak dan Kewajiban",
+      tanya: "Setiap warga negara berhak menikmati lingkungan yang bersih dan sehat. Oleh karena itu, kewajiban kita adalah...",
+      pilihan: ["Menjaga kebersihan dan tidak membuang sampah sembarangan", "Membuang sampah ke selokan saat hujan", "Menebang pohon di taman kota", "Membiarkan sampah menumpuk di jalan"],
+      jawaban: 0,
+      pembahasan: "Hak atas lingkungan bersih hanya terwujud jika warga melaksanakan kewajiban menjaga kebersihan."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Musyawarah",
+      tanya: "Pembahasan bersama untuk menyelesaikan masalah dan mencapai keputusan bersama disebut...",
+      pilihan: ["Musyawarah", "Debat kusir", "Pertengkaran", "Kampanye"],
+      jawaban: 0,
+      pembahasan: "Musyawarah merupakan ciri khas demokrasi Pancasila untuk mencapai mufakat."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Musyawarah",
+      tanya: "Apabila dalam musyawarah tidak tercapai kata mufakat setelah berdiskusi, cara pengambilan keputusan berikutnya adalah...",
+      pilihan: ["Pemungutan suara terbanyak (voting)", "Membubarkan rapat dengan marah", "Menyerahkan keputusan kepada yang paling kuat", "Menunda keputusan selamanya"],
+      jawaban: 0,
+      pembahasan: "Jika mufakat sulit dicapai, keputusan diambil melalui suara terbanyak (voting) yang hasilnya tetap ditaati bersama."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Musyawarah",
+      tanya: "Sikap yang harus dihindari saat mengikuti musyawarah di kelas adalah...",
+      pilihan: ["Memotong pembicaraan teman dan memaksakan kehendak", "Mengacungkan tangan sebelum berbicara", "Menerima hasil keputusan dengan lapang dada", "Menghargai pendapat teman yang berbeda"],
+      jawaban: 0,
+      pembahasan: "Memotong pembicaraan dan memaksakan kehendak merusak suasana musyawarah."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Sejarah Kelahiran Pancasila",
+      tanya: "Ketua BPUPKI yang memimpin jalannya sidang perumusan dasar negara adalah...",
+      pilihan: ["Dr. K.R.T. Radjiman Wedyodiningrat", "Ir. Soekarno", "Drs. Moh. Hatta", "Mr. Ahmad Soebardjo"],
+      jawaban: 0,
+      pembahasan: "Dr. K.R.T. Radjiman Wedyodiningrat menjabat sebagai Ketua BPUPKI."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Sejarah Kelahiran Pancasila",
+      tanya: "Sikap keteladanan para tokoh perumus Pancasila yang patut kita tiru di sekolah adalah...",
+      pilihan: ["Mengutamakan persatuan dan rela berkorban demi kepentingan bersama", "Mementingkan kelompok sendiri", "Tidak mau menerima saran dari orang lain", "Mudah menyerah saat menghadapi kesulitan"],
+      jawaban: 0,
+      pembahasan: "Para pendiri bangsa menunjukkan semangat persatuan, musyawarah, dan jiwa besar demi bangsa Indonesia."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Nilai-Nilai Pancasila",
+      tanya: "Menjenguk teman yang sakit dan menyisihkan uang saku untuk membantu korban bencana alam mencerminkan nilai...",
+      pilihan: ["Kemanusiaan (Sila ke-2)", "Ketuhanan (Sila ke-1)", "Kerakyatan (Sila ke-4)", "Keadilan (Sila ke-5)"],
+      jawaban: 0,
+      pembahasan: "Rasa empati, kasih sayang, dan menolong sesama manusia merupakan inti nilai kemanusiaan pada sila ke-2."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Nilai-Nilai Pancasila",
+      tanya: "Tidak bersikap boros dan menghargai hasil karya teman di kelas merupakan pengamalan sila ke-...",
+      pilihan: ["Lima", "Satu", "Dua", "Tiga"],
+      jawaban: 0,
+      pembahasan: "Sila kelima mengajarkan pola hidup sederhana, tidak boros, dan menghormati karya orang lain."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Norma dalam Kehidupan",
+      tanya: "Manfaat utama adanya norma dalam kehidupan bermasyarakat adalah...",
+      pilihan: ["Menciptakan ketertiban, keamanan, dan keharmonisan", "Membatasi kreativitas masyarakat", "Membuat masyarakat takut keluar rumah", "Menambah pekerjaan aparat keamanan"],
+      jawaban: 0,
+      pembahasan: "Norma menjadi pedoman perilaku agar kehidupan bersama berjalan tertib, aman, dan damai."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Norma dalam Kehidupan",
+      tanya: "Sanksi bagi seseorang yang melanggar norma kesopanan di lingkungan masyarakat adalah...",
+      pilihan: ["Dicela, ditegur, atau dikucilkan oleh masyarakat", "Dipenjara oleh pengadilan", "Didenda uang oleh polisi", "Mendapat hadiah"],
+      jawaban: 0,
+      pembahasan: "Pelanggaran norma kesopanan mendapat sanksi sosial berupa teguran, rasa malu, atau celaan dari masyarakat."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Hak dan Kewajiban",
+      tanya: "Hak seorang siswa di kelas setelah mengerjakan tugas dan mematuhi aturan sekolah adalah...",
+      pilihan: ["Mendapatkan penilaian dan pembelajaran dari guru", "Membersihkan papan tulis", "Datang tepat waktu ke sekolah", "Memakai seragam rapi"],
+      jawaban: 0,
+      pembahasan: "Mendapat ilmu dan penilaian objektif dari guru adalah hak setiap peserta didik."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Musyawarah",
+      tanya: "Contoh penerapan musyawarah di lingkungan keluarga adalah...",
+      pilihan: ["Berdiskusi menentukan pembagian tugas membersihkan rumah", "Menonton TV sendirian di ruang keluarga", "Meminta uang jajan kepada kakak", "Tidur siang di kamar masing-masing"],
+      jawaban: 0,
+      pembahasan: "Membagi tugas rumah tangga melalui diskusi bersama melibatkan seluruh anggota keluarga secara adil."
+    },
+    {
+      mapel: "PANCASILA",
+      kategori: "🦅 Pendidikan Pancasila • Nilai-Nilai Pancasila",
+      tanya: "Semboyan 'Bhinneka Tunggal Ika' yang tertulis pada lambang Garuda Pancasila mengajarkan kita untuk...",
+      pilihan: ["Tetap bersatu padu meskipun berbeda suku, agama, dan budaya", "Menyamakan seluruh budaya daerah", "Hanya bergaul dengan teman satu daerah", "Melupakan bahasa daerah masing-masing"],
+      jawaban: 0,
+      pembahasan: "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua."
+    }
+  ];
+
+  // =========================================================================
+  // LOGIKA PROGRAM KUIS & PENGACAKAN OTOMATIS
+  // =========================================================================
+  let soalSesiIni = [];
+  let indexSekarang = 0;
+  let skorBenar = 0;
+  let nama = "Sakhi";
+
+  function acakArray(arr) {
+    const salinan = [...arr];
+    for (let i = salinan.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+    }
+    return salinan;
+  }
+
+  function mulaiKuis() {
+    const input = document.getElementById("namaSiswa").value.trim();
+    nama = input ? input : "Sakhi";
+    indexSekarang = 0;
+    skorBenar = 0;
+
+    // Cek pilihan mata pelajaran
+    const pilihanRadio = document.querySelector('input[name="pilihMapel"]:checked');
+    const filterMapel = pilihanRadio ? pilihanRadio.value : "SEMUA";
+
+    let bankTerpilih = daftarSoal;
+    if (filterMapel !== "SEMUA") {
+      bankTerpilih = daftarSoal.filter(function(s) {
+        return s.mapel === filterMapel;
+      });
+    }
+
+    // Acak soal dan ambil 20 soal
+    const semuaTeracak = acakArray(bankTerpilih).slice(0, JUMLAH_SOAL_PER_SESI);
+
+    // Acak pilihan A, B, C, D tiap soal
+    soalSesiIni = semuaTeracak.map(function(item) {
+      const teksJawabanBenar = item.pilihan[item.jawaban];
+      const pilihanTeracak = acakArray(item.pilihan);
+      const indexJawabanBaru = pilihanTeracak.indexOf(teksJawabanBenar);
+
+      return {
+        kategori: item.kategori,
+        tanya: item.tanya,
+        pilihan: pilihanTeracak,
+        jawaban: indexJawabanBaru,
+        pembahasan: item.pembahasan
+      };
+    });
+
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "none";
+    document.getElementById("quizScreen").style.display = "block";
+    tampilkanSoal();
+  }
+
+  function tampilkanSoal() {
+    const soal = soalSesiIni[indexSekarang];
+    const total = soalSesiIni.length;
+
+    document.getElementById("kategoriText").innerText = soal.kategori;
+    document.getElementById("nomorSoalText").innerText = "Soal " + (indexSekarang + 1) + " / " + total;
+    document.getElementById("progressBar").style.width = ((indexSekarang / total) * 100) + "%";
+    document.getElementById("questionText").innerText = (indexSekarang + 1) + ". " + soal.tanya;
+
+    const container = document.getElementById("optionsContainer");
+    container.innerHTML = "";
+    const huruf = ["A", "B", "C", "D"];
+
+    soal.pilihan.forEach(function(teks, idx) {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.innerHTML = '<span class="option-letter">' + huruf[idx] + '</span> <span>' + teks + '</span>';
+      btn.onclick = function() { pilihJawaban(idx, btn); };
+      container.appendChild(btn);
+    });
+
+    document.getElementById("explanationBox").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+  }
+
+  function pilihJawaban(pilihanUser, tombolDipilih) {
+    const soal = soalSesiIni[indexSekarang];
+    const semuaTombol = document.querySelectorAll(".option-btn");
+
+    semuaTombol.forEach(function(b) { b.disabled = true; });
+
+    if (pilihanUser === soal.jawaban) {
+      tombolDipilih.classList.add("correct");
+      skorBenar++;
+    } else {
+      tombolDipilih.classList.add("wrong");
+      semuaTombol[soal.jawaban].classList.add("correct");
+    }
+
+    const expBox = document.getElementById("explanationBox");
+    expBox.innerHTML = "<strong>💡 Pembahasan:</strong> " + soal.pembahasan;
+    expBox.style.display = "block";
+
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.innerText = (indexSekarang === soalSesiIni.length - 1) ? "Lihat Nilai Akhir 🏆" : "Soal Berikutnya ➡️";
+    nextBtn.style.display = "inline-block";
+  }
+
+  function soalBerikutnya() {
+    indexSekarang++;
+    if (indexSekarang < soalSesiIni.length) {
+      tampilkanSoal();
+    } else {
+      tampilkanHasil();
+    }
+  }
+
+  function tampilkanHasil() {
+    document.getElementById("quizScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "block";
+
+    const total = soalSesiIni.length;
+    const nilai = Math.round((skorBenar / total) * 100);
+
+    document.getElementById("ucapanSelamat").innerText = "Mantap Jagoan " + nama + "! 🎉";
+    document.getElementById("nilaiAkhir").innerText = nilai;
+    document.getElementById("jumlahBenar").innerText = skorBenar;
+    document.getElementById("jumlahSalah").innerText = total - skorBenar;
+
+    let pesan = "";
+    if (nilai === 100) pesan = "Luar biasa " + nama + "! Nilai sempurna 100, siap tempur ujian hari Senin! 🏆🔥";
+    else if (nilai >= 80) pesan = "Keren banget " + nama + "! Sedikit lagi menuju nilai 100, yuk acak soal baru lagi! 👏";
+    else if (nilai >= 60) pesan = "Bagus " + nama + "! Baca pembahasannya lalu coba acak soal baru supaya makin mantap! 💪";
+    else pesan = "Tetap semangat ya " + nama + "! Ayo latihan pelan-pelan lagi, pasti bisa! 🚀";
+
+    document.getElementById("pesanMotivasi").innerText = pesan;
+  }
+
+  function kembaliMenu() {
+    document.getElementById("quizScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "none";
+    document.getElementById("startScreen").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
