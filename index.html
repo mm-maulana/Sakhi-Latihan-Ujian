@@ -4,33 +4,41 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Latihan Soal PAI & Budi Pekerti Kelas 5 - Semester 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #ccfbf1;
       --secondary: #f0fdfa;
       --accent: #f59e0b;
+      --accent-light: #fef3c7;
       --text: #1e293b;
       --muted: #64748b;
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --border: #e2e8f0;
       --success: #16a34a;
+      --success-bg: #dcfce7;
       --danger: #dc2626;
+      --danger-bg: #fee2e2;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
     body {
       background-color: var(--bg);
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
       color: var(--text);
       line-height: 1.6;
       padding: 16px;
+      min-height: 100vh;
     }
 
     .container {
@@ -39,32 +47,75 @@
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%);
       color: white;
-      padding: 24px 20px;
-      border-radius: 16px;
+      padding: 28px 24px;
+      border-radius: 20px;
       text-align: center;
       margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+      box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "☪";
+      position: absolute;
+      font-size: 7rem;
+      opacity: 0.08;
+      top: -15px;
+      right: 15px;
+      pointer-events: none;
     }
 
     header h1 {
-      font-size: 1.4rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
 
     header p {
-      font-size: 0.9rem;
-      opacity: 0.9;
+      font-size: 0.92rem;
+      opacity: 0.95;
+      font-weight: 500;
     }
 
     .card {
       background: var(--card);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      margin-bottom: 18px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .info-item {
+      background: var(--secondary);
+      border: 1px solid var(--primary-light);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-icon {
+      font-size: 1.3rem;
     }
 
     .form-group {
@@ -73,142 +124,246 @@
 
     label {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 6px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      color: var(--text);
     }
 
     input[type="text"] {
       width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
       font-size: 1rem;
       outline: none;
-      transition: border-color 0.2s;
+      transition: all 0.2s;
+      background: #f8fafc;
     }
 
     input[type="text"]:focus {
       border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
     }
 
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       width: 100%;
-      padding: 13px 20px;
-      background-color: var(--primary);
+      padding: 14px 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: white;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 1rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       text-align: center;
-      text-decoration: none;
-      transition: background-color 0.2s, transform 0.1s;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
     }
 
     .btn:hover {
-      background-color: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
     }
 
     .btn:active {
-      transform: scale(0.99);
+      transform: translateY(0);
     }
 
     .btn-wa {
-      background-color: #25d366;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
       margin-top: 10px;
     }
 
-    .btn-wa:hover {
-      background-color: #1ebe5d;
-    }
-
     .btn-outline {
-      background-color: transparent;
-      color: var(--primary);
+      background: transparent;
+      color: var(--primary-dark);
       border: 2px solid var(--primary);
+      box-shadow: none;
       margin-top: 10px;
     }
 
     .btn-outline:hover {
-      background-color: var(--secondary);
+      background: var(--secondary);
+      box-shadow: none;
+    }
+
+    .quiz-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--secondary);
       color: var(--primary-dark);
-      padding: 4px 10px;
+      border: 1px solid var(--primary-light);
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 10px;
+    }
+
+    .live-score-pill {
+      background: var(--accent-light);
+      color: #b45309;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
 
     .progress-bar {
       width: 100%;
-      height: 8px;
+      height: 10px;
       background: var(--border);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .progress-fill {
       height: 100%;
-      background: var(--primary);
+      background: linear-gradient(90deg, var(--primary), #2dd4bf);
       width: 0%;
-      transition: width 0.3s ease;
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 999px;
     }
 
     .question-text {
-      font-size: 1.08rem;
-      font-weight: 600;
-      margin-bottom: 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #0f172a;
     }
 
     .arabic {
-      font-family: 'Traditional Arabic', 'Amiri', serif;
-      font-size: 1.5rem;
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 1.65rem;
       display: block;
       text-align: right;
       direction: rtl;
-      margin: 10px 0;
-      padding: 10px;
-      background: #f8fafc;
-      border-radius: 8px;
+      margin: 12px 0;
+      padding: 12px 16px;
+      background: var(--secondary);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      color: #0f172a;
     }
 
     .options {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       text-align: left;
-      padding: 13px 16px;
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 14px;
       font-size: 0.98rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.18s;
       color: var(--text);
     }
 
-    .option-btn:hover {
+    .option-btn:hover:not(:disabled) {
       border-color: var(--primary);
       background: var(--secondary);
+      transform: translateX(3px);
     }
 
-    .option-btn.selected {
-      background: var(--primary);
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: white;
+      border: 1.5px solid var(--border);
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      color: var(--primary-dark);
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
       color: white;
-      border-color: var(--primary);
-      font-weight: 600;
+      border-color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+
+    /* Instan Feedback Box */
+    .feedback-box {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      font-size: 0.93rem;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.benar {
+      background: var(--success-bg);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.salah {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .nav-buttons {
@@ -219,27 +374,52 @@
 
     .score-box {
       text-align: center;
-      padding: 20px 10px;
+      padding: 24px 14px;
     }
 
     .score-circle {
-      width: 110px;
-      height: 110px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
-      background: var(--secondary);
-      border: 5px solid var(--primary);
+      background: linear-gradient(135deg, var(--secondary), #ffffff);
+      border: 6px solid var(--primary);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       margin: 0 auto 14px;
-      font-size: 2rem;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.18);
+    }
+
+    .score-number {
+      font-size: 2.3rem;
       font-weight: 800;
       color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .predicate-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      background: var(--accent-light);
+      color: #92400e;
     }
 
     .review-item {
       border-bottom: 1px solid var(--border);
-      padding: 14px 0;
+      padding: 15px 0;
     }
 
     .review-item:last-child {
@@ -257,35 +437,45 @@
     }
 
     .hidden {
-      display: none;
+      display: none !important;
     }
 
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      font-size: 0.85rem;
-      background: var(--secondary);
-      padding: 12px;
-      border-radius: 10px;
-      margin-bottom: 16px;
+    @media (max-width: 540px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 1.28rem;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Latihan Sumatif PAI & Budi Pekerti</h1>
-      <p>Kelas V (Fase C) • Semester 1 • Kurikulum Merdeka</p>
+      <h1>🕌 Latihan Sumatif PAI & Budi Pekerti</h1>
+      <p>Kelas V (Fase C) • Semester 1 • Kurikulum Merdeka (CP 020)</p>
     </header>
 
     <!-- Halaman Awal -->
     <div id="start-screen" class="card">
       <div class="info-grid">
-        <div><strong>Bank Soal:</strong> 100 Soal (Sesuai Kisi-Kisi)</div>
-        <div><strong>Sesi Latihan:</strong> 20 Soal Acak</div>
-        <div><strong>Materi:</strong> Q.S. Al-'Asr, Asmaul Husna, Akhlak, Puasa, Sirah</div>
-        <div><strong>Mode:</strong> Acak Soal & Pilihan Jawaban</div>
+        <div class="info-item">
+          <span class="info-icon">📚</span>
+          <div><strong>100 Bank Soal</strong><br><span style="color:var(--muted);font-size:0.8rem;">10 Indikator Kisi-Kisi</span></div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🎯</span>
+          <div><strong>20 Soal Merata</strong><br><span style="color:var(--muted);font-size:0.8rem;">Mencakup Semua Bab</span></div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">⚡</span>
+          <div><strong>Instan Feedback</strong><br><span style="color:var(--muted);font-size:0.8rem;">Langsung Cek & Paham</span></div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🔀</span>
+          <div><strong>Acak Otomatis</strong><br><span style="color:var(--muted);font-size:0.8rem;">Soal & Opsi Bervariasi</span></div>
+        </div>
       </div>
 
       <div class="form-group">
@@ -296,14 +486,17 @@
         <label for="student-class">Kelas / No. Absen</label>
         <input type="text" id="student-class" placeholder="Contoh: 5A / 12" />
       </div>
-      <button class="btn" onclick="startQuiz()">Mulai Latihan (20 Soal Acak)</button>
+      <button class="btn" onclick="startQuiz()">🚀 Mulai Latihan (20 Soal Lengkap)</button>
     </div>
 
     <!-- Halaman Kuis -->
     <div id="quiz-screen" class="card hidden">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+      <div class="quiz-top-bar">
         <span class="badge" id="topic-badge">Materi</span>
-        <span style="font-size: 0.9rem; font-weight: 600;" id="question-counter">Soal 1 / 20</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="live-score-pill" id="live-benar">Benar: 0</span>
+          <span style="font-size: 0.9rem; font-weight: 700; color: var(--muted);" id="question-counter">1 / 20</span>
+        </div>
       </div>
       <div class="progress-bar">
         <div class="progress-fill" id="progress-fill"></div>
@@ -312,143 +505,161 @@
       <div class="question-text" id="question-text"></div>
       <div class="options" id="options-container"></div>
 
+      <!-- Kotak Instan Feedback -->
+      <div id="feedback-box" class="feedback-box hidden"></div>
+
       <div class="nav-buttons">
-        <button class="btn btn-outline" id="prev-btn" onclick="prevQuestion()" style="margin-top:0;">Sebelumnya</button>
-        <button class="btn" id="next-btn" onclick="nextQuestion()">Selanjutnya</button>
+        <button class="btn btn-outline" id="prev-btn" onclick="prevQuestion()" style="margin-top:0;">⬅ Sebelumnya</button>
+        <button class="btn" id="next-btn" onclick="nextQuestion()">Selanjutnya ➡</button>
       </div>
     </div>
 
     <!-- Halaman Hasil -->
     <div id="result-screen" class="hidden">
       <div class="card score-box">
-        <h2 style="margin-bottom: 6px;">Hasil Latihan Selesai!</h2>
-        <p id="result-student-info" style="color: var(--muted); margin-bottom: 16px;"></p>
-        <div class="score-circle" id="final-score">0</div>
-        <p id="score-detail" style="font-weight: 600; margin-bottom: 16px;"></p>
+        <h2 style="margin-bottom: 4px; font-weight: 800;">Alhamdulillah, Latihan Selesai!</h2>
+        <p id="result-student-info" style="color: var(--muted); font-weight: 600; margin-bottom: 16px;"></p>
+        <div class="score-circle">
+          <span class="score-number" id="final-score">0</span>
+          <span class="score-label">Nilai Akhir</span>
+        </div>
+        <div class="predicate-badge" id="predicate-text">Sangat Baik</div>
+        <p id="score-detail" style="font-weight: 700; margin-bottom: 16px; color: var(--text);"></p>
 
-        <button class="btn btn-wa" onclick="shareWhatsApp()">Kirim Hasil ke WhatsApp</button>
-        <button class="btn btn-outline" onclick="restartQuiz()">Latihan Lagi (20 Soal Acak Baru)</button>
+        <button class="btn btn-wa" onclick="shareWhatsApp()">📲 Kirim Hasil ke WhatsApp</button>
+        <button class="btn btn-outline" onclick="restartQuiz()">🔄 Latihan Lagi (20 Soal Baru)</button>
       </div>
 
       <div class="card">
-        <h3 style="margin-bottom: 12px;">Pembahasan & Kunci Jawaban</h3>
+        <h3 style="margin-bottom: 12px; font-weight: 800;">📋 Rekap & Pembahasan Jawaban</h3>
         <div id="review-container"></div>
       </div>
     </div>
   </div>
 
   <script>
-    // BANK 100 SOAL SESUAI KISI-KISI PAI KELAS 5 SEMESTER 1
+    // BANK 100 SOAL TERSTRUKTUR BERDASARKAN 10 INDIKATOR KISI-KISI PAI KELAS 5 SEMESTER 1
+    // Setiap grup materi berisi 10 soal. Saat mulai, sistem mengambil 2 soal acak dari MASING-MASING 10 grup = 20 soal merata!
     const questionBank = [
-      // ================= 1. AL-QUR'AN & HADIS: Q.S. AL-'ASR & HUKUM MIM SUKUN (20 SOAL) =================
-      { topic: "Q.S. Al-'Asr", q: "Surah Al-'Asr merupakan surah ke-103 dalam Al-Qur'an dan terdiri atas ... ayat.", options: ["3 ayat", "4 ayat", "5 ayat", "6 ayat"], answer: 0 },
-      { topic: "Q.S. Al-'Asr", q: "Nama surah Al-'Asr diambil dari ayat pertama yang memiliki arti ...", options: ["Demi masa/waktu", "Demi fajar", "Demi matahari", "Demi malam"], answer: 0 },
-      { topic: "Q.S. Al-'Asr", q: "Lanjutan dari potongan ayat <span class='arabic'>إِنَّ الْإِنْسَانَ لَفِي ...</span> adalah ...", options: ["خُسْرٍ", "الْحَقِّ", "الصَّبْرِ", "الْعَصْرِ"], answer: 0 },
-      { topic: "Q.S. Al-'Asr", q: "Terjemahan dari ayat kedua Q.S. Al-'Asr (Innal-insāna lafī khusr) adalah ...", options: ["Sungguh, manusia berada dalam kerugian", "Demi masa yang terus berjalan", "Kecuali orang-orang yang beriman", "Dan saling menasihati dalam kebenaran"], answer: 0 },
-      { topic: "Q.S. Al-'Asr", q: "Menurut Q.S. Al-'Asr ayat 3, golongan manusia yang tidak merugi memiliki empat ciri, kecuali ...", options: ["Mengumpulkan harta sebanyak-banyaknya", "Beriman kepada Allah", "Mengerjakan kebajikan (amal saleh)", "Saling menasihati untuk kebenaran dan kesabaran"], answer: 0 },
-      { topic: "Q.S. Al-'Asr", q: "Potongan ayat <span class='arabic'>وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ</span> mengajarkan umat Islam agar ...", options: ["Saling menasihati dalam kebenaran dan kesabaran", "Berlomba-lomba dalam kemewahan", "Rajin bersedekah di bulan Ramadan", "Menghormati orang yang lebih tua"], answer: 0 },
-      { topic: "Q.S. Al-'Asr", q: "Surah Al-'Asr diturunkan di Kota Makkah sebelum Rasulullah hijrah, sehingga tergolong surah ...", options: ["Makkiyah", "Madaniyah", "Misriyah", "Syamiyah"], answer: 0 },
-      { topic: "Q.S. Al-'Asr", q: "Pesan pokok utama yang terkandung dalam Q.S. Al-'Asr adalah pentingnya ...", options: ["Menghargai dan memanfaatkan waktu dengan amal kebaikan", "Menjaga kebersihan lingkungan rumah", "Mencari ilmu hingga ke negeri jauh", "Membayar zakat fitrah tepat waktu"], answer: 0 },
-      { topic: "Q.S. Al-'Asr", q: "Rafi selalu menyusun jadwal belajar dan mengaji setiap hari agar waktunya tidak terbuang sia-sia. Sikap Rafi mencerminkan pengamalan surah ...", options: ["Al-'Asr", "Al-Kautsar", "Al-Ma'un", "Al-Fil"], answer: 0 },
-      { topic: "Q.S. Al-'Asr", q: "Kata <span class='arabic'>الْعَصْرِ</span> pada awal Q.S. Al-'Asr diawali dengan huruf alif lam yang dibaca jelas (Alif Lam Qamariyah) karena bertemu huruf ...", options: ["'Ain (ع)", "Shad (ص)", "Ra (ر)", "Sin (س)"], answer: 0 },
-      { topic: "Hukum Mim Sukun", q: "Hukum bacaan mim sukun (مْ) dalam ilmu tajwid terbagi menjadi ... macam.", options: ["3 macam", "2 macam", "4 macam", "5 macam"], answer: 0 },
-      { topic: "Hukum Mim Sukun", q: "Apabila mim sukun (مْ) bertemu dengan huruf ba (ب), maka hukum bacaannya disebut ...", options: ["Ikhfa Syafawi", "Idgham Mimi", "Izhar Syafawi", "Iqlab"], answer: 0 },
-      { topic: "Hukum Mim Sukun", q: "Apabila mim sukun (مْ) bertemu dengan huruf mim berharakat (م), maka hukum bacaannya adalah ...", options: ["Idgham Mimi (Mutamasilain)", "Ikhfa Syafawi", "Izhar Syafawi", "Idgham Bigunnah"], answer: 0 },
-      { topic: "Hukum Mim Sukun", q: "Hukum bacaan mim sukun apabila bertemu dengan seluruh huruf hijaiyah selain mim (م) dan ba (ب) disebut ...", options: ["Izhar Syafawi", "Ikhfa Syafawi", "Idgham Mimi", "Izhar Halqi"], answer: 0 },
-      { topic: "Hukum Mim Sukun", q: "Cara membaca hukum tajwid Izhar Syafawi yang tepat adalah ...", options: ["Dibaca jelas di bibir tanpa dengung", "Dibaca samar-samar disertai dengung", "Dileburkan ke huruf berikutnya dengan dengung", "Dipantulkan dengan kuat"], answer: 0 },
-      { topic: "Hukum Mim Sukun", q: "Pada lafal <span class='arabic'>تَرْمِيهِمْ بِحِجَارَةٍ</span> terdapat mim sukun bertemu huruf ba. Hukum bacaannya adalah ...", options: ["Ikhfa Syafawi", "Izhar Syafawi", "Idgham Mimi", "Idgham Bilagunnah"], answer: 0 },
-      { topic: "Hukum Mim Sukun", q: "Perhatikan lafal <span class='arabic'>لَهُمْ مَا يَشَاءُونَ</span>. Hukum bacaan pada mim sukun yang bertemu huruf mim tersebut adalah ...", options: ["Idgham Mimi", "Ikhfa Syafawi", "Izhar Syafawi", "Ikhfa Haqiqi"], answer: 0 },
-      { topic: "Hukum Mim Sukun", q: "Pada lafal <span class='arabic'>أَلَمْ تَرَ كَيْفَ</span> terdapat mim sukun bertemu dengan huruf ta (ت). Hukum bacaannya adalah ...", options: ["Izhar Syafawi", "Ikhfa Syafawi", "Idgham Mimi", "Qalqalah Sugra"], answer: 0 },
-      { topic: "Hukum Mim Sukun", q: "Ketika membaca hukum Ikhfa Syafawi, suara mim sukun ditahan sekitar 2 harakat disertai dengung (gunnah) dengan posisi bibir ...", options: ["Menutup rapat secara ringan", "Terbuka lebar", "Dimonyongkan ke depan", "Menempel pada gigi atas"], answer: 0 },
-      { topic: "Hukum Mim Sukun", q: "Huruf hijaiyah yang menjadi penyebab terjadinya bacaan Izhar Syafawi berjumlah ...", options: ["26 huruf", "28 huruf", "15 huruf", "6 huruf"], answer: 0 },
+      // ================= 1. AL-QUR'AN & HADIS: Q.S. AL-'ASR (10 SOAL) =================
+      { category: 1, topic: "Q.S. Al-'Asr", q: "Surah Al-'Asr merupakan surah ke-103 dalam Al-Qur'an dan terdiri atas ... ayat.", options: ["3 ayat", "4 ayat", "5 ayat", "6 ayat"], answer: 0, exp: "Surah Al-'Asr adalah surah pendek ke-103 yang terdiri dari 3 ayat." },
+      { category: 1, topic: "Q.S. Al-'Asr", q: "Nama surah Al-'Asr diambil dari ayat pertama yang memiliki arti ...", options: ["Demi masa/waktu", "Demi fajar", "Demi matahari", "Demi malam"], answer: 0, exp: "Kata 'Al-'Asr' berarti masa atau waktu." },
+      { category: 1, topic: "Q.S. Al-'Asr", q: "Lanjutan dari potongan ayat <span class='arabic'>إِنَّ الْإِنْسَانَ لَفِي ...</span> adalah ...", options: ["خُسْرٍ", "الْحَقِّ", "الصَّبْرِ", "الْعَصْرِ"], answer: 0, exp: "Ayat ke-2 berbunyi: Innal-insāna lafī khusr (Sungguh, manusia berada dalam kerugian)." },
+      { category: 1, topic: "Q.S. Al-'Asr", q: "Terjemahan dari ayat kedua Q.S. Al-'Asr (Innal-insāna lafī khusr) adalah ...", options: ["Sungguh, manusia berada dalam kerugian", "Demi masa yang terus berjalan", "Kecuali orang-orang yang beriman", "Dan saling menasihati dalam kebenaran"], answer: 0, exp: "Innal-insāna lafī khusr artinya sungguh, manusia berada dalam kerugian." },
+      { category: 1, topic: "Q.S. Al-'Asr", q: "Menurut Q.S. Al-'Asr ayat 3, golongan manusia yang tidak merugi memiliki empat ciri, kecuali ...", options: ["Mengumpulkan harta sebanyak-banyaknya", "Beriman kepada Allah", "Mengerjakan kebajikan (amal saleh)", "Saling menasihati untuk kebenaran dan kesabaran"], answer: 0, exp: "Empat ciri orang beruntung adalah beriman, beramal saleh, saling menasihati dalam kebenaran, dan saling menasihati dalam kesabaran." },
+      { category: 1, topic: "Q.S. Al-'Asr", q: "Potongan ayat <span class='arabic'>وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ</span> mengajarkan umat Islam agar ...", options: ["Saling menasihati dalam kebenaran dan kesabaran", "Berlomba-lomba dalam kemewahan", "Rajin bersedekah di bulan Ramadan", "Menghormati orang yang lebih tua"], answer: 0, exp: "Bil-haqqi artinya dalam kebenaran, dan bish-shabri artinya dalam kesabaran." },
+      { category: 1, topic: "Q.S. Al-'Asr", q: "Surah Al-'Asr diturunkan di Kota Makkah sebelum Rasulullah hijrah, sehingga tergolong surah ...", options: ["Makkiyah", "Madaniyah", "Misriyah", "Syamiyah"], answer: 0, exp: "Surah yang turun sebelum peristiwa hijrah ke Madinah disebut surah Makkiyah." },
+      { category: 1, topic: "Q.S. Al-'Asr", q: "Pesan pokok utama yang terkandung dalam Q.S. Al-'Asr adalah pentingnya ...", options: ["Menghargai dan memanfaatkan waktu dengan amal kebaikan", "Menjaga kebersihan lingkungan rumah", "Mencari ilmu hingga ke negeri jauh", "Membayar zakat fitrah tepat waktu"], answer: 0, exp: "Allah bersumpah demi waktu agar manusia tidak menyia-nyiakan waktunya." },
+      { category: 1, topic: "Q.S. Al-'Asr", q: "Rafi selalu menyusun jadwal belajar dan mengaji setiap hari agar waktunya tidak terbuang sia-sia. Sikap Rafi mencerminkan pengamalan surah ...", options: ["Al-'Asr", "Al-Kautsar", "Al-Ma'un", "Al-Fil"], answer: 0, exp: "Disiplin mengatur waktu untuk kebaikan merupakan pengamalan Q.S. Al-'Asr." },
+      { category: 1, topic: "Q.S. Al-'Asr", q: "Kata <span class='arabic'>الْعَصْرِ</span> pada awal Q.S. Al-'Asr diawali dengan huruf alif lam yang dibaca jelas (Alif Lam Qamariyah) karena bertemu huruf ...", options: ["'Ain (ع)", "Shad (ص)", "Ra (ر)", "Sin (س)"], answer: 0, exp: "Huruf 'Ain (ع) termasuk huruf Qamariyah sehingga lam dibaca jelas." },
 
-      // ================= 2. AKIDAH: ASMAUL HUSNA & KETELADANANNYA (20 SOAL) =================
-      { topic: "Asmaul Husna", q: "Nama-nama Allah SWT yang baik lagi indah berjumlah 99 nama disebut ...", options: ["Asmaul Husna", "Sifat Jaiz", "Kalimah Thayyibah", "Asbabun Nuzul"], answer: 0 },
-      { topic: "Asmaul Husna", q: "Asmaul Husna Al-'Alim (الْعَلِيمُ) memiliki arti bahwa Allah SWT Maha ...", options: ["Mengetahui", "Mensyukuri / Menghargai", "Bijaksana", "Pengasih / Mencintai"], answer: 0 },
-      { topic: "Asmaul Husna", q: "Allah SWT membalas setiap amal kebaikan hamba-Nya meskipun sekecil biji zarah dengan pahala berlipat ganda. Hal ini membuktikan sifat Allah ...", options: ["Asy-Syakur", "Al-'Alim", "Al-Hakim", "Al-Mumit"], answer: 0 },
-      { topic: "Asmaul Husna", q: "Asmaul Husna Al-Hakim (الْحَكِيمُ) artinya Allah SWT Maha ...", options: ["Bijaksana", "Mengetahui", "Mendengar", "Melihat"], answer: 0 },
-      { topic: "Asmaul Husna", q: "Allah SWT menciptakan langit, bumi, dan seluruh isinya dengan penuh kasih sayang kepada makhluk-Nya. Sifat ini tercermin dalam Asmaul Husna ...", options: ["Al-Wadud", "Al-'Alim", "Al-Quddus", "Al-Malik"], answer: 0 },
-      { topic: "Asmaul Husna", q: "Pengetahuan Allah SWT tidak terbatas oleh ruang dan waktu, mencakup hal yang tampak maupun yang gaib. Ini bukti bahwa Allah bersifat ...", options: ["Al-'Alim", "Asy-Syakur", "Al-Wadud", "Al-Khaliq"], answer: 0 },
-      { topic: "Asmaul Husna", q: "Asy-Syakur (الشَّكُورُ) secara bahasa berarti Allah Maha ...", options: ["Mensyukuri dan membalas jasa hamba-Nya", "Mengetahui segala rahasia", "Bijaksana dalam keputusan", "Pengampun segala dosa"], answer: 0 },
-      { topic: "Asmaul Husna", q: "Segala ketetapan dan hukum yang dibuat oleh Allah SWT pasti adil, tepat guna, dan memiliki hikmah terbaik karena Allah bersifat ...", options: ["Al-Hakim", "Al-Wadud", "Asy-Syakur", "As-Sami'"], answer: 0 },
-      { topic: "Asmaul Husna", q: "Arti dari Asmaul Husna Al-Wadud (الْوَدُودُ) adalah Allah Maha ...", options: ["Pengasih / Mencintai hamba-Nya", "Mengetahui segalanya", "Bijaksana", "Melihat segala sesuatu"], answer: 0 },
-      { topic: "Asmaul Husna", q: "Allah SWT memberi rezeki, udara, dan kesehatan kepada seluruh makhluk di bumi sebagai wujud cinta kasih-Nya. Hal ini menunjukkan Asmaul Husna ...", options: ["Al-Wadud", "Al-Hakim", "Al-'Alim", "Al-Qayyum"], answer: 0 },
-      { topic: "Keteladanan Asmaul Husna", q: "Meskipun tidak ada guru yang mengawasi di dalam kelas saat ujian berlangsung, Dinda tetap mengerjakan soal dengan jujur dan tidak menyontek. Sikap Dinda meneladani Asmaul Husna ...", options: ["Al-'Alim", "Asy-Syakur", "Al-Wadud", "Al-Hakim"], answer: 0 },
-      { topic: "Keteladanan Asmaul Husna", q: "Bima selalu mengucapkan terima kasih ketika dibantu temannya dan rajin beribadah atas nikmat sehat yang diberikan Allah. Perilaku Bima meneladani sifat ...", options: ["Asy-Syakur", "Al-'Alim", "Al-Hakim", "Al-Qawiyy"], answer: 0 },
-      { topic: "Keteladanan Asmaul Husna", q: "Sebagai ketua kelas, Farhan selalu berpikir matang, adil, dan tidak memihak saat menyelesaikan perselisihan antarteman. Farhan meneladani Asmaul Husna ...", options: ["Al-Hakim", "Al-Wadud", "Al-'Alim", "Asy-Syakur"], answer: 0 },
-      { topic: "Keteladanan Asmaul Husna", q: "Siti senang berbagi bekal makanan kepada teman yang lupa membawa bekal serta menyayangi adik-adiknya di rumah. Sikap Siti merupakan teladan dari sifat ...", options: ["Al-Wadud", "Al-'Alim", "Al-Hakim", "Asy-Syakur"], answer: 0 },
-      { topic: "Keteladanan Asmaul Husna", q: "Cara meneladani Asmaul Husna Al-'Alim bagi seorang pelajar adalah ...", options: ["Rajin belajar dan menuntut ilmu dengan sungguh-sungguh", "Menyombongkan kepintaran di depan teman", "Menyembunyikan catatan agar teman tidak bisa belajar", "Mengeluh saat mendapat tugas sekolah"], answer: 0 },
-      { topic: "Keteladanan Asmaul Husna", q: "Menjaga kerukunan dengan sesama teman tanpa membeda-bedakan suku maupun latar belakang merupakan bentuk pengamalan Asmaul Husna ...", options: ["Al-Wadud", "Al-'Alim", "Asy-Syakur", "Al-Muntaqim"], answer: 0 },
-      { topic: "Keteladanan Asmaul Husna", q: "Ketika memperoleh nilai ujian yang memuaskan, sikap yang mencerminkan keteladanan Asy-Syakur adalah ...", options: ["Mengucapkan Alhamdulillah dan tetap rendah hati", "Merasa paling hebat di kelas", "Berhenti belajar karena merasa sudah pintar", "Mengejek teman yang nilainya kecil"], answer: 0 },
-      { topic: "Keteladanan Asmaul Husna", q: "Tidak tergesa-gesa dalam mengambil keputusan dan selalu mempertimbangkan baik-buruknya suatu tindakan adalah wujud meneladani sifat ...", options: ["Al-Hakim", "Al-Wadud", "Al-'Alim", "Asy-Syakur"], answer: 0 },
-      { topic: "Keteladanan Asmaul Husna", q: "Meyakini bahwa Allah SWT mengetahui segala bisikan hati manusia membuat kita selalu berhati-hati dalam bersikap. Keyakinan ini terkait dengan sifat ...", options: ["Al-'Alim", "Al-Wadud", "Asy-Syakur", "Al-Hakim"], answer: 0 },
-      { topic: "Keteladanan Asmaul Husna", q: "Menghargai pemberian orang tua sekecil apa pun dengan wajah ceria merupakan contoh perilaku meneladani ...", options: ["Asy-Syakur", "Al-Hakim", "Al-'Alim", "Al-Jabbar"], answer: 0 },
+      // ================= 2. AL-QUR'AN & HADIS: HUKUM MIM SUKUN (10 SOAL) =================
+      { category: 2, topic: "Hukum Mim Sukun", q: "Hukum bacaan mim sukun (مْ) dalam ilmu tajwid terbagi menjadi ... macam.", options: ["3 macam", "2 macam", "4 macam", "5 macam"], answer: 0, exp: "Hukum mim sukun ada 3, yaitu Ikhfa Syafawi, Idgham Mimi, dan Izhar Syafawi." },
+      { category: 2, topic: "Hukum Mim Sukun", q: "Apabila mim sukun (مْ) bertemu dengan huruf ba (ب), maka hukum bacaannya disebut ...", options: ["Ikhfa Syafawi", "Idgham Mimi", "Izhar Syafawi", "Iqlab"], answer: 0, exp: "Mim sukun (مْ) bertemu ba (ب) dibaca samar disertai dengung (Ikhfa Syafawi)." },
+      { category: 2, topic: "Hukum Mim Sukun", q: "Apabila mim sukun (مْ) bertemu dengan huruf mim berharakat (م), maka hukum bacaannya adalah ...", options: ["Idgham Mimi (Mutamasilain)", "Ikhfa Syafawi", "Izhar Syafawi", "Idgham Bigunnah"], answer: 0, exp: "Mim sukun bertemu mim dileburkan dengan dengung disebut Idgham Mimi." },
+      { category: 2, topic: "Hukum Mim Sukun", q: "Hukum bacaan mim sukun apabila bertemu dengan seluruh huruf hijaiyah selain mim (م) dan ba (ب) disebut ...", options: ["Izhar Syafawi", "Ikhfa Syafawi", "Idgham Mimi", "Izhar Halqi"], answer: 0, exp: "Selain huruf mim dan ba, mim sukun dibaca jelas (Izhar Syafawi)." },
+      { category: 2, topic: "Hukum Mim Sukun", q: "Cara membaca hukum tajwid Izhar Syafawi yang tepat adalah ...", options: ["Dibaca jelas di bibir tanpa dengung", "Dibaca samar-samar disertai dengung", "Dileburkan ke huruf berikutnya dengan dengung", "Dipantulkan dengan kuat"], answer: 0, exp: "Izhar artinya jelas, syafawi artinya bibir; mim sukun dibaca jelas tanpa dengung." },
+      { category: 2, topic: "Hukum Mim Sukun", q: "Pada lafal <span class='arabic'>تَرْمِيهِمْ بِحِجَارَةٍ</span> terdapat mim sukun bertemu huruf ba. Hukum bacaannya adalah ...", options: ["Ikhfa Syafawi", "Izhar Syafawi", "Idgham Mimi", "Idgham Bilagunnah"], answer: 0, exp: "Terdapat mim sukun (مْ) bertemu huruf ba (ب), sehingga hukumnya Ikhfa Syafawi." },
+      { category: 2, topic: "Hukum Mim Sukun", q: "Perhatikan lafal <span class='arabic'>لَهُمْ مَا يَشَاءُونَ</span>. Hukum bacaan pada mim sukun yang bertemu huruf mim tersebut adalah ...", options: ["Idgham Mimi", "Ikhfa Syafawi", "Izhar Syafawi", "Ikhfa Haqiqi"], answer: 0, exp: "Terdapat mim sukun (مْ) bertemu mim (مَ), hukumnya Idgham Mimi." },
+      { category: 2, topic: "Hukum Mim Sukun", q: "Pada lafal <span class='arabic'>أَلَمْ تَرَ كَيْفَ</span> terdapat mim sukun bertemu dengan huruf ta (ت). Hukum bacaannya adalah ...", options: ["Izhar Syafawi", "Ikhfa Syafawi", "Idgham Mimi", "Qalqalah Sugra"], answer: 0, exp: "Mim sukun bertemu huruf ta (ت) dibaca jelas (Izhar Syafawi)." },
+      { category: 2, topic: "Hukum Mim Sukun", q: "Ketika membaca hukum Ikhfa Syafawi, suara mim sukun ditahan sekitar 2 harakat disertai dengung (gunnah) dengan posisi bibir ...", options: ["Menutup rapat secara ringan", "Terbuka lebar", "Dimonyongkan ke depan", "Menempel pada gigi atas"], answer: 0, exp: "Huruf mim dan ba merupakan huruf syafawiyah (bibir), dibaca dengan menutup bibir secara ringan." },
+      { category: 2, topic: "Hukum Mim Sukun", q: "Huruf hijaiyah yang menjadi penyebab terjadinya bacaan Izhar Syafawi berjumlah ...", options: ["26 huruf", "28 huruf", "15 huruf", "6 huruf"], answer: 0, exp: "Dari 28 huruf hijaiyah dikurangi 2 huruf (mim dan ba), tersisa 26 huruf Izhar Syafawi." },
 
-      // ================= 3. AKHLAK: AKHLAK TERPUJI KEPADA ALLAH SWT (20 SOAL) =================
-      { topic: "Akhlak Terpuji", q: "Memohon sesuatu kebaikan atau perlindungan kepada Allah SWT dengan penuh kerendahan hati disebut ...", options: ["Berdoa", "Ikhtiar", "Tawakal", "Husnuzan"], answer: 0 },
-      { topic: "Akhlak Terpuji", q: "Usaha atau upaya sungguh-sungguh yang dilakukan manusia untuk mencapai suatu tujuan yang diinginkan disebut ...", options: ["Ikhtiar", "Tawakal", "Qanaah", "Husnuzan"], answer: 0 },
-      { topic: "Akhlak Terpuji", q: "Menyerahkan segala hasil usaha sepenuhnya kepada keputusan Allah SWT setelah berusaha maksimal disebut ...", options: ["Tawakal", "Ikhtiar", "Husnuzan", "Istikamah"], answer: 0 },
-      { topic: "Akhlak Terpuji", q: "Sikap selalu berbaik sangka terhadap segala ketetapan dan takdir Allah SWT disebut ...", options: ["Husnuzan", "Suuzan", "Takabur", "Riya"], answer: 0 },
-      { topic: "Akhlak Terpuji", q: "Berikut ini yang merupakan adab berdoa kepada Allah SWT adalah ...", options: ["Mengawali dengan memuji Allah dan membaca selawat", "Berdoa dengan suara berteriak-teriak", "Meminta keburukan bagi orang lain", "Berdoa dengan tergesa-gesa tanpa khusyuk"], answer: 0 },
-      { topic: "Akhlak Terpuji", q: "Lawannya sikap husnuzan adalah suuzan, yang memiliki arti ...", options: ["Berburuk sangka", "Berbaik sangka", "Rendah hati", "Berserah diri"], answer: 0 },
-      { topic: "Akhlak Terpuji", q: "Urutan sikap yang benar bagi seorang muslim dalam meraih cita-cita adalah ...", options: ["Ikhtiar, berdoa, lalu bertawakal", "Tawakal saja tanpa mau berusaha", "Berdoa saja tanpa belajar", "Mengeluh lalu menyerah"], answer: 0 },
-      { topic: "Akhlak Terpuji", q: "Orang yang senantiasa berhusnuzan kepada Allah SWT ketika tertimpa musibah akan merasa ...", options: ["Tenang dan yakin ada hikmah di baliknya", "Marah dan menyalahkan keadaan", "Putus asa dari rahmat Allah", "Iri melihat keberhasilan orang lain"], answer: 0 },
-      { topic: "Akhlak Terpuji", q: "Waktu-waktu mustajab (utama) untuk memanjatkan doa kepada Allah SWT antara lain ...", options: ["Sepertiga malam terakhir dan saat sujud", "Ketika sedang marah besar", "Saat sedang bermain gim", "Ketika sedang mengobrol di kelas"], answer: 0 },
-      { topic: "Akhlak Terpuji", q: "Allah SWT tidak akan mengubah nasib suatu kaum sehingga mereka mengubah keadaan yang ada pada diri mereka sendiri. Ayat ini memerintahkan kita untuk ...", options: ["Berikhtiar", "Bermalas-malasan", "Menunggu keajaiban", "Bergantung pada orang lain"], answer: 0 },
-      { topic: "Penerapan Akhlak", q: "Raka akan mengikuti lomba pidato tingkat kecamatan. Setiap hari ia berlatih vokal dan menghafal teks dengan tekun. Sikap Raka menunjukkan ...", options: ["Ikhtiar maksimal", "Tawakal", "Husnuzan", "Qanaah"], answer: 0 },
-      { topic: "Penerapan Akhlak", q: "Setelah belajar keras dan berdoa menjelang ujian, Nisa menyerahkan hasil nilainya kepada Allah SWT dengan hati tenang. Perilaku Nisa mencerminkan ...", options: ["Tawakal", "Ikhtiar", "Suuzan", "Takabur"], answer: 0 },
-      { topic: "Penerapan Akhlak", q: "Hujan deras turun saat Andi hendak pergi bermain bola. Andi tetap tersenyum dan berpikir bahwa hujan adalah berkah bagi tanaman. Sikap Andi adalah contoh ...", options: ["Husnuzan kepada Allah", "Ikhtiar", "Tawakal", "Suuzan"], answer: 0 },
-      { topic: "Penerapan Akhlak", q: "Meskipun belum berhasil menjadi juara pertama dalam lomba menggambar, Zahra tidak kecewa. Ia yakin Allah sedang melatihnya agar lebih tekun berlatih. Sikap Zahra menunjukkan ...", options: ["Husnuzan dan tawakal", "Putus asa", "Sombong", "Suuzan"], answer: 0 },
-      { topic: "Penerapan Akhlak", q: "Ketika sedang sakit, contoh penerapan ikhtiar yang tepat adalah ...", options: ["Berobat ke dokter dan minum obat secara teratur", "Hanya tidur tanpa mau minum obat", "Mengeluh sepanjang hari", "Menyalahkan cuaca"], answer: 0 },
-      { topic: "Penerapan Akhlak", q: "Sikap khusyuk dalam berdoa dapat ditunjukkan dengan cara ...", options: ["Menghadirkan hati, merendahkan diri, dan penuh harap kepada Allah", "Menoleh ke kanan dan ke kiri saat berdoa", "Membaca doa sambil bercanda", "Memaksa Allah agar segera mengabulkan doa"], answer: 0 },
-      { topic: "Penerapan Akhlak", q: "Manfaat membiasakan sikap tawakal dalam kehidupan sehari-hari adalah ...", options: ["Hati menjadi tenteram dan terhindar dari rasa cemas berlebihan", "Menjadi malas bekerja dan belajar", "Merasa paling benar sendiri", "Disegani karena kekayaan"], answer: 0 },
-      { topic: "Penerapan Akhlak", q: "Seseorang yang bertawakal tanpa didahului dengan ikhtiar disebut tawakal yang keliru karena ...", options: ["Menyerah sebelum berusaha", "Terlalu banyak bekerja", "Sering berdoa di masjid", "Selalu membantu sesama"], answer: 0 },
-      { topic: "Penerapan Akhlak", q: "Ketika doa kita belum langsung dikabulkan oleh Allah SWT, sikap husnuzan yang benar adalah ...", options: ["Yakin Allah akan mengabulkannya di waktu yang paling tepat", "Berhenti berdoa selamanya", "Menganggap Allah tidak sayang", "Marah kepada orang tua"], answer: 0 },
-      { topic: "Penerapan Akhlak", q: "Menjaga kesehatan tubuh dengan makan makanan bergizi dan berolahraga merupakan bentuk ... dalam menjaga amanah Allah.", options: ["Ikhtiar", "Tawakal", "Doa", "Zikir"], answer: 0 },
+      // ================= 3. AKIDAH: ASMAUL HUSNA (10 SOAL) =================
+      { category: 3, topic: "Asmaul Husna", q: "Nama-nama Allah SWT yang baik lagi indah berjumlah 99 nama disebut ...", options: ["Asmaul Husna", "Sifat Jaiz", "Kalimah Thayyibah", "Asbabun Nuzul"], answer: 0, exp: "Asmaul Husna berarti nama-nama Allah yang baik dan indah." },
+      { category: 3, topic: "Asmaul Husna", q: "Asmaul Husna Al-'Alim (الْعَلِيمُ) memiliki arti bahwa Allah SWT Maha ...", options: ["Mengetahui", "Mensyukuri / Menghargai", "Bijaksana", "Pengasih / Mencintai"], answer: 0, exp: "Al-'Alim artinya Allah Maha Mengetahui segala sesuatu." },
+      { category: 3, topic: "Asmaul Husna", q: "Allah SWT membalas setiap amal kebaikan hamba-Nya meskipun sekecil biji zarah dengan pahala berlipat ganda. Hal ini membuktikan sifat Allah ...", options: ["Asy-Syakur", "Al-'Alim", "Al-Hakim", "Al-Mumit"], answer: 0, exp: "Asy-Syakur berarti Allah Maha Mensyukuri dan menghargai sekecil apa pun amal hamba-Nya." },
+      { category: 3, topic: "Asmaul Husna", q: "Asmaul Husna Al-Hakim (الْحَكِيمُ) artinya Allah SWT Maha ...", options: ["Bijaksana", "Mengetahui", "Mendengar", "Melihat"], answer: 0, exp: "Al-Hakim artinya Allah Maha Bijaksana dalam setiap ketetapan-Nya." },
+      { category: 3, topic: "Asmaul Husna", q: "Allah SWT menciptakan langit, bumi, dan seluruh isinya dengan penuh kasih sayang kepada makhluk-Nya. Sifat ini tercermin dalam Asmaul Husna ...", options: ["Al-Wadud", "Al-'Alim", "Al-Quddus", "Al-Malik"], answer: 0, exp: "Al-Wadud berarti Allah Maha Pengasih dan Maha Mencintai makhluk-Nya." },
+      { category: 3, topic: "Asmaul Husna", q: "Pengetahuan Allah SWT tidak terbatas oleh ruang dan waktu, mencakup hal yang tampak maupun yang gaib. Ini bukti bahwa Allah bersifat ...", options: ["Al-'Alim", "Asy-Syakur", "Al-Wadud", "Al-Khaliq"], answer: 0, exp: "Ilmu Allah meliputi segala sesuatu yang nyata maupun tersembunyi (Al-'Alim)." },
+      { category: 3, topic: "Asmaul Husna", q: "Asy-Syakur (الشَّكُورُ) secara bahasa berarti Allah Maha ...", options: ["Mensyukuri dan membalas jasa hamba-Nya", "Mengetahui segala rahasia", "Bijaksana dalam keputusan", "Pengampun segala dosa"], answer: 0, exp: "Asy-Syakur menunjukkan bahwa Allah sangat menghargai dan membalas ketaatan hamba-Nya." },
+      { category: 3, topic: "Asmaul Husna", q: "Segala ketetapan dan hukum yang dibuat oleh Allah SWT pasti adil, tepat guna, dan memiliki hikmah terbaik karena Allah bersifat ...", options: ["Al-Hakim", "Al-Wadud", "Asy-Syakur", "As-Sami'"], answer: 0, exp: "Setiap ciptaan dan aturan Allah mengandung hikmah kebijaksanaan (Al-Hakim)." },
+      { category: 3, topic: "Asmaul Husna", q: "Arti dari Asmaul Husna Al-Wadud (الْوَدُودُ) adalah Allah Maha ...", options: ["Pengasih / Mencintai hamba-Nya", "Mengetahui segalanya", "Bijaksana", "Melihat segala sesuatu"], answer: 0, exp: "Al-Wadud berasal dari kata 'wudd' yang berarti cinta kasih yang tulus." },
+      { category: 3, topic: "Asmaul Husna", q: "Allah SWT memberi rezeki, udara, dan kesehatan kepada seluruh makhluk di bumi sebagai wujud cinta kasih-Nya. Hal ini menunjukkan Asmaul Husna ...", options: ["Al-Wadud", "Al-Hakim", "Al-'Alim", "Al-Qayyum"], answer: 0, exp: "Limpaan nikmat kepada seluruh makhluk membuktikan kasih sayang Allah (Al-Wadud)." },
 
-      // ================= 4. FIKIH: KETENTUAN & HIKMAH IBADAH PUASA (20 SOAL) =================
-      { topic: "Ketentuan Puasa", q: "Menurut bahasa (etimologi), puasa (ash-shaum) memiliki arti ...", options: ["Menahan diri dari sesuatu", "Makan dan minum", "Membersihkan harta", "Mengunjungi Baitullah"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Menahan diri dari makan, minum, dan segala hal yang membatalkan puasa mulai terbit fajar hingga terbenam matahari disertai niat disebut ...", options: ["Puasa", "Salat", "Zakat", "Iktikaf"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Perintah melaksanakan ibadah puasa wajib di bulan Ramadan terdapat dalam Al-Qur'an surah ...", options: ["Al-Baqarah ayat 183", "Al-Ma'un ayat 1", "Al-'Asr ayat 2", "Al-Fatihah ayat 5"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Tujuan utama diwajibkannya ibadah puasa Ramadan bagi orang-orang yang beriman adalah agar menjadi pribadi yang ...", options: ["Bertakwa (la'allakum tattaqūn)", "Kaya raya", "Terkenal", "Kuat fisiknya"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Berikut ini yang termasuk rukun puasa adalah ...", options: ["Niat dan menahan diri dari hal yang membatalkan puasa", "Makan sahur dan menyegerakan berbuka", "Membaca Al-Qur'an dan bersedekah", "Salat Tarawih dan Witir"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Salah satu syarat wajib melaksanakan ibadah puasa Ramadan adalah ...", options: ["Beragama Islam, balig, dan berakal sehat", "Anak kecil yang belum balig", "Orang yang sedang hilang akal", "Bayi yang baru lahir"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Berikut ini adalah hal-hal yang membatalkan puasa, kecuali ...", options: ["Makan dan minum karena benar-benar lupa", "Makan dan minum dengan sengaja", "Muntah dengan sengaja", "Hilang akal atau pingsan seharian"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Puasa sunnah yang dilaksanakan pada tanggal 9 Zulhijah bagi umat Islam yang tidak sedang menunaikan ibadah haji adalah puasa ...", options: ["Arafah", "Asyura", "Syawal", "Ayyamul Bidh"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Puasa sunnah yang dikerjakan selama enam hari setelah Hari Raya Idulfitri disebut puasa ...", options: ["Syawal", "Senin Kamis", "Daud", "Tarwiyah"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Puasa sunnah yang dilakukan pada tanggal 13, 14, dan 15 setiap bulan Hijriah disebut puasa ...", options: ["Ayyamul Bidh", "Asyura", "Arafah", "Syawal"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Puasa sunnah yang cara pelaksanaannya sehari berpuasa dan sehari tidak berpuasa adalah puasa ...", options: ["Nabi Daud a.s.", "Senin Kamis", "Asyura", "Arafah"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Puasa sunnah Asyura dilaksanakan setiap tanggal ... pada bulan Muharam.", options: ["10 Muharam", "1 Muharam", "9 Zulhijah", "15 Syakban"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Berikut ini merupakan amalan sunnah saat berpuasa, kecuali ...", options: ["Mengakhirkan waktu berbuka puasa", "Mengakhirkan makan sahur", "Menyegerakan berbuka saat azan Magrib", "Memperbanyak membaca Al-Qur'an dan sedekah"], answer: 0 },
-      { topic: "Ketentuan Puasa", q: "Hari yang diharamkan untuk berpuasa bagi umat Islam adalah ...", options: ["Hari Raya Idulfitri, Iduladha, dan hari Tasyrik", "Hari Senin dan Kamis", "Tanggal 10 Muharam", "Tanggal 9 Zulhijah"], answer: 0 },
-      { topic: "Hikmah Puasa", q: "Ibadah puasa melatih kita untuk merasakan lapar dan dahaga seperti yang dialami fakir miskin. Hikmah puasa ini menumbuhkan sikap ...", options: ["Empati dan kepedulian sosial", "Sombong dan kikir", "Pemarah", "Boros dalam membeli makanan"], answer: 0 },
-      { topic: "Hikmah Puasa", q: "Meskipun sendirian di kamar dan tidak ada orang yang melihat, Fajar tidak minum air karena takut kepada Allah SWT. Hal ini menunjukkan hikmah puasa dalam melatih ...", options: ["Kejujuran dan pengendalian diri", "Kemalasan", "Keberanian berkelahi", "Kecerdasan berhitung"], answer: 0 },
-      { topic: "Hikmah Puasa", q: "Dari segi kesehatan jasmani, ibadah puasa bermanfaat untuk ...", options: ["Mengistirahatkan dan menyehatkan sistem pencernaan", "Membuat tubuh menjadi lemah", "Menambah penyakit lambung", "Mengurangi kecerdasan otak"], answer: 0 },
-      { topic: "Hikmah Puasa", q: "Puasa mengajarkan kedisiplinan waktu karena umat Islam harus memperhatikan jadwal ...", options: ["Imsak, Subuh, dan Magrib", "Berangkat sekolah saja", "Tidur siang", "Bermain sore"], answer: 0 },
-      { topic: "Hikmah Puasa", q: "Menahan amarah dan menjaga lisan dari perkataan kotor saat berpuasa melatih kita menjadi pribadi yang ...", options: ["Sabar dan berakhlak mulia", "Mudah tersinggung", "Suka berdebat", "Acuh tak acuh"], answer: 0 },
-      { topic: "Hikmah Puasa", q: "Pahala puasa sunnah Syawal selama enam hari setelah puasa Ramadan setara dengan berpuasa selama ...", options: ["Satu tahun penuh", "Satu bulan penuh", "Sepuluh hari", "Tiga bulan"], answer: 0 },
+      // ================= 4. AKIDAH: KETELADANAN ASMAUL HUSNA (10 SOAL) =================
+      { category: 4, topic: "Keteladanan Asmaul Husna", q: "Meskipun tidak ada guru yang mengawasi di dalam kelas saat ujian berlangsung, Dinda tetap mengerjakan soal dengan jujur dan tidak menyontek. Sikap Dinda meneladani Asmaul Husna ...", options: ["Al-'Alim", "Asy-Syakur", "Al-Wadud", "Al-Hakim"], answer: 0, exp: "Dinda yakin Allah Maha Mengetahui (Al-'Alim) meskipun tidak dilihat manusia." },
+      { category: 4, topic: "Keteladanan Asmaul Husna", q: "Bima selalu mengucapkan terima kasih ketika dibantu temannya dan rajin beribadah atas nikmat sehat yang diberikan Allah. Perilaku Bima meneladani sifat ...", options: ["Asy-Syakur", "Al-'Alim", "Al-Hakim", "Al-Qawiyy"], answer: 0, exp: "Pandai bersyukur kepada Allah dan berterima kasih kepada sesama meneladani Asy-Syakur." },
+      { category: 4, topic: "Keteladanan Asmaul Husna", q: "Sebagai ketua kelas, Farhan selalu berpikir matang, adil, dan tidak memihak saat menyelesaikan perselisihan antarteman. Farhan meneladani Asmaul Husna ...", options: ["Al-Hakim", "Al-Wadud", "Al-'Alim", "Asy-Syakur"], answer: 0, exp: "Bersikap bijaksana dan adil dalam menyelesaikan masalah meneladani Al-Hakim." },
+      { category: 4, topic: "Keteladanan Asmaul Husna", q: "Siti senang berbagi bekal makanan kepada teman yang lupa membawa bekal serta menyayangi adik-adiknya di rumah. Sikap Siti merupakan teladan dari sifat ...", options: ["Al-Wadud", "Al-'Alim", "Al-Hakim", "Asy-Syakur"], answer: 0, exp: "Menyayangi keluarga dan gemar berbagi kepada sesama meneladani Al-Wadud." },
+      { category: 4, topic: "Keteladanan Asmaul Husna", q: "Cara meneladani Asmaul Husna Al-'Alim bagi seorang pelajar adalah ...", options: ["Rajin belajar dan menuntut ilmu dengan sungguh-sungguh", "Menyombongkan kepintaran di depan teman", "Menyembunyikan catatan agar teman tidak bisa belajar", "Mengeluh saat mendapat tugas sekolah"], answer: 0, exp: "Meneladani Al-'Alim dilakukan dengan semangat mencari ilmu yang bermanfaat." },
+      { category: 4, topic: "Keteladanan Asmaul Husna", q: "Menjaga kerukunan dengan sesama teman tanpa membeda-bedakan suku maupun latar belakang merupakan bentuk pengamalan Asmaul Husna ...", options: ["Al-Wadud", "Al-'Alim", "Asy-Syakur", "Al-Muntaqim"], answer: 0, exp: "Mencintai sesama dan menjaga persaudaraan adalah wujud meneladani Al-Wadud." },
+      { category: 4, topic: "Keteladanan Asmaul Husna", q: "Ketika memperoleh nilai ujian yang memuaskan, sikap yang mencerminkan keteladanan Asy-Syakur adalah ...", options: ["Mengucapkan Alhamdulillah dan tetap rendah hati", "Merasa paling hebat di kelas", "Berhenti belajar karena merasa sudah pintar", "Mengejek teman yang nilainya kecil"], answer: 0, exp: "Mensyukuri nikmat keberhasilan dengan hamdalah dan tetap rendah hati meneladani Asy-Syakur." },
+      { category: 4, topic: "Keteladanan Asmaul Husna", q: "Tidak tergesa-gesa dalam mengambil keputusan dan selalu mempertimbangkan baik-buruknya suatu tindakan adalah wujud meneladani sifat ...", options: ["Al-Hakim", "Al-Wadud", "Al-'Alim", "Asy-Syakur"], answer: 0, exp: "Berpikir jernih dan penuh pertimbangan sebelum bertindak adalah ciri sikap bijaksana (Al-Hakim)." },
+      { category: 4, topic: "Keteladanan Asmaul Husna", q: "Meyakini bahwa Allah SWT mengetahui segala bisikan hati manusia membuat kita selalu berhati-hati dalam bersikap. Keyakinan ini terkait dengan sifat ...", options: ["Al-'Alim", "Al-Wadud", "Asy-Syakur", "Al-Hakim"], answer: 0, exp: "Allah Maha Mengetahui isi hati dan perbuatan tersembunyi (Al-'Alim)." },
+      { category: 4, topic: "Keteladanan Asmaul Husna", q: "Menghargai pemberian orang tua sekecil apa pun dengan wajah ceria merupakan contoh perilaku meneladani ...", options: ["Asy-Syakur", "Al-Hakim", "Al-'Alim", "Al-Jabbar"], answer: 0, exp: "Menghargai setiap pemberian orang lain adalah bentuk syukur (Asy-Syakur)." },
 
-      // ================= 5. SEJARAH PERADABAN ISLAM: KEPEMIMPINAN RASULULLAH DI MADINAH (20 SOAL) =================
-      { topic: "Rasulullah di Madinah", q: "Kota Madinah sebelum kedatangan hijrah Rasulullah SAW bernama ...", options: ["Yatsrib", "Taif", "Habasyah", "Kufah"], answer: 0 },
-      { topic: "Rasulullah di Madinah", q: "Langkah pertama yang dilakukan Rasulullah SAW setibanya di Kota Madinah adalah membangun ...", options: ["Masjid Nabawi", "Istana megah", "Pasar tradisional", "Benteng pertahanan"], answer: 0 },
-      { topic: "Rasulullah di Madinah", q: "Selain sebagai tempat salat berjamaah, Masjid Nabawi pada masa Rasulullah SAW juga berfungsi sebagai ...", options: ["Pusat pendidikan, musyawarah, dan kegiatan sosial", "Tempat berdagang barang mewah", "Tempat perlombaan berkuda", "Gudang penyimpanan senjata saja"], answer: 0 },
-      { topic: "Rasulullah di Madinah", q: "Kaum muslimin yang ikut berhijrah bersama Rasulullah SAW dari Makkah ke Madinah disebut kaum ...", options: ["Muhajirin", "Anshar", "Quraisy", "Badui"], answer: 0 },
-      { topic: "Rasulullah di Madinah", q: "Penduduk asli Kota Madinah yang menyambut, menolong, dan memberi tempat tinggal kepada kaum Muhajirin disebut kaum ...", options: ["Anshar", "Muhajirin", "Aus", "Khazraj"], answer: 0 },
-      { topic: "Rasulullah di Madinah", q: "Untuk mempererat persatuan umat Islam di Madinah, Rasulullah SAW mempersaudarakan antara ...", options: ["Kaum Muhajirin dan kaum Anshar", "Suku Quraisy dan penduduk Taif", "Penduduk Makkah dan Habasyah", "Kaum Yahudi dan Nasrani"], answer: 0 },
-      { topic: "Rasulullah di Madinah", q: "Sahabat dari kaum Anshar yang dipersaudarakan dengan Abdurrahman bin Auf (Muhajirin) adalah ...", options: ["Sa'ad bin Rabi'", "Bilal bin Rabah", "Umar bin Khattab", "Ali bin Abi Thalib"], answer: 0 },
-      { topic: "Rasulullah di Madinah", q: "Perjanjian tertulis yang dibuat Rasulullah SAW untuk mengatur kerukunan antara kaum muslimin dan penduduk non-muslim di Madinah dikenal dengan nama ...", options: ["Piagam Madinah", "Perjanjian Hudaibiyah", "Baiat Aqabah", "Fathu Makkah"], answer: 0 },
-      { topic: "Rasulullah di Madinah", q: "Dua suku besar di Madinah yang sebelumnya sering berperang dan berhasil didamaikan oleh Rasulullah SAW adalah suku ...", options: ["Aus dan Khazraj", "Quraisy dan Bani Hasyim", "Bani Quraizhah dan Bani Nadhir", "Kinanah dan Khuza'ah"], answer: 0 },
-      { topic: "Rasulullah di Madinah", q: "Salah satu isi pokok Piagam Madinah adalah ...", options: ["Kebebasan beragama dan kewajiban bersama menjaga keamanan Madinah", "Seluruh penduduk wajib memeluk Islam secara paksa", "Larangan berdagang bagi penduduk non-muslim", "Pengusiran seluruh suku dari Madinah"], answer: 0 },
-      { topic: "Keteladanan Kepemimpinan", q: "Dalam memimpin masyarakat Madinah, Rasulullah SAW selalu mengajak para sahabat berdiskusi sebelum memutuskan perkara penting. Sifat kepemimpinan ini disebut ...", options: ["Musyawarah", "Otoriter", "Egois", "Acuh tak acuh"], answer: 0 },
-      { topic: "Keteladanan Kepemimpinan", q: "Rasulullah SAW tidak pernah membeda-bedakan derajat antara si kaya dan si miskin dalam menegakkan hukum. Hal ini mencerminkan sifat pemimpin yang ...", options: ["Adil", "Toleran", "Dermawan", "Pemberani"], answer: 0 },
-      { topic: "Keteladanan Kepemimpinan", q: "Meskipun menjadi pemimpin tertinggi di Madinah, Rasulullah SAW tetap tinggal di rumah sederhana dan ikut bekerja membangun masjid. Sifat ini menunjukkan sikap ...", options: ["Rendah hati (tawaduk)", "Sombong", "Ingin dipuji", "Pemalu"], answer: 0 },
-      { topic: "Keteladanan Kepemimpinan", q: "Rasulullah SAW melindungi hak-hak warga Yahudi dan Nasrani di Madinah selama mereka tidak berkhianat. Sikap Rasulullah ini merupakan teladan ...", options: ["Toleransi beragama", "Ketegasan perang", "Kemandirian ekonomi", "Kesederhanaan"], answer: 0 },
-      { topic: "Keteladanan Kepemimpinan", q: "Contoh penerapan sikap musyawarah yang meneladani Rasulullah SAW di lingkungan sekolah adalah ...", options: ["Berdiskusi menentukan ketua kelas dan jadwal piket bersama", "Memaksakan pendapat sendiri kepada teman", "Menolak hasil keputusan rapat kelas", "Memilih teman dekat saja untuk menjadi pengurus"], answer: 0 },
-      { topic: "Keteladanan Kepemimpinan", q: "Ketika ada teman yang berbeda agama sedang merayakan hari besarnya, sikap toleransi yang sesuai teladan Rasulullah SAW adalah ...", options: ["Menghormati dan tidak mengganggu ibadahnya", "Mengejek tata cara ibadahnya", "Ikut campur dalam ritual ibadahnya", "Menjauhinya dalam pergaulan"], answer: 0 },
-      { topic: "Keteladanan Kepemimpinan", q: "Dalam bidang ekonomi di Madinah, Rasulullah SAW membangun pasar yang jujur tanpa riba dan penipuan. Teladan yang dapat kita ambil saat berjual beli adalah ...", options: ["Jujur dalam menimbang dan tidak curang", "Mengurangi takaran agar untung besar", "Menimbun barang saat langka", "Menjual barang rusak tanpa memberi tahu"], answer: 0 },
-      { topic: "Keteladanan Kepemimpinan", q: "Keberhasilan Rasulullah SAW membangun masyarakat Madinah yang damai dan maju didukung oleh akhlak beliau yang mulia, sehingga mendapat gelar ...", options: ["Al-Amin (dapat dipercaya)", "Asadullah (singa Allah)", "Al-Faruq (pembeda)", "Dzun Nurain"], answer: 0 },
-      { topic: "Keteladanan Kepemimpinan", q: "Persaudaraan antara kaum Muhajirin dan Anshar didasari oleh ikatan ...", options: ["Keimanan dan ukhuwah Islamiyah", "Kesamaan suku dan keturunan", "Kepentingan harta kekayaan", "Kekuasaan politik"], answer: 0 },
-      { topic: "Keteladanan Kepemimpinan", q: "Menjadi ketua kelompok belajar yang mau mendengarkan saran anggota dan membagi tugas secara merata adalah contoh meneladani sifat Rasulullah SAW, yaitu ...", options: ["Adil dan gemar bermusyawarah", "Suka memerintah", "Ingin menang sendiri", "Bekerja sendirian"], answer: 0 }
+      // ================= 5. AKHLAK: AKHLAK TERPUJI KEPADA ALLAH SWT (10 SOAL) =================
+      { category: 5, topic: "Akhlak Terpuji", q: "Memohon sesuatu kebaikan atau perlindungan kepada Allah SWT dengan penuh kerendahan hati disebut ...", options: ["Berdoa", "Ikhtiar", "Tawakal", "Husnuzan"], answer: 0, exp: "Berdoa adalah memohon pertolongan dan kebaikan kepada Allah SWT." },
+      { category: 5, topic: "Akhlak Terpuji", q: "Usaha atau upaya sungguh-sungguh yang dilakukan manusia untuk mencapai suatu tujuan yang diinginkan disebut ...", options: ["Ikhtiar", "Tawakal", "Qanaah", "Husnuzan"], answer: 0, exp: "Ikhtiar berarti berusaha secara maksimal sesuai kemampuan." },
+      { category: 5, topic: "Akhlak Terpuji", q: "Menyerahkan segala hasil usaha sepenuhnya kepada keputusan Allah SWT setelah berusaha maksimal disebut ...", options: ["Tawakal", "Ikhtiar", "Husnuzan", "Istikamah"], answer: 0, exp: "Tawakal adalah berserah diri kepada Allah setelah berikhtiar dan berdoa." },
+      { category: 5, topic: "Akhlak Terpuji", q: "Sikap selalu berbaik sangka terhadap segala ketetapan dan takdir Allah SWT disebut ...", options: ["Husnuzan", "Suuzan", "Takabur", "Riya"], answer: 0, exp: "Husnuzan berasal dari kata 'husnu' (baik) dan 'zhan' (prasangka)." },
+      { category: 5, topic: "Akhlak Terpuji", q: "Berikut ini yang merupakan adab berdoa kepada Allah SWT adalah ...", options: ["Mengawali dengan memuji Allah dan membaca selawat", "Berdoa dengan suara berteriak-teriak", "Meminta keburukan bagi orang lain", "Berdoa dengan tergesa-gesa tanpa khusyuk"], answer: 0, exp: "Adab berdoa meliputi menyucikan diri, memuji Allah, berselawat, dan merendahkan suara." },
+      { category: 5, topic: "Akhlak Terpuji", q: "Lawannya sikap husnuzan adalah suuzan, yang memiliki arti ...", options: ["Berburuk sangka", "Berbaik sangka", "Rendah hati", "Berserah diri"], answer: 0, exp: "Suuzan artinya berburuk sangka dan merupakan akhlak tercela." },
+      { category: 5, topic: "Akhlak Terpuji", q: "Urutan sikap yang benar bagi seorang muslim dalam meraih cita-cita adalah ...", options: ["Ikhtiar, berdoa, lalu bertawakal", "Tawakal saja tanpa mau berusaha", "Berdoa saja tanpa belajar", "Mengeluh lalu menyerah"], answer: 0, exp: "Islam mengajarkan berusaha (ikhtiar), memohon (doa), lalu berserah diri (tawakal)." },
+      { category: 5, topic: "Akhlak Terpuji", q: "Orang yang senantiasa berhusnuzan kepada Allah SWT ketika tertimpa musibah akan merasa ...", options: ["Tenang dan yakin ada hikmah di baliknya", "Marah dan menyalahkan keadaan", "Putus asa dari rahmat Allah", "Iri melihat keberhasilan orang lain"], answer: 0, exp: "Berbaik sangka kepada Allah membuat hati tenang karena yakin Allah Maha Baik." },
+      { category: 5, topic: "Akhlak Terpuji", q: "Waktu-waktu mustajab (utama) untuk memanjatkan doa kepada Allah SWT antara lain ...", options: ["Sepertiga malam terakhir dan saat sujud", "Ketika sedang marah besar", "Saat sedang bermain gim", "Ketika sedang mengobrol di kelas"], answer: 0, exp: "Sepertiga malam terakhir, saat sujud, dan antara azan-ikamah adalah waktu mustajab berdoa." },
+      { category: 5, topic: "Akhlak Terpuji", q: "Allah SWT tidak akan mengubah nasib suatu kaum sehingga mereka mengubah keadaan yang ada pada diri mereka sendiri. Ayat ini memerintahkan kita untuk ...", options: ["Berikhtiar", "Bermalas-malasan", "Menunggu keajaiban", "Bergantung pada orang lain"], answer: 0, exp: "Potongan Q.S. Ar-Ra'd ayat 11 tersebut menegaskan pentingnya berikhtiar." },
+
+      // ================= 6. AKHLAK: PENERAPAN AKHLAK TERPUJI (10 SOAL) =================
+      { category: 6, topic: "Penerapan Akhlak", q: "Raka akan mengikuti lomba pidato tingkat kecamatan. Setiap hari ia berlatih vokal dan menghafal teks dengan tekun. Sikap Raka menunjukkan ...", options: ["Ikhtiar maksimal", "Tawakal", "Husnuzan", "Qanaah"], answer: 0, exp: "Berlatih tekun sebelum lomba adalah wujud nyata ikhtiar." },
+      { category: 6, topic: "Penerapan Akhlak", q: "Setelah belajar keras dan berdoa menjelang ujian, Nisa menyerahkan hasil nilainya kepada Allah SWT dengan hati tenang. Perilaku Nisa mencerminkan ...", options: ["Tawakal", "Ikhtiar", "Suuzan", "Takabur"], answer: 0, exp: "Menyerahkan hasil akhir kepada Allah setelah berusaha adalah tawakal." },
+      { category: 6, topic: "Penerapan Akhlak", q: "Hujan deras turun saat Andi hendak pergi bermain bola. Andi tetap tersenyum dan berpikir bahwa hujan adalah berkah bagi tanaman. Sikap Andi adalah contoh ...", options: ["Husnuzan kepada Allah", "Ikhtiar", "Tawakal", "Suuzan"], answer: 0, exp: "Melihat sisi positif dari ketetapan Allah adalah penerapan husnuzan." },
+      { category: 6, topic: "Penerapan Akhlak", q: "Meskipun belum berhasil menjadi juara pertama dalam lomba menggambar, Zahra tidak kecewa. Ia yakin Allah sedang melatihnya agar lebih tekun berlatih. Sikap Zahra menunjukkan ...", options: ["Husnuzan dan tawakal", "Putus asa", "Sombong", "Suuzan"], answer: 0, exp: "Menerima kekalahan dengan lapang dada dan prasangka baik adalah husnuzan dan tawakal." },
+      { category: 6, topic: "Penerapan Akhlak", q: "Ketika sedang sakit, contoh penerapan ikhtiar yang tepat adalah ...", options: ["Berobat ke dokter dan minum obat secara teratur", "Hanya tidur tanpa mau minum obat", "Mengeluh sepanjang hari", "Menyalahkan cuaca"], answer: 0, exp: "Berobat dan menjaga istirahat merupakan bentuk ikhtiar mencari kesembuhan." },
+      { category: 6, topic: "Penerapan Akhlak", q: "Sikap khusyuk dalam berdoa dapat ditunjukkan dengan cara ...", options: ["Menghadirkan hati, merendahkan diri, dan penuh harap kepada Allah", "Menoleh ke kanan dan ke kiri saat berdoa", "Membaca doa sambil bercanda", "Memaksa Allah agar segera mengabulkan doa"], answer: 0, exp: "Khusyuk berarti fokus menghadirkan hati dan merendahkan diri di hadapan Allah." },
+      { category: 6, topic: "Penerapan Akhlak", q: "Manfaat membiasakan sikap tawakal dalam kehidupan sehari-hari adalah ...", options: ["Hati menjadi tenteram dan terhindar dari rasa cemas berlebihan", "Menjadi malas bekerja dan belajar", "Merasa paling benar sendiri", "Disegani karena kekayaan"], answer: 0, exp: "Tawakal menumbuhkan ketenangan batin karena percaya penuh pada keputusan Allah." },
+      { category: 6, topic: "Penerapan Akhlak", q: "Seseorang yang bertawakal tanpa didahului dengan ikhtiar disebut tawakal yang keliru karena ...", options: ["Menyerah sebelum berusaha", "Terlalu banyak bekerja", "Sering berdoa di masjid", "Selalu membantu sesama"], answer: 0, exp: "Tawakal harus didahului usaha, bukan pasrah tanpa melakukan apa-apa." },
+      { category: 6, topic: "Penerapan Akhlak", q: "Ketika doa kita belum langsung dikabulkan oleh Allah SWT, sikap husnuzan yang benar adalah ...", options: ["Yakin Allah akan mengabulkannya di waktu yang paling tepat", "Berhenti berdoa selamanya", "Menganggap Allah tidak sayang", "Marah kepada orang tua"], answer: 0, exp: "Allah selalu mengabulkan doa hamba-Nya di waktu dan cara yang terbaik." },
+      { category: 6, topic: "Penerapan Akhlak", q: "Menjaga kesehatan tubuh dengan makan makanan bergizi dan berolahraga merupakan bentuk ... dalam menjaga amanah Allah.", options: ["Ikhtiar", "Tawakal", "Doa", "Zikir"], answer: 0, exp: "Merawat tubuh agar tetap sehat adalah wujud ikhtiar." },
+
+      // ================= 7. FIKIH: KETENTUAN PUASA WAJIB & SUNNAH (10 SOAL) =================
+      { category: 7, topic: "Ketentuan Puasa", q: "Menurut bahasa (etimologi), puasa (ash-shaum) memiliki arti ...", options: ["Menahan diri dari sesuatu", "Makan dan minum", "Membersihkan harta", "Mengunjungi Baitullah"], answer: 0, exp: "Secara bahasa, ash-shaum artinya menahan diri." },
+      { category: 7, topic: "Ketentuan Puasa", q: "Menahan diri dari makan, minum, dan segala hal yang membatalkan puasa mulai terbit fajar hingga terbenam matahari disertai niat disebut ...", options: ["Puasa", "Salat", "Zakat", "Iktikaf"], answer: 0, exp: "Itulah pengertian puasa secara istilah syariat Islam." },
+      { category: 7, topic: "Ketentuan Puasa", q: "Perintah melaksanakan ibadah puasa wajib di bulan Ramadan terdapat dalam Al-Qur'an surah ...", options: ["Al-Baqarah ayat 183", "Al-Ma'un ayat 1", "Al-'Asr ayat 2", "Al-Fatihah ayat 5"], answer: 0, exp: "Q.S. Al-Baqarah ayat 183 diawali dengan 'Ya ayyuhalladzina amanu kutiba 'alaikumush-shiyam...'." },
+      { category: 7, topic: "Ketentuan Puasa", q: "Berikut ini yang termasuk rukun puasa adalah ...", options: ["Niat dan menahan diri dari hal yang membatalkan puasa", "Makan sahur dan menyegerakan berbuka", "Membaca Al-Qur'an dan bersedekah", "Salat Tarawih dan Witir"], answer: 0, exp: "Rukun puasa ada dua: berniat dan menahan diri dari pembatal puasa sejak fajar hingga Magrib." },
+      { category: 7, topic: "Ketentuan Puasa", q: "Salah satu syarat wajib melaksanakan ibadah puasa Ramadan adalah ...", options: ["Beragama Islam, balig, dan berakal sehat", "Anak kecil yang belum balig", "Orang yang sedang hilang akal", "Bayi yang baru lahir"], answer: 0, exp: "Syarat wajib puasa antara lain Islam, balig, berakal sehat, dan mampu." },
+      { category: 7, topic: "Ketentuan Puasa", q: "Berikut ini adalah hal-hal yang membatalkan puasa, kecuali ...", options: ["Makan dan minum karena benar-benar lupa", "Makan dan minum dengan sengaja", "Muntah dengan sengaja", "Hilang akal atau pingsan seharian"], answer: 0, exp: "Makan atau minum karena benar-benar lupa tidak membatalkan puasa." },
+      { category: 7, topic: "Ketentuan Puasa", q: "Puasa sunnah yang dilaksanakan pada tanggal 9 Zulhijah bagi umat Islam yang tidak sedang menunaikan ibadah haji adalah puasa ...", options: ["Arafah", "Asyura", "Syawal", "Ayyamul Bidh"], answer: 0, exp: "Puasa Arafah dikerjakan pada 9 Zulhijah bertepatan dengan jemaah haji wukuf di Arafah." },
+      { category: 7, topic: "Ketentuan Puasa", q: "Puasa sunnah yang dikerjakan selama enam hari setelah Hari Raya Idulfitri disebut puasa ...", options: ["Syawal", "Senin Kamis", "Daud", "Tarwiyah"], answer: 0, exp: "Puasa Syawal dilaksanakan selama 6 hari di bulan Syawal." },
+      { category: 7, topic: "Ketentuan Puasa", q: "Puasa sunnah yang dilakukan pada tanggal 13, 14, dan 15 setiap bulan Hijriah disebut puasa ...", options: ["Ayyamul Bidh", "Asyura", "Arafah", "Syawal"], answer: 0, exp: "Ayyamul Bidh artinya hari-hari putih (saat bulan purnama tanggal 13, 14, 15 Hijriah)." },
+      { category: 7, topic: "Ketentuan Puasa", q: "Puasa sunnah Asyura dilaksanakan setiap tanggal ... pada bulan Muharam.", options: ["10 Muharam", "1 Muharam", "9 Zulhijah", "15 Syakban"], answer: 0, exp: "Puasa Asyura dilaksanakan pada tanggal 10 Muharam." },
+
+      // ================= 8. FIKIH: HIKMAH IBADAH PUASA (10 SOAL) =================
+      { category: 8, topic: "Hikmah Puasa", q: "Tujuan utama diwajibkannya ibadah puasa Ramadan bagi orang-orang yang beriman adalah agar menjadi pribadi yang ...", options: ["Bertakwa (la'allakum tattaqūn)", "Kaya raya", "Terkenal", "Kuat fisiknya"], answer: 0, exp: "Akhir Q.S. Al-Baqarah ayat 183 menyebutkan 'la'allakum tattaqun' (agar kamu bertakwa)." },
+      { category: 8, topic: "Hikmah Puasa", q: "Ibadah puasa melatih kita untuk merasakan lapar dan dahaga seperti yang dialami fakir miskin. Hikmah puasa ini menumbuhkan sikap ...", options: ["Empati dan kepedulian sosial", "Sombong dan kikir", "Pemarah", "Boros dalam membeli makanan"], answer: 0, exp: "Merasakan lapar menumbuhkan rasa empati untuk berbagi kepada sesama." },
+      { category: 8, topic: "Hikmah Puasa", q: "Meskipun sendirian di kamar dan tidak ada orang yang melihat, Fajar tidak minum air karena takut kepada Allah SWT. Hal ini menunjukkan hikmah puasa dalam melatih ...", options: ["Kejujuran dan pengendalian diri", "Kemalasan", "Keberanian berkelahi", "Kecerdasan berhitung"], answer: 0, exp: "Puasa melatih kejujuran (muraqabah) karena hanya diri sendiri dan Allah yang tahu." },
+      { category: 8, topic: "Hikmah Puasa", q: "Dari segi kesehatan jasmani, ibadah puasa bermanfaat untuk ...", options: ["Mengistirahatkan dan menyehatkan sistem pencernaan", "Membuat tubuh menjadi lemah", "Menambah penyakit lambung", "Mengurangi kecerdasan otak"], answer: 0, exp: "Puasa memberi waktu istirahat bagi organ pencernaan sehingga tubuh lebih sehat." },
+      { category: 8, topic: "Hikmah Puasa", q: "Puasa mengajarkan kedisiplinan waktu karena umat Islam harus memperhatikan jadwal ...", options: ["Imsak, Subuh, dan Magrib", "Berangkat sekolah saja", "Tidur siang", "Bermain sore"], answer: 0, exp: "Ketepatan waktu sahur, Subuh, dan berbuka saat Magrib melatih disiplin tinggi." },
+      { category: 8, topic: "Hikmah Puasa", q: "Menahan amarah dan menjaga lisan dari perkataan kotor saat berpuasa melatih kita menjadi pribadi yang ...", options: ["Sabar dan berakhlak mulia", "Mudah tersinggung", "Suka berdebat", "Acuh tak acuh"], answer: 0, exp: "Puasa bukan hanya menahan lapar, tetapi juga menahan emosi dan menjaga lisan." },
+      { category: 8, topic: "Hikmah Puasa", q: "Pahala puasa sunnah Syawal selama enam hari setelah puasa Ramadan setara dengan berpuasa selama ...", options: ["Satu tahun penuh", "Satu bulan penuh", "Sepuluh hari", "Tiga bulan"], answer: 0, exp: "Sesuai hadis Nabi, puasa Ramadan ditambah 6 hari Syawal pahalanya seperti puasa setahun penuh." },
+      { category: 8, topic: "Hikmah Puasa", q: "Saat bulan Ramadan, keluarga Zahra rutin membagikan paket takjil kepada tetangga dan musafir di jalan. Perilaku ini mencerminkan hikmah puasa berupa ...", options: ["Meningkatnya kedermawanan dan kepedulian sosial", "Keinginan untuk dipuji tetangga", "Pemborosan harta keluarga", "Persaingan antarwarga"], answer: 0, exp: "Puasa mendorong umat Islam untuk lebih dermawan dan peduli kepada sesama." },
+      { category: 8, topic: "Hikmah Puasa", q: "Rafi tetap bersemangat belajar dan membaca Al-Qur'an meskipun sedang berpuasa di siang hari. Hal ini menunjukkan bahwa puasa ...", options: ["Bukan penghalang untuk tetap produktif beribadah dan belajar", "Membuat siswa boleh tidur seharian", "Hanya dilakukan saat hari libur", "Mengurangi semangat menuntut ilmu"], answer: 0, exp: "Puasa justru melatih ketangguhan jiwa untuk tetap beramal baik." },
+      { category: 8, topic: "Hikmah Puasa", q: "Dengan terbiasa menahan diri dari hal yang halal di siang hari saat berpuasa, seorang muslim akan lebih mudah ...", options: ["Menjauhi perbuatan yang diharamkan Allah SWT", "Mengikuti hawa nafsu", "Berbuat curang kepada teman", "Melalaikan salat lima waktu"], answer: 0, exp: "Latihan menahan diri saat puasa memperkuat benteng ketakwaan dari perbuatan dosa." },
+
+      // ================= 9. SEJARAH PERADABAN ISLAM: UPAYA RASULULLAH DI MADINAH (10 SOAL) =================
+      { category: 9, topic: "Rasulullah di Madinah", q: "Kota Madinah sebelum kedatangan hijrah Rasulullah SAW bernama ...", options: ["Yatsrib", "Taif", "Habasyah", "Kufah"], answer: 0, exp: "Dahulu Kota Madinah bernama Yatsrib, lalu diubah menjadi Madinatun Nabi (Madinah)." },
+      { category: 9, topic: "Rasulullah di Madinah", q: "Langkah pertama yang dilakukan Rasulullah SAW setibanya di Kota Madinah adalah membangun ...", options: ["Masjid Nabawi", "Istana megah", "Pasar tradisional", "Benteng pertahanan"], answer: 0, exp: "Membangun Masjid Nabawi adalah langkah pertama Rasulullah saat tiba di Madinah." },
+      { category: 9, topic: "Rasulullah di Madinah", q: "Selain sebagai tempat salat berjamaah, Masjid Nabawi pada masa Rasulullah SAW juga berfungsi sebagai ...", options: ["Pusat pendidikan, musyawarah, dan kegiatan sosial", "Tempat berdagang barang mewah", "Tempat perlombaan berkuda", "Gudang penyimpanan senjata saja"], answer: 0, exp: "Masjid Nabawi menjadi pusat pembinaan umat, musyawarah, dan kegiatan sosial." },
+      { category: 9, topic: "Rasulullah di Madinah", q: "Kaum muslimin yang ikut berhijrah bersama Rasulullah SAW dari Makkah ke Madinah disebut kaum ...", options: ["Muhajirin", "Anshar", "Quraisy", "Badui"], answer: 0, exp: "Muhajirin artinya orang-orang yang berhijrah dari Makkah ke Madinah." },
+      { category: 9, topic: "Rasulullah di Madinah", q: "Penduduk asli Kota Madinah yang menyambut, menolong, dan memberi tempat tinggal kepada kaum Muhajirin disebut kaum ...", options: ["Anshar", "Muhajirin", "Aus", "Khazraj"], answer: 0, exp: "Anshar artinya kaum penolong dari penduduk asli Madinah." },
+      { category: 9, topic: "Rasulullah di Madinah", q: "Untuk mempererat persatuan umat Islam di Madinah, Rasulullah SAW mempersaudarakan antara ...", options: ["Kaum Muhajirin dan kaum Anshar", "Suku Quraisy dan penduduk Taif", "Penduduk Makkah dan Habasyah", "Kaum Yahudi dan Nasrani"], answer: 0, exp: "Rasulullah mempersaudarakan kaum Muhajirin dan Anshar atas dasar ukhuwah Islamiyah." },
+      { category: 9, topic: "Rasulullah di Madinah", q: "Sahabat dari kaum Anshar yang dipersaudarakan dengan Abdurrahman bin Auf (Muhajirin) adalah ...", options: ["Sa'ad bin Rabi'", "Bilal bin Rabah", "Umar bin Khattab", "Ali bin Abi Thalib"], answer: 0, exp: "Abdurrahman bin Auf dipersaudarakan dengan Sa'ad bin Rabi' dari kaum Anshar." },
+      { category: 9, topic: "Rasulullah di Madinah", q: "Perjanjian tertulis yang dibuat Rasulullah SAW untuk mengatur kerukunan antara kaum muslimin dan penduduk non-muslim di Madinah dikenal dengan nama ...", options: ["Piagam Madinah", "Perjanjian Hudaibiyah", "Baiat Aqabah", "Fathu Makkah"], answer: 0, exp: "Piagam Madinah (Shahifah Madinah) adalah konstitusi tertulis pertama yang menjamin kerukunan." },
+      { category: 9, topic: "Rasulullah di Madinah", q: "Dua suku besar di Madinah yang sebelumnya sering berperang dan berhasil didamaikan oleh Rasulullah SAW adalah suku ...", options: ["Aus dan Khazraj", "Quraisy dan Bani Hasyim", "Bani Quraizhah dan Bani Nadhir", "Kinanah dan Khuza'ah"], answer: 0, exp: "Suku Aus dan Khazraj dipersatukan oleh Islam sehingga menjadi kaum Anshar." },
+      { category: 9, topic: "Rasulullah di Madinah", q: "Salah satu isi pokok Piagam Madinah adalah ...", options: ["Kebebasan beragama dan kewajiban bersama menjaga keamanan Madinah", "Seluruh penduduk wajib memeluk Islam secara paksa", "Larangan berdagang bagi penduduk non-muslim", "Pengusiran seluruh suku dari Madinah"], answer: 0, exp: "Piagam Madinah menjamin kebebasan beragama dan kewajiban bersama membela kota Madinah." },
+
+      // ================= 10. SEJARAH PERADABAN ISLAM: KETELADANAN KEPEMIMPINAN (10 SOAL) =================
+      { category: 10, topic: "Keteladanan Kepemimpinan", q: "Dalam memimpin masyarakat Madinah, Rasulullah SAW selalu mengajak para sahabat berdiskusi sebelum memutuskan perkara penting. Sifat kepemimpinan ini disebut ...", options: ["Musyawarah", "Otoriter", "Egois", "Acuh tak acuh"], answer: 0, exp: "Rasulullah SAW senantiasa mengutamakan musyawarah dalam mengambil keputusan bersama." },
+      { category: 10, topic: "Keteladanan Kepemimpinan", q: "Rasulullah SAW tidak pernah membeda-bedakan derajat antara si kaya dan si miskin dalam menegakkan hukum. Hal ini mencerminkan sifat pemimpin yang ...", options: ["Adil", "Toleran", "Dermawan", "Pemberani"], answer: 0, exp: "Menegakkan hukum tanpa pandang bulu menunjukkan keadilan Rasulullah SAW." },
+      { category: 10, topic: "Keteladanan Kepemimpinan", q: "Meskipun menjadi pemimpin tertinggi di Madinah, Rasulullah SAW tetap tinggal di rumah sederhana dan ikut bekerja membangun masjid. Sifat ini menunjukkan sikap ...", options: ["Rendah hati (tawaduk)", "Sombong", "Ingin dipuji", "Pemalu"], answer: 0, exp: "Kesederhanaan dan kesediaan bekerja bersama rakyat menunjukkan sifat rendah hati (tawaduk)." },
+      { category: 10, topic: "Keteladanan Kepemimpinan", q: "Rasulullah SAW melindungi hak-hak warga Yahudi dan Nasrani di Madinah selama mereka tidak berkhianat. Sikap Rasulullah ini merupakan teladan ...", options: ["Toleransi beragama", "Ketegasan perang", "Kemandirian ekonomi", "Kesederhanaan"], answer: 0, exp: "Menghormati dan melindungi warga non-muslim yang hidup damai adalah wujud toleransi." },
+      { category: 10, topic: "Keteladanan Kepemimpinan", q: "Contoh penerapan sikap musyawarah yang meneladani Rasulullah SAW di lingkungan sekolah adalah ...", options: ["Berdiskusi menentukan ketua kelas dan jadwal piket bersama", "Memaksakan pendapat sendiri kepada teman", "Menolak hasil keputusan rapat kelas", "Memilih teman dekat saja untuk menjadi pengurus"], answer: 0, exp: "Berdiskusi untuk mufakat adalah penerapan musyawarah di kelas." },
+      { category: 10, topic: "Keteladanan Kepemimpinan", q: "Ketika ada teman yang berbeda agama sedang merayakan hari besarnya, sikap toleransi yang sesuai teladan Rasulullah SAW adalah ...", options: ["Menghormati dan tidak mengganggu ibadahnya", "Mengejek tata cara ibadahnya", "Ikut campur dalam ritual ibadahnya", "Menjauhinya dalam pergaulan"], answer: 0, exp: "Toleransi berarti saling menghormati dan tidak mengganggu umat agama lain beribadah." },
+      { category: 10, topic: "Keteladanan Kepemimpinan", q: "Dalam bidang ekonomi di Madinah, Rasulullah SAW membangun pasar yang jujur tanpa riba dan penipuan. Teladan yang dapat kita ambil saat berjual beli adalah ...", options: ["Jujur dalam menimbang dan tidak curang", "Mengurangi takaran agar untung besar", "Menimbun barang saat langka", "Menjual barang rusak tanpa memberi tahu"], answer: 0, exp: "Kejujuran dalam bertransaksi merupakan teladan kepemimpinan Rasulullah di bidang ekonomi." },
+      { category: 10, topic: "Keteladanan Kepemimpinan", q: "Keberhasilan Rasulullah SAW membangun masyarakat Madinah yang damai dan maju didukung oleh akhlak beliau yang mulia, sehingga mendapat gelar ...", options: ["Al-Amin (dapat dipercaya)", "Asadullah (singa Allah)", "Al-Faruq (pembeda)", "Dzun Nurain"], answer: 0, exp: "Sejak muda hingga menjadi pemimpin, Rasulullah dikenal sebagai Al-Amin (orang yang dapat dipercaya)." },
+      { category: 10, topic: "Keteladanan Kepemimpinan", q: "Persaudaraan antara kaum Muhajirin dan Anshar didasari oleh ikatan ...", options: ["Keimanan dan ukhuwah Islamiyah", "Kesamaan suku dan keturunan", "Kepentingan harta kekayaan", "Kekuasaan politik"], answer: 0, exp: "Ikatan iman (ukhuwah Islamiyah) melampaui batas suku dan asal daerah." },
+      { category: 10, topic: "Keteladanan Kepemimpinan", q: "Menjadi ketua kelompok belajar yang mau mendengarkan saran anggota dan membagi tugas secara merata adalah contoh meneladani sifat Rasulullah SAW, yaitu ...", options: ["Adil dan gemar bermusyawarah", "Suka memerintah", "Ingin menang sendiri", "Bekerja sendirian"], answer: 0, exp: "Mendengarkan anggota dan membagi tugas secara merata mencerminkan musyawarah dan adil." }
     ];
 
     let activeQuestions = [];
@@ -475,9 +686,19 @@
         return;
       }
 
-      // Acak 100 soal lalu ambil 20 soal, serta acak urutan opsi jawabannya
-      const selected = shuffleArray(questionBank).slice(0, 20);
-      activeQuestions = selected.map((item) => {
+      // STRATIFIED RANDOM SAMPLING:
+      // Mengambil 2 soal acak dari MASING-MASING 10 kategori kisi-kisi (total 20 soal)
+      // sehingga setiap sesi latihan dijamin mencakup seluruh materi!
+      let pickedQuestions = [];
+      for (let cat = 1; cat <= 10; cat++) {
+        const catQuestions = questionBank.filter(item => item.category === cat);
+        const twoRandom = shuffleArray(catQuestions).slice(0, 2);
+        pickedQuestions.push(...twoRandom);
+      }
+
+      // Acak urutan ke-20 soal terpilih serta acak opsi jawabannya
+      const randomizedSession = shuffleArray(pickedQuestions);
+      activeQuestions = randomizedSession.map((item) => {
         const correctText = item.options[item.answer];
         const shuffledOptions = shuffleArray(item.options);
         const newAnswerIndex = shuffledOptions.indexOf(correctText);
@@ -485,7 +706,8 @@
           topic: item.topic,
           q: item.q,
           options: shuffledOptions,
-          answer: newAnswerIndex
+          answer: newAnswerIndex,
+          exp: item.exp
         };
       });
 
@@ -499,12 +721,26 @@
       renderQuestion();
     }
 
+    function updateLiveScore() {
+      let correctSoFar = 0;
+      activeQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] !== null && userAnswers[idx] === q.answer) {
+          correctSoFar++;
+        }
+      });
+      document.getElementById("live-benar").textContent = `Benar: ${correctSoFar}`;
+    }
+
     function renderQuestion() {
       const current = activeQuestions[currentIndex];
-      document.getElementById("topic-badge").textContent = current.topic;
+      const userChoice = userAnswers[currentIndex];
+      const isAnswered = userChoice !== null;
+
+      document.getElementById("topic-badge").textContent = `📌 ${current.topic}`;
       document.getElementById("question-counter").textContent = `Soal ${currentIndex + 1} / ${activeQuestions.length}`;
       document.getElementById("progress-fill").style.width = `${((currentIndex + 1) / activeQuestions.length) * 100}%`;
       document.getElementById("question-text").innerHTML = `${currentIndex + 1}. ${current.q}`;
+      updateLiveScore();
 
       const optionsContainer = document.getElementById("options-container");
       optionsContainer.innerHTML = "";
@@ -512,17 +748,54 @@
       const letters = ["A", "B", "C", "D"];
       current.options.forEach((opt, idx) => {
         const btn = document.createElement("button");
-        btn.className = "option-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
-        btn.innerHTML = `<strong>${letters[idx]}.</strong> ${opt}`;
+        btn.className = "option-btn";
+
+        // Jika sudah dijawab, tampilkan warna hijau pada kunci & merah jika pilihan user salah
+        if (isAnswered) {
+          btn.disabled = true;
+          if (idx === current.answer) {
+            btn.classList.add("correct");
+          } else if (idx === userChoice && userChoice !== current.answer) {
+            btn.classList.add("wrong");
+          }
+        }
+
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt}</span>`;
         btn.onclick = () => selectOption(idx);
         optionsContainer.appendChild(btn);
       });
 
+      // Tampilkan Instan Feedback jika soal sudah dijawab
+      const feedbackBox = document.getElementById("feedback-box");
+      if (isAnswered) {
+        const isCorrect = userChoice === current.answer;
+        const correctLetter = letters[current.answer];
+        const correctText = current.options[current.answer];
+
+        feedbackBox.classList.remove("hidden", "benar", "salah");
+        if (isCorrect) {
+          feedbackBox.classList.add("benar");
+          feedbackBox.innerHTML = `
+            <div class="feedback-title">✅ Hebat! Jawaban Kamu Benar</div>
+            <div>${current.exp}</div>
+          `;
+        } else {
+          feedbackBox.classList.add("salah");
+          feedbackBox.innerHTML = `
+            <div class="feedback-title">❌ Kurang Tepat! Kunci Jawaban: ${correctLetter}. ${correctText}</div>
+            <div>${current.exp}</div>
+          `;
+        }
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+
       document.getElementById("prev-btn").style.visibility = currentIndex === 0 ? "hidden" : "visible";
-      document.getElementById("next-btn").textContent = currentIndex === activeQuestions.length - 1 ? "Selesai & Lihat Nilai" : "Selanjutnya";
+      document.getElementById("next-btn").textContent = currentIndex === activeQuestions.length - 1 ? "🏁 Selesai & Lihat Nilai" : "Selanjutnya ➡";
     }
 
     function selectOption(idx) {
+      if (userAnswers[currentIndex] !== null) return; // Kunci jawaban setelah memilih agar instan feedback valid
       userAnswers[currentIndex] = idx;
       renderQuestion();
     }
@@ -557,12 +830,17 @@
       });
 
       const score = Math.round((correctCount / activeQuestions.length) * 100);
+      let predicate = "Perlu Belajar Lagi 💪";
+      if (score >= 90) predicate = "Mumtaz! Sangat Memuaskan 🌟";
+      else if (score >= 80) predicate = "Jayyid Jiddan! Baik Sekali 👏";
+      else if (score >= 70) predicate = "Cukup Baik, Terus Berlatih 👍";
 
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.remove("hidden");
 
-      document.getElementById("result-student-info").textContent = `${studentName} (${studentClass})`;
+      document.getElementById("result-student-info").textContent = `${studentName} • Kelas ${studentClass}`;
       document.getElementById("final-score").textContent = score;
+      document.getElementById("predicate-text").textContent = predicate;
       document.getElementById("score-detail").textContent = `Benar: ${correctCount} dari ${activeQuestions.length} soal`;
 
       const reviewContainer = document.getElementById("review-container");
@@ -576,10 +854,11 @@
         const div = document.createElement("div");
         div.className = "review-item";
         div.innerHTML = `
-          <div style="font-size:0.8rem; color:var(--primary); font-weight:700;">[${q.topic}]</div>
-          <div style="font-weight:600; margin:4px 0;">${idx + 1}. ${q.q}</div>
+          <div style="font-size:0.78rem; color:var(--primary-dark); font-weight:700;">📌 ${q.topic}</div>
+          <div style="font-weight:700; margin:4px 0; color:#0f172a;">${idx + 1}. ${q.q}</div>
           <div style="font-size:0.9rem;">Jawaban Kamu: <span class="${isCorrect ? 'status-benar' : 'status-salah'}">${userAnsText} (${isCorrect ? 'Benar' : 'Salah'})</span></div>
-          ${!isCorrect ? `<div style="font-size:0.9rem; color:var(--success);">Kunci Jawaban: <strong>${correctAnsText}</strong></div>` : ''}
+          ${!isCorrect ? `<div style="font-size:0.9rem; color:var(--success); margin-top:2px;">Kunci Jawaban: <strong>${correctAnsText}</strong></div>` : ''}
+          <div style="font-size:0.85rem; color:var(--muted); margin-top:4px; background:#f8fafc; padding:8px 10px; border-radius:8px;">💡 <em>${q.exp}</em></div>
         `;
         reviewContainer.appendChild(div);
       });
