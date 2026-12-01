@@ -3,372 +3,356 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Latihan SAS Bahasa Indonesia Kelas V - Kurikulum Merdeka</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <title>Latihan Soal PLBJ Kelas 5 - SAS Semester 1 (2026/2027)</title>
     <style>
         :root {
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
-            --secondary: #f59e0b;
-            --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
-            --card-bg: #ffffff;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
-            --correct-bg: #dcfce7;
-            --correct-border: #22c55e;
-            --correct-text: #15803d;
+            --primary: #d97706;
+            --primary-dark: #b45309;
+            --secondary: #059669;
+            --bg: #fffbeb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #fde68a;
+            --correct-bg: #d1fae5;
+            --correct-border: #10b981;
             --wrong-bg: #fee2e2;
             --wrong-border: #ef4444;
-            --wrong-text: #b91c1c;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Nunito', sans-serif;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            background: var(--bg-gradient);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
             padding: 16px;
-            color: var(--text-dark);
         }
 
         .container {
-            background: var(--card-bg);
-            width: 100%;
-            max-width: 680px;
-            border-radius: 24px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-            transition: all 0.3s ease;
+            max-width: 760px;
+            margin: 0 auto;
         }
 
         .header {
-            background: var(--primary);
+            background: linear-gradient(135deg, #f59e0b, #d97706);
             color: white;
             padding: 24px;
+            border-radius: 16px;
             text-align: center;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+            margin-bottom: 20px;
         }
 
         .header h1 {
-            font-size: 1.45rem;
-            font-weight: 800;
-            margin-bottom: 4px;
+            font-size: 1.5rem;
+            margin-bottom: 6px;
         }
 
         .header p {
-            font-size: 0.9rem;
-            opacity: 0.9;
+            font-size: 0.95rem;
+            opacity: 0.95;
         }
 
-        .content {
-            padding: 28px 24px;
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none !important;
         }
 
         /* Start Screen */
-        .start-screen {
-            text-align: center;
-        }
-
-        .badge-info {
-            display: inline-block;
-            background: #eef2ff;
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 0.85rem;
-            padding: 6px 14px;
-            border-radius: 99px;
-            margin-bottom: 16px;
-        }
-
         .input-group {
-            margin: 20px auto;
-            max-width: 360px;
-            text-align: left;
+            margin-bottom: 16px;
         }
 
         .input-group label {
             display: block;
-            font-weight: 700;
+            font-weight: 600;
             margin-bottom: 8px;
-            font-size: 0.95rem;
+            color: var(--text);
         }
 
         .input-group input {
             width: 100%;
             padding: 12px 16px;
-            border: 2px solid #cbd5e1;
-            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
             font-size: 1rem;
-            outline: none;
             transition: border-color 0.2s;
         }
 
         .input-group input:focus {
+            outline: none;
             border-color: var(--primary);
         }
 
-        .btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 14px 28px;
-            font-size: 1rem;
-            font-weight: 700;
-            border-radius: 14px;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .btn:hover:not(:disabled) {
-            background: var(--primary-hover);
-            transform: translateY(-2px);
-        }
-
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--text-dark);
-            border: 2px solid #cbd5e1;
-        }
-
-        .btn-outline:hover:not(:disabled) {
-            background: #f8fafc;
-            border-color: #94a3b8;
-        }
-
-        .btn-whatsapp {
-            background: #16a34a;
-            width: 100%;
-            margin-top: 12px;
-        }
-
-        .btn-whatsapp:hover {
-            background: #15803d;
-        }
-
-        /* Quiz Screen */
-        .quiz-screen, .result-screen {
-            display: none;
-        }
-
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-
-        .topic-tag {
-            background: #fef3c7;
-            color: #b45309;
-            padding: 4px 12px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-        }
-
-        .progress-container {
-            width: 100%;
-            height: 10px;
-            background: #e2e8f0;
-            border-radius: 99px;
-            margin-bottom: 24px;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background: var(--primary);
-            width: 5%;
-            transition: width 0.3s ease;
-        }
-
-        .question-text {
-            font-size: 1.15rem;
-            font-weight: 700;
-            line-height: 1.55;
-            margin-bottom: 20px;
-            white-space: pre-line;
-        }
-
-        .options-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .option-btn {
-            text-align: left;
-            background: #f8fafc;
-            border: 2px solid #e2e8f0;
-            padding: 14px 18px;
-            border-radius: 14px;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-        }
-
-        .option-btn:hover:not(:disabled) {
-            border-color: var(--primary);
-            background: #eef2ff;
-        }
-
-        .option-letter {
-            background: #e2e8f0;
-            color: var(--text-dark);
-            min-width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 0.85rem;
-        }
-
-        .option-btn.correct {
-            background: var(--correct-bg);
-            border-color: var(--correct-border);
-            color: var(--correct-text);
-        }
-
-        .option-btn.correct .option-letter {
-            background: var(--correct-border);
-            color: white;
-        }
-
-        .option-btn.wrong {
-            background: var(--wrong-bg);
-            border-color: var(--wrong-border);
-            color: var(--wrong-text);
-        }
-
-        .option-btn.wrong .option-letter {
-            background: var(--wrong-border);
-            color: white;
-        }
-
-        .feedback-box {
-            margin-top: 20px;
-            padding: 16px;
-            border-radius: 14px;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            display: none;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .feedback-box.correct {
-            background: var(--correct-bg);
-            border-left: 5px solid var(--correct-border);
-            color: var(--correct-text);
-            display: block;
-        }
-
-        .feedback-box.wrong {
-            background: var(--wrong-bg);
-            border-left: 5px solid var(--wrong-border);
-            color: var(--wrong-text);
-            display: block;
-        }
-
-        .nav-buttons {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        .nav-buttons .btn {
-            flex: 1;
-        }
-
-        /* Result Screen */
-        .result-screen {
-            text-align: center;
-        }
-
-        .score-circle {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: #eef2ff;
-            border: 8px solid var(--primary);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto 20px;
-        }
-
-        .score-number {
-            font-size: 2.6rem;
-            font-weight: 800;
-            color: var(--primary);
-            line-height: 1;
-        }
-
-        .score-label {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-
-        .stats-grid {
+        .info-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 12px;
             margin: 20px 0;
         }
 
-        .stat-card {
+        .info-box {
+            background: #fef3c7;
             padding: 14px;
-            border-radius: 14px;
-            font-weight: 700;
+            border-radius: 12px;
+            text-align: center;
         }
 
-        .stat-correct {
+        .info-box span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--primary-dark);
+        }
+
+        .info-box strong {
+            font-size: 1.15rem;
+            color: var(--text);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: #f3f4f6;
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e5e7eb;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            margin-top: 12px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe5d;
+        }
+
+        /* Quiz Area */
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            background: #fef3c7;
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.12rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: #111827;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            text-align: left;
+            padding: 14px 16px;
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text);
+            transition: all 0.15s;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #fffbeb;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: #fef3c7;
+            font-weight: 600;
+        }
+
+        .option-btn.correct {
+            border-color: var(--correct-border);
             background: var(--correct-bg);
-            color: var(--correct-text);
+            color: #065f46;
+            font-weight: 600;
         }
 
-        .stat-wrong {
+        .option-btn.wrong {
+            border-color: var(--wrong-border);
             background: var(--wrong-bg);
-            color: var(--wrong-text);
+            color: #991b1b;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #d1d5db;
+            font-weight: 700;
+            font-size: 0.9rem;
         }
 
-        @media (max-width: 480px) {
+        .explanation-box {
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 10px;
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            font-size: 0.95rem;
+            color: #1e3a8a;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        /* Result Screen */
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #fef3c7;
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .score-circle .score-num {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1;
+        }
+
+        .score-circle .score-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .result-summary {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .review-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #fafafa;
+        }
+
+        .review-item.is-correct {
+            border-left: 5px solid var(--correct-border);
+        }
+
+        .review-item.is-wrong {
+            border-left: 5px solid var(--wrong-border);
+        }
+
+        .review-q {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .review-ans {
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+        }
+
+        .review-exp {
+            font-size: 0.88rem;
+            color: #4b5563;
+            background: #f3f4f6;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 500px) {
             .header h1 { font-size: 1.25rem; }
-            .content { padding: 20px 16px; }
-            .question-text { font-size: 1.05rem; }
+            .card { padding: 18px; }
+            .nav-buttons { flex-direction: column; }
         }
     </style>
 </head>
@@ -376,210 +360,643 @@
 
 <div class="container">
     <div class="header">
-        <h1>📚 Latihan SAS Bahasa Indonesia</h1>
-        <p>Kelas V SD • Kurikulum Merdeka (Sesuai Kisi-Kisi)</p>
+        <h1>Latihan Soal PLBJ Kelas 5</h1>
+        <p>Persiapan SAS Semester 1 • Kurikulum Merdeka 2026/2027</p>
     </div>
 
     <!-- START SCREEN -->
-    <div class="content start-screen" id="startScreen">
-        <span class="badge-info">Bank 100 Soal • Acak 20 Soal / Sesi</span>
-        <h2 style="margin-bottom: 10px; font-size: 1.3rem;">Siap Menguji Kemampuanmu?</h2>
-        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
-            Soal mencakup 12 materi kisi-kisi SAS mulai dari Kata Sifat, Imbuhan, Majas, Kalimat Langsung, hingga Surat Pribadi. Dilengkapi pembahasan instan!
-        </p>
-
+    <div id="start-screen" class="card">
         <div class="input-group">
-            <label for="studentName">Nama Lengkap Siswa:</label>
-            <input type="text" id="studentName" placeholder="Masukkan namamu di sini..." autocomplete="off">
+            <label for="student-name">Nama Lengkap Siswa:</label>
+            <input type="text" id="student-name" placeholder="Masukkan nama lengkap kamu..." autocomplete="off">
         </div>
 
-        <button class="btn" onclick="startQuiz()" style="width: 100%; max-width: 360px;">
-            🚀 Mulai Latihan Sekarang
-        </button>
+        <div class="info-grid">
+            <div class="info-box">
+                <span>Jumlah Soal / Sesi</span>
+                <strong>30 Soal Acak</strong>
+            </div>
+            <div class="info-box">
+                <span>Bank Soal Materi</span>
+                <strong>60 Soal Lengkap</strong>
+            </div>
+            <div class="info-box">
+                <span>Cakupan Materi</span>
+                <strong>6 Bab PLBJ</strong>
+            </div>
+        </div>
+
+        <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 20px;">
+            Materi meliputi: Lagu &amp; Tari Sirih Kuning, Monas &amp; Replika, Bir Pletok, Gambang Kromong, Tugu &amp; Monumen Jakarta, serta Permainan Bentengan &amp; Tok Kadal Lobang. Setiap sesi mengacak 30 soal dari bank soal.
+        </p>
+
+        <button class="btn btn-primary" onclick="startQuiz()">Mulai Latihan (30 Soal)</button>
     </div>
 
     <!-- QUIZ SCREEN -->
-    <div class="content quiz-screen" id="quizScreen">
-        <div class="top-bar">
-            <span id="questionCounter">Soal 1 dari 20</span>
-            <span class="topic-tag" id="topicTag">Materi</span>
-        </div>
-        <div class="progress-container">
-            <div class="progress-bar" id="progressBar"></div>
+    <div id="quiz-screen" class="card hidden">
+        <div class="quiz-top">
+            <span id="question-counter">Soal 1 / 30</span>
+            <span id="topic-badge" class="badge">Materi</span>
         </div>
 
-        <div class="question-text" id="questionText">Memuat soal...</div>
+        <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
 
-        <div class="options-list" id="optionsList"></div>
-
-        <div class="feedback-box" id="feedbackBox"></div>
+        <div id="question-text" class="question-text"></div>
+        <div id="options-container" class="options"></div>
+        <div id="explanation-box" class="explanation-box hidden"></div>
 
         <div class="nav-buttons">
-            <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">⬅️ Kembali</button>
-            <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Lanjut ➡️</button>
+            <button id="prev-btn" class="btn btn-secondary" onclick="prevQuestion()">← Sebelumnya</button>
+            <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()">Selanjutnya →</button>
         </div>
     </div>
 
     <!-- RESULT SCREEN -->
-    <div class="content result-screen" id="resultScreen">
-        <h2 style="margin-bottom: 6px;">🎉 Latihan Selesai!</h2>
-        <p id="resultStudentName" style="color: var(--text-muted); font-weight: 700; margin-bottom: 20px;"></p>
-
-        <div class="score-circle">
-            <div class="score-number" id="finalScore">100</div>
-            <div class="score-label">NILAI AKHIR</div>
+    <div id="result-screen" class="card hidden">
+        <div class="result-summary">
+            <div class="score-circle">
+                <span class="score-num" id="final-score">0</span>
+                <span class="score-label">Nilai Akhir</span>
+            </div>
+            <h2 id="result-greeting" style="margin-bottom: 6px;">Hebat!</h2>
+            <p id="result-stats" style="color: var(--muted); font-size: 0.95rem;"></p>
         </div>
 
-        <p id="resultMessage" style="font-weight: 700; font-size: 1.05rem; margin-bottom: 8px;"></p>
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">Bagikan Skor ke Grup WhatsApp</button>
+        <button class="btn btn-primary" style="margin-top: 10px;" onclick="restartQuiz()">Latihan Lagi (Acak 30 Soal Baru)</button>
 
-        <div class="stats-grid">
-            <div class="stat-card stat-correct">
-                ✅ Benar: <span id="correctCount">0</span>
-            </div>
-            <div class="stat-card stat-wrong">
-                ❌ Salah: <span id="wrongCount">0</span>
-            </div>
-        </div>
-
-        <button class="btn" onclick="restartQuiz()" style="width: 100%;">
-            🔄 Kerjakan 20 Soal Acak Lagi
-        </button>
-        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">
-            📲 Kirim Hasil ke WhatsApp
-        </button>
+        <hr style="margin: 24px 0; border: none; border-top: 1px solid #e5e7eb;">
+        <h3 style="margin-bottom: 14px; font-size: 1.1rem;">Pembahasan Jawaban:</h3>
+        <div id="review-container"></div>
     </div>
 </div>
 
 <script>
 const questionBank = [
-    // 1. KATA SIFAT (ADJEKTIVA) - 9 Soal
-    { topic: "Kata Sifat", q: "Kata yang digunakan untuk menerangkan sifat, watak, atau keadaan seseorang, benda, maupun tempat disebut ....", opts: ["Kata kerja", "Kata benda", "Kata sifat", "Kata keterangan"], ans: 2, exp: "Kata sifat (adjektiva) berfungsi menerangkan watak, sifat, atau keadaan benda/orang/tempat." },
-    { topic: "Kata Sifat", q: "Perhatikan kalimat berikut!\n\"Udara pagi di pegunungan terasa sangat sejuk dan segar.\"\nKata sifat dalam kalimat tersebut adalah ....", opts: ["Udara, pagi", "Pegunungan, terasa", "Sejuk, segar", "Sangat, dan"], ans: 2, exp: "'Sejuk' dan 'segar' menerangkan keadaan udara sehingga termasuk kata sifat." },
-    { topic: "Kata Sifat", q: "Rani selalu mengembalikan dompet yang ia temukan di jalan kepada pemiliknya. Watak Rani berdasarkan kalimat tersebut adalah ....", opts: ["Ceroboh", "Jujur", "Kikir", "Sombong"], ans: 1, exp: "Mengembalikan barang temuan kepada pemiliknya menunjukkan sifat jujur." },
-    { topic: "Kata Sifat", q: "Manakah kelompok kata di bawah ini yang semuanya merupakan kata sifat?", opts: ["Meja, kursi, lemari", "Lari, lompat, tidur", "Luas, rapi, bersih", "Sekolah, pasar, taman"], ans: 2, exp: "Luas, rapi, dan bersih menerangkan keadaan suatu tempat atau benda." },
-    { topic: "Kata Sifat", q: "\"Budi sering lupa meletakkan kunci sepedanya karena ia anak yang ....\"\nKata sifat yang tepat untuk melengkapi kalimat tersebut adalah ....", opts: ["Teliti", "Ceroboh", "Ramah", "Hemat"], ans: 1, exp: "Ceroboh berarti kurang hati-hati atau sering lupa." },
-    { topic: "Kata Sifat", q: "Kalimat berikut yang mengandung kata sifat adalah ....", opts: ["Ayah membaca koran di teras.", "Kamar tidur adik tampak sangat rapi.", "Ibu membeli sayuran di pasar.", "Adik bermain bola di lapangan."], ans: 1, exp: "Kata 'rapi' adalah kata sifat yang menerangkan kondisi kamar tidur." },
-    { topic: "Kata Sifat", q: "Sifat seseorang yang suka menolong tanpa mengharapkan imbalan disebut ....", opts: ["Dermawan", "Tulus", "Angkuh", "Malas"], ans: 1, exp: "Tulus berarti sungguh dan bersih hati tanpa mengharapkan balasan." },
-    { topic: "Kata Sifat", q: "\"Halaman sekolah kami sangat luas dan bersih.\"\nKata 'luas' dan 'bersih' menerangkan keadaan dari ....", opts: ["Kami", "Sekolah", "Halaman sekolah", "Sangat"], ans: 2, exp: "Kata 'luas' dan 'bersih' menjelaskan kondisi halaman sekolah." },
-    { topic: "Kata Sifat", q: "Andi tidak pernah marah meskipun diejek temannya. Sifat Andi adalah ....", opts: ["Pemarah", "Sabar", "Penakut", "Pemalu"], ans: 1, exp: "Sabar adalah sifat tahan menghadapi cobaan dan tidak lekas marah." },
+    // BAB 1: LAGU DAN TARI SIRIH KUNING (10 Soal)
+    {
+        topic: "Sirih Kuning",
+        q: "Lagu 'Sirih Kuning' berasal dari daerah ...",
+        options: ["Jawa Barat", "Betawi (DKI Jakarta)", "Banten", "Sumatera Barat"],
+        answer: 1,
+        exp: "Lagu Sirih Kuning adalah lagu daerah tradisional masyarakat Betawi (DKI Jakarta)."
+    },
+    {
+        topic: "Sirih Kuning",
+        q: "Makna yang terkandung dalam lagu 'Sirih Kuning' menceritakan tentang ...",
+        options: [
+            "Kesedihan berpisah dengan keluarga",
+            "Kekompakan, persatuan, dan keakraban antarteman dan antarsaudara",
+            "Keindahan pemandangan gunung dan laut",
+            "Perjuangan melawan penjajah Belanda"
+        ],
+        answer: 1,
+        exp: "Lagu Sirih Kuning mengandung makna kekompakan, persatuan, serta keakraban antarteman dan antarsaudara."
+    },
+    {
+        topic: "Sirih Kuning",
+        q: "Tari Sirih Kuning merupakan tarian hasil pengembangan dari tari pergaulan Betawi klasik, yaitu ...",
+        options: ["Tari Jaipong", "Tari Cokek", "Tari Pendet", "Tari Saman"],
+        answer: 1,
+        exp: "Tari Sirih Kuning dikembangkan dari tari pergaulan klasik Betawi yang bernama Tari Cokek."
+    },
+    {
+        topic: "Sirih Kuning",
+        q: "Nuansa musik yang mengiringi pementasan Tari Sirih Kuning bersifat ...",
+        options: ["Sedih dan lambat", "Riang dan gembira", "Tegang dan mistis", "Hening tanpa musik"],
+        answer: 1,
+        exp: "Tari Sirih Kuning diiringi oleh alunan musik tradisional Betawi yang bernuansa riang."
+    },
+    {
+        topic: "Sirih Kuning",
+        q: "Pola penyajian Tari Sirih Kuning pada umumnya dibawakan secara ...",
+        options: ["Tunggal (sendirian)", "Berkelompok dan berpasangan", "Massal di lapangan bola", "Duduk bersila"],
+        answer: 1,
+        exp: "Tari Sirih Kuning biasa dibawakan secara berkelompok dan berpasangan."
+    },
+    {
+        topic: "Sirih Kuning",
+        q: "Jumlah gerakan pokok yang terdapat dalam Tari Sirih Kuning adalah ...",
+        options: ["2 gerakan pokok", "3 gerakan pokok", "5 gerakan pokok", "7 gerakan pokok"],
+        answer: 1,
+        exp: "Tari Sirih Kuning memiliki 3 gerakan pokok utama."
+    },
+    {
+        topic: "Sirih Kuning",
+        q: "Cara paling tepat bagi generasi muda untuk melestarikan lagu dan Tari Sirih Kuning adalah ...",
+        options: [
+            "Menyimpannya di museum saja",
+            "Mempelajari serta mempraktikkan lagu dan tariannya",
+            "Mengganti seluruh liriknya dengan bahasa asing",
+            "Melarang orang lain menyanyikannya"
+        ],
+        answer: 1,
+        exp: "Generasi muda melestarikan budaya daerah dengan cara mempelajari dan mempraktikkannya."
+    },
+    {
+        topic: "Sirih Kuning",
+        q: "Lanjutan lirik lagu Sirih Kuning berikut: 'Sirih kuning, nona, batangnya ijo, nona / Yang putih kuning, ya nona, ...'",
+        options: ["sampai kemari", "memang sejodo", "patah tangkainya", "mohon berhenti"],
+        answer: 1,
+        exp: "Bait lirik lengkapnya adalah: 'Yang putih kuning, ya nona, memang sejodo'."
+    },
+    {
+        topic: "Sirih Kuning",
+        q: "Pada bait terakhir lagu Sirih Kuning terdapat lirik 'Kami menyanyi, ya nona, ...' yang menandakan lagu akan berakhir, yaitu ...",
+        options: ["pusaka lama", "meninggi hari", "mohon berhenti", "sampai kemari"],
+        answer: 2,
+        exp: "Bait penutup berbunyi: 'Kami menyanyi, ya nona, mohon berhenti'."
+    },
+    {
+        topic: "Sirih Kuning",
+        q: "Lirik 'Lagunya asli, ya nona, pusaka lama' menunjukkan bahwa lagu Sirih Kuning merupakan ...",
+        options: ["Lagu modern masa kini", "Warisan budaya leluhur yang sudah lama ada", "Lagu ciptaan luar negeri", "Lagu khusus anak balita"],
+        answer: 1,
+        exp: "Frasa 'pusaka lama' bermakna warisan budaya tradisional turun-temurun."
+    },
 
-    // 2. SINONIM DAN ANTONIM - 9 Soal
-    { topic: "Sinonim & Antonim", q: "Sinonim dari kata 'gembira' adalah ....", opts: ["Sedih", "Bahagia", "Kecewa", "Murung"], ans: 1, exp: "Sinonim adalah persamaan makna kata. Gembira bersinonim dengan bahagia atau senang." },
-    { topic: "Sinonim & Antonim", q: "Antonim dari kata 'rajin' adalah ....", opts: ["Giat", "Tekun", "Malas", "Cerdas"], ans: 2, exp: "Antonim adalah lawan kata. Lawan kata rajin adalah malas." },
-    { topic: "Sinonim & Antonim", q: "\"Pemandangan di pantai itu sangat indah.\"\nSinonim kata yang dicetak tebal ('indah') adalah ....", opts: ["Buruk", "Elok", "Kotor", "Ramai"], ans: 1, exp: "Kata 'indah' memiliki persamaan arti dengan 'elok' atau 'cantik'." },
-    { topic: "Sinonim & Antonim", q: "Pasangan kata berikut yang merupakan antonim adalah ....", opts: ["Rajin >< tekun", "Bersih >< kotor", "Senang >< bahagia", "Indah >< elok"], ans: 1, exp: "Bersih berlawanan makna dengan kotor (antonim)." },
-    { topic: "Sinonim & Antonim", q: "Sinonim dari kata 'tekun' adalah ....", opts: ["Giat", "Lalai", "Santai", "Lambat"], ans: 0, exp: "Tekun memiliki persamaan makna dengan giat dan rajin." },
-    { topic: "Sinonim & Antonim", q: "Antonim dari kata 'cepat' adalah ....", opts: ["Kilat", "Gesit", "Lambat", "Tangkas"], ans: 2, exp: "Lawan kata dari cepat adalah lambat." },
-    { topic: "Sinonim & Antonim", q: "\"Rumah paman sangat besar, sedangkan rumahku berukuran ....\"\nAntonim yang tepat untuk melengkapi kalimat tersebut adalah ....", opts: ["Luas", "Megah", "Kecil", "Tinggi"], ans: 2, exp: "Antonim dari kata 'besar' adalah 'kecil'." },
-    { topic: "Sinonim & Antonim", q: "Kata-kata yang memiliki bentuk berbeda tetapi maknanya sama atau mirip disebut ....", opts: ["Antonim", "Sinonim", "Akronim", "Homonim"], ans: 1, exp: "Sinonim adalah persamaan kata." },
-    { topic: "Sinonim & Antonim", q: "Lawan kata dari 'hemat' adalah ....", opts: ["Irit", "Boros", "Cermat", "Kaya"], ans: 1, exp: "Antonim atau lawan kata dari hemat adalah boros." },
+    // BAB 2: MONAS DAN PEMBUATAN REPLIKA (10 Soal)
+    {
+        topic: "Monas & Replika",
+        q: "Monas merupakan singkatan dari ...",
+        options: ["Monumen Negara", "Monumen Nasional", "Monumen Nusantara", "Monumen Nasionalsosialis"],
+        answer: 1,
+        exp: "Monas adalah singkatan dari Monumen Nasional."
+    },
+    {
+        topic: "Monas & Replika",
+        q: "Tugu Monas resmi dibuka untuk umum pada tanggal ...",
+        options: ["17 Agustus 1945", "12 Juli 1975", "22 Juni 1961", "10 November 1950"],
+        answer: 1,
+        exp: "Tugu Monas diresmikan untuk umum pada tanggal 12 Juli 1975."
+    },
+    {
+        topic: "Monas & Replika",
+        q: "Pembangunan Tugu Monas berasal dari gagasan Presiden Soekarno yang terinspirasi dari bangunan terkenal di Paris, yaitu ...",
+        options: ["Menara Pisa", "Menara Eiffel", "Patung Liberty", "Big Ben"],
+        answer: 1,
+        exp: "Presiden Soekarno terinspirasi dari Menara Eiffel di Paris saat menggagas pembangunan Monas."
+    },
+    {
+        topic: "Monas & Replika",
+        q: "Tujuan utama dibangunnya Tugu Monas adalah ...",
+        options: [
+            "Sebagai pusat perbelanjaan modern",
+            "Untuk mengenang dan melestarikan perjuangan bangsa Indonesia",
+            "Sebagai menara pemancar televisi swasta",
+            "Tempat tinggal para pejabat negara"
+        ],
+        answer: 1,
+        exp: "Monas dibangun untuk mengenang dan melestarikan semangat perjuangan kemerdekaan bangsa Indonesia."
+    },
+    {
+        topic: "Monas & Replika",
+        q: "Bagian puncak Tugu Monas berbentuk lidah api berlapis emas yang melambangkan ...",
+        options: [
+            "Kekayaan hasil tambang emas di Jakarta",
+            "Semangat perjuangan bangsa Indonesia yang tak pernah padam",
+            "Kemewahan kerajaan zaman dahulu",
+            "Cahaya matahari di siang hari"
+        ],
+        answer: 1,
+        exp: "Lidah api berlapis emas di puncak Monas melambangkan semangat perjuangan yang tak pernah padam."
+    },
+    {
+        topic: "Monas & Replika",
+        q: "Di dalam ruang museum bagian bawah Monas terdapat diorama yang menggambarkan ...",
+        options: [
+            "Jenis-jenis hewan langka di Indonesia",
+            "Peristiwa-peristiwa bersejarah bangsa Indonesia",
+            "Koleksi lukisan abstrak mancanegara",
+            "Peta jalur kereta api seluruh dunia"
+        ],
+        answer: 1,
+        exp: "Ruang museum Monas menampilkan diorama peristiwa bersejarah perjuangan bangsa Indonesia."
+    },
+    {
+        topic: "Monas & Replika",
+        q: "Miniatur atau tiruan suatu bangunan maupun benda dalam ukuran yang lebih kecil disebut ...",
+        options: ["Sketsa", "Replika", "Relief", "Prasasti"],
+        answer: 1,
+        exp: "Replika adalah tiruan atau miniatur dari suatu bangunan atau benda asli."
+    },
+    {
+        topic: "Monas & Replika",
+        q: "Bahan bekas seperti kardus sering dipilih untuk membuat replika Monas karena ...",
+        options: [
+            "Harganya sangat mahal dan langka",
+            "Mudah didapatkan dan mudah dibentuk",
+            "Tahan terhadap api dan air hujan",
+            "Beratnya sama dengan beton asli"
+        ],
+        answer: 1,
+        exp: "Kardus bekas mudah ditemukan di sekitar kita serta mudah dipotong dan dibentuk."
+    },
+    {
+        topic: "Monas & Replika",
+        q: "Memanfaatkan kardus bekas untuk membuat kerajinan replika Monas merupakan contoh penerapan sikap ...",
+        options: ["Boros bahan", "Peduli lingkungan dan kreatif", "Merusak fasilitas", "Acuh tak acuh"],
+        answer: 1,
+        exp: "Menggunakan barang bekas melatih kreativitas sekaligus menjaga lingkungan dari sampah."
+    },
+    {
+        topic: "Monas & Replika",
+        q: "Bagian cawan pada bangunan Monas berfungsi sebagai pelataran bawah yang di dalamnya terdapat ...",
+        options: ["Kolam renang umum", "Ruang Museum Sejarah Nasional", "Pasar tradisional", "Stasiun kereta bawah tanah"],
+        answer: 1,
+        exp: "Di dalam bagian cawan Monas terdapat Ruang Museum Sejarah Nasional yang berisi diorama."
+    },
 
-    // 3. IMBUHAN AWALAN PE- - 8 Soal
-    { topic: "Awalan pe-", q: "Kata berawalan pe- berikut yang menyatakan makna profesi atau pelaku kegiatan adalah ....", opts: ["Pelabuhan", "Pelukis", "Pedesaan", "Pegunungan"], ans: 1, exp: "Pelukis bermakna orang yang pekerjaannya melukis. Pelabuhan bermakna tempat." },
-    { topic: "Awalan pe-", q: "Di antara kata-kata berikut, manakah yang bermakna 'tempat', bukan pelaku?", opts: ["Penjual", "Pembaca", "Pelabuhan", "Penari"], ans: 2, exp: "Pelabuhan adalah tempat berlabuhnya kapal, bukan orang." },
-    { topic: "Awalan pe-", q: "Makna kata 'petani' pada kalimat \"Ayah bekerja sebagai petani di desa\" adalah ....", opts: ["Alat untuk bertani", "Orang yang pekerjaannya bertani", "Tempat menanam padi", "Hasil dari pertanian"], ans: 1, exp: "Awalan pe- pada kata 'petani' menyatakan pelaku/profesi." },
-    { topic: "Awalan pe-", q: "Kata dasar 'baca' jika diberi awalan pe- akan menjadi ....", opts: ["Pebaca", "Pembaca", "Penyaca", "Pengbaca"], ans: 1, exp: "Awalan pe- + baca menjadi pembaca (orang yang membaca)." },
-    { topic: "Awalan pe-", q: "\"Sinta bercita-cita menjadi seorang penari tradisional.\"\nKata 'penari' memiliki arti ....", opts: ["Alat untuk menari", "Orang yang pekerjaannya menari", "Tempat latihan menari", "Musik pengiring tari"], ans: 1, exp: "Penari bermakna orang yang melakukan kegiatan menari." },
-    { topic: "Awalan pe-", q: "Kata dasar 'tulis' jika mendapat awalan pe- untuk menyatakan pelaku menjadi ....", opts: ["Petulis", "Pentulis", "Penulis", "Pengtulis"], ans: 2, exp: "Huruf awal 't' luluh ketika bertemu awalan pe-, sehingga menjadi 'penulis'." },
-    { topic: "Awalan pe-", q: "Manakah kalimat yang menggunakan kata berawalan pe- bermakna pelaku kegiatan?", opts: ["Kapal bersandar di pelabuhan.", "Banyak pembeli memadati toko itu.", "Kami berlibur ke pegunungan.", "Pemandangan di desa sangat asri."], ans: 1, exp: "'Pembeli' berarti orang yang melakukan kegiatan membeli." },
-    { topic: "Awalan pe-", q: "Kata dasar 'sapu' jika diberi awalan pe- akan menjadi ....", opts: ["Pesapu", "Pensapu", "Penyapu", "Pemsapu"], ans: 2, exp: "Huruf awal 's' pada kata sapu luluh menjadi 'ny', sehingga menjadi 'penyapu'." },
+    // BAB 3: MINUMAN TRADISIONAL BIR PLETOK (10 Soal)
+    {
+        topic: "Bir Pletok",
+        q: "Bir pletok merupakan minuman tradisional khas masyarakat Betawi yang bersifat ...",
+        options: ["Memabukkan dan mengandung alkohol", "Halal dan menyehatkan badan", "Hanya boleh diminum orang tua", "Mengandung bahan pengawet kimia"],
+        answer: 1,
+        exp: "Meskipun bernama 'bir', bir pletok tidak mengandung alkohol sehingga halal dan menyehatkan."
+    },
+    {
+        topic: "Bir Pletok",
+        q: "Asal-usul nama 'pletok' pada minuman bir pletok diambil dari ...",
+        options: [
+            "Nama penemu resep minuman tersebut",
+            "Bunyi tutup botol atau bambu saat dikocok atau dibuka",
+            "Nama salah satu rempah rahasia dari luar negeri",
+            "Warna merah pekat pada air rebusannya"
+        ],
+        answer: 1,
+        exp: "Kata 'pletok' berasal dari bunyi tutup botol atau ruas bambu saat minuman dikocok atau dibuka."
+    },
+    {
+        topic: "Bir Pletok",
+        q: "Bahan rempah dalam bir pletok yang berfungsi memberikan rasa hangat saat diminum adalah ...",
+        options: ["Daun pandan", "Jahe", "Kayu secang", "Gula pasir"],
+        answer: 1,
+        exp: "Jahe memberikan sensasi rasa pedas dan hangat di tubuh saat bir pletok diminum."
+    },
+    {
+        topic: "Bir Pletok",
+        q: "Warna merah alami pada minuman bir pletok dihasilkan dari bahan ...",
+        options: ["Pewarna makanan buatan", "Kayu secang", "Cabai merah", "Buah naga"],
+        answer: 1,
+        exp: "Serutan kayu secang yang direbus menghasilkan warna merah alami yang cantik pada bir pletok."
+    },
+    {
+        topic: "Bir Pletok",
+        q: "Rempah pembuat bir pletok yang berasal dari bagian kulit pohon adalah ...",
+        options: ["Cengkeh", "Kayu manis", "Kapulaga", "Lada hitam"],
+        answer: 1,
+        exp: "Kayu manis merupakan rempah beraroma harum yang berasal dari kulit bagian dalam pohon."
+    },
+    {
+        topic: "Bir Pletok",
+        q: "Selain jahe, secang, dan kayu manis, berikut ini adalah bahan-bahan pembuat bir pletok, kecuali ...",
+        options: ["Cengkeh dan kapulaga", "Serai dan daun pandan", "Bunga lawang dan lada hitam", "Kunyit asam dan asam jawa"],
+        answer: 3,
+        exp: "Bahan bir pletok meliputi jahe, secang, kayu manis, cengkeh, pandan, bunga lawang, kapulaga, serai, lada hitam, dan gula."
+    },
+    {
+        topic: "Bir Pletok",
+        q: "Berikut ini yang merupakan manfaat kesehatan dari meminum bir pletok adalah ...",
+        options: [
+            "Menyebabkan kantuk berat",
+            "Menghangatkan badan, mencegah masuk angin, dan melancarkan peredaran darah",
+            "Menurunkan suhu tubuh secara drastis",
+            "Membuat gigi menjadi keropos"
+        ],
+        answer: 1,
+        exp: "Bir pletok bermanfaat menghangatkan badan, mencegah masuk angin, serta melancarkan peredaran darah."
+    },
+    {
+        topic: "Bir Pletok",
+        q: "Bahan pembuat bir pletok yang berfungsi memberikan aroma harum khas pada rebusan adalah ...",
+        options: ["Lada hitam", "Daun pandan dan serai", "Garam dapur", "Kayu secang"],
+        answer: 1,
+        exp: "Daun pandan dan serai (sereh) menambah aroma wangi yang menyegarkan pada bir pletok."
+    },
+    {
+        topic: "Bir Pletok",
+        q: "Nilai luhur yang menonjol ketika siswa mempraktikkan pembuatan bir pletok secara berkelompok adalah ...",
+        options: [
+            "Persaingan tidak sehat",
+            "Kerja sama, ketelitian, dan melestarikan kuliner lokal",
+            "Kemalasan dan ketergantungan",
+            "Sikap individualis"
+        ],
+        answer: 1,
+        exp: "Membuat bir pletok bersama melatih kerja sama, ketelitian menakar bahan, dan pelestarian kuliner Betawi."
+    },
+    {
+        topic: "Bir Pletok",
+        q: "Bir pletok paling nikmat dan berkhasiat dikonsumsi terutama pada saat ...",
+        options: ["Cuaca panas terik di pantai", "Cuaca dingin atau malam hari untuk menghangatkan tubuh", "Saat sedang demam tinggi", "Sebelum tidur siang di tengah terik matahari"],
+        answer: 1,
+        exp: "Karena bersifat menghangatkan badan, bir pletok sangat cocok diminum saat cuaca dingin atau hujan."
+    },
 
-    // 4. IMBUHAN AWALAN ME- - 9 Soal
-    { topic: "Awalan me-", q: "Huruf awal kata dasar yang akan luluh (hilang) apabila bertemu dengan awalan me- adalah ....", opts: ["B, C, D, G", "K, T, S, P", "L, M, N, R", "A, I, U, E"], ans: 1, exp: "Huruf awal K, T, S, P yang diikuti huruf vokal akan luluh jika mendapat awalan me-." },
-    { topic: "Awalan me-", q: "Bentuk kata yang tepat jika awalan me- digabungkan dengan kata dasar 'sapu' adalah ....", opts: ["Mensapu", "Mesapu", "Menyapu", "Mengsapu"], ans: 2, exp: "Huruf 's' pada kata 'sapu' luluh menjadi 'ny', sehingga me- + sapu = menyapu." },
-    { topic: "Awalan me-", q: "Imbuhan me- + tulis akan berubah bentuk menjadi ....", opts: ["Mentulis", "Metulis", "Menulis", "Mengtulis"], ans: 2, exp: "Huruf 't' pada 'tulis' luluh menjadi 'n', sehingga menjadi 'menulis'." },
-    { topic: "Awalan me-", q: "\"Ibu sedang (potong) sayuran di dapur.\"\nKata dalam kurung yang tepat setelah diberi awalan me- adalah ....", opts: ["Mempotong", "Mepotong", "Memotong", "Menpotong"], ans: 2, exp: "Huruf 'p' pada kata 'potong' luluh menjadi 'm', sehingga menjadi 'memotong'." },
-    { topic: "Awalan me-", q: "Awalan me- jika digabungkan dengan kata dasar 'kupas' menjadi ....", opts: ["Mekupas", "Mengkupas", "Mengupas", "Menkupas"], ans: 2, exp: "Huruf 'k' pada 'kupas' luluh menjadi 'ng', sehingga menjadi 'mengupas'." },
-    { topic: "Awalan me-", q: "Kata 'menyiram' berasal dari awalan me- dan kata dasar ....", opts: ["Nyiram", "Siram", "Iram", "Riram"], ans: 1, exp: "Kata dasarnya adalah 'siram', huruf 's' luluh ketika diberi awalan me-." },
-    { topic: "Awalan me-", q: "Kata 'memukul' terbentuk dari awalan me- dan kata dasar ....", opts: ["Mukul", "Pukul", "Ukul", "Kukul"], ans: 1, exp: "Kata dasarnya adalah 'pukul', huruf 'p' luluh menjadi 'm'." },
-    { topic: "Awalan me-", q: "Manakah penulisan kata berawalan me- berikut yang BENAR?", opts: ["Mensapu halaman", "Mengkupas mangga", "Menulis surat", "Mempotong kue"], ans: 2, exp: "'Menulis' benar karena 't' luluh. Yang lain seharusnya menyapu, mengupas, memotong." },
-    { topic: "Awalan me-", q: "Kata dasar 'tari' jika diberi awalan me- akan menjadi ....", opts: ["Mentari", "Menari", "Metari", "Mengtari"], ans: 1, exp: "Huruf 't' pada 'tari' luluh menjadi 'n' sehingga menjadi 'menari'." },
+    // BAB 4: MUSIK TRADISIONAL GAMBANG KROMONG (10 Soal)
+    {
+        topic: "Gambang Kromong",
+        q: "Nama orkes musik 'Gambang Kromong' diambil dari nama dua alat musik utamanya, yaitu ...",
+        options: [
+            "Gendang dan kempul",
+            "Gambang dan kromong",
+            "Tehyan dan kongahyan",
+            "Kecrek dan ningnong"
+        ],
+        answer: 1,
+        exp: "Gambang Kromong dinamai berdasarkan dua instrumen utamanya, yaitu gambang dan kromong."
+    },
+    {
+        topic: "Gambang Kromong",
+        q: "Kesenian musik Gambang Kromong merupakan hasil perpaduan (akulturasi) budaya antara ...",
+        options: [
+            "Betawi (Indonesia) dan Arab",
+            "Betawi (Indonesia) dan Tiongkok",
+            "Betawi (Indonesia) dan Portugis",
+            "Betawi (Indonesia) dan India"
+        ],
+        answer: 1,
+        exp: "Gambang Kromong adalah hasil akulturasi budaya Indonesia (Betawi) dengan budaya Tiongkok."
+    },
+    {
+        topic: "Gambang Kromong",
+        q: "Kelompok alat musik Gambang Kromong yang berasal dari Tiongkok adalah ...",
+        options: [
+            "Gambang, kromong, dan gendang",
+            "Sukong, tehyan, dan kongahyan",
+            "Kempul, kecrek, dan kemong",
+            "Ningnong, gendang, dan gambang"
+        ],
+        answer: 1,
+        exp: "Sukong, tehyan, dan kongahyan merupakan alat musik gesek berdawai dua yang berasal dari Tiongkok."
+    },
+    {
+        topic: "Gambang Kromong",
+        q: "Alat musik Gambang Kromong berikut yang berasal dari Indonesia/Betawi adalah ...",
+        options: [
+            "Sukong dan tehyan",
+            "Gambang, kromong, gendang, dan kecrek",
+            "Kongahyan dan sukong",
+            "Biola dan selo"
+        ],
+        answer: 1,
+        exp: "Alat musik dari Indonesia/Betawi antara lain gambang, kromong, gendang, kempul, kecrek, kemong, dan ningnong."
+    },
+    {
+        topic: "Gambang Kromong",
+        q: "Cara memainkan alat musik sukong, tehyan, dan kongahyan adalah dengan cara ...",
+        options: ["Dipukul", "Digesek", "Ditiup", "Dipetik"],
+        answer: 1,
+        exp: "Sukong, tehyan, dan kongahyan dimainkan dengan cara digesek menggunakan alat penggesek."
+    },
+    {
+        topic: "Gambang Kromong",
+        q: "Alat musik gambang, gendang, kromong, kemong, dan ningnong dimainkan dengan cara ...",
+        options: ["Digesek", "Dipukul", "Ditiup", "Digoyangkan"],
+        answer: 1,
+        exp: "Gambang, gendang, kromong, kemong, dan ningnong termasuk alat musik perkusi yang dimainkan dengan cara dipukul."
+    },
+    {
+        topic: "Gambang Kromong",
+        q: "Alat musik Gambang Kromong yang memiliki bilah-bilah kayu berjumlah 18 buah sebagai sumber bunyi adalah ...",
+        options: ["Kromong", "Gambang", "Tehyan", "Ningnong"],
+        answer: 1,
+        exp: "Gambang terbuat dari bilah-bilah kayu yang disusun di atas kotak resonator dan dimainkan dengan dipukul."
+    },
+    {
+        topic: "Gambang Kromong",
+        q: "Alat musik berbentuk pencon kecil-kecil dari logam perunggu yang diletakkan berjajar pada dudukan kayu disebut ...",
+        options: ["Kromong", "Sukong", "Kecrek", "Gendang"],
+        answer: 0,
+        exp: "Kromong terbuat dari logam perunggu berbentuk pencon yang dipukul menggunakan pemukul khusus."
+    },
+    {
+        topic: "Gambang Kromong",
+        q: "Dalam pertunjukan seni Betawi, musik Gambang Kromong sering digunakan untuk mengiringi ...",
+        options: [
+            "Tari Sirih Kuning, Cokek, dan pertunjukan Lenong",
+            "Upacara adat Sekaten di Yogyakarta",
+            "Pertunjukan Wayang Kulit Purwa",
+            "Tari Kecak di Bali"
+        ],
+        answer: 0,
+        exp: "Gambang Kromong merupakan musik pengiring khas Tari Cokek, Tari Sirih Kuning, maupun teater rakyat Lenong."
+    },
+    {
+        topic: "Gambang Kromong",
+        q: "Keberadaan alat musik Betawi dan Tiongkok dalam satu orkes Gambang Kromong mengajarkan kita tentang nilai ...",
+        options: [
+            "Perbedaan yang harus dipertentangkan",
+            "Toleransi dan kerukunan antarbudaya",
+            "Keunggulan satu budaya atas budaya lain",
+            "Penolakan terhadap budaya luar"
+        ],
+        answer: 1,
+        exp: "Perpaduan instrumen Betawi dan Tiongkok mencerminkan keharmonisan serta toleransi antarbudaya di Jakarta."
+    },
 
-    // 5. IMBUHAN AKHIRAN -LAH DAN -KAN - 8 Soal
-    { topic: "Akhiran -lah & -kan", q: "Fungsi utama penggunaan akhiran -lah dan -kan dalam kalimat perintah adalah untuk ....", opts: ["Memperhalus perintah atau ajakan", "Menyatakan waktu lampau", "Menunjukkan kepemilikan benda", "Menyatakan pertentangan"], ans: 0, exp: "Akhiran -lah dan -kan digunakan untuk memperhalus kalimat perintah atau permohonan." },
-    { topic: "Akhiran -lah & -kan", q: "\"Tolong ambilkan buku di atas meja itu!\"\nMakna akhiran -kan pada kata 'ambilkan' adalah ....", opts: ["Membuang buku itu", "Mengambil buku untuk orang lain", "Menulis di atas buku", "Membeli buku baru"], ans: 1, exp: "Akhiran -kan sering bermakna melakukan suatu pekerjaan untuk orang lain." },
-    { topic: "Akhiran -lah & -kan", q: "\"... buku cerita itu dengan teliti agar kamu paham isinya!\"\nKata berakhiran -lah yang tepat untuk melengkapi kalimat tersebut adalah ....", opts: ["Tutuplah", "Bacalah", "Buanglah", "Simpanlah"], ans: 1, exp: "'Bacalah' memperhalus kalimat perintah agar membaca dengan teliti." },
-    { topic: "Akhiran -lah & -kan", q: "Kalimat perintah yang santun menggunakan akhiran -kan adalah ....", opts: ["Ambil minum itu cepat!", "Tolong bukakan pintu untuk tamu itu!", "Tutup jendela sekarang!", "Sapu lantai kotor itu!"], ans: 1, exp: "Kata 'tolong' disertai akhiran -kan ('bukakan') menjadikan perintah terasa santun." },
-    { topic: "Akhiran -lah & -kan", q: "\"Masuk... ke dalam kelas dengan tertib!\"\nAkhiran yang tepat untuk melengkapi kata tersebut adalah ....", opts: ["-kan", "-lah", "-an", "-nya"], ans: 1, exp: "Kata yang tepat adalah 'Masuklah' untuk memperhalus perintah." },
-    { topic: "Akhiran -lah & -kan", q: "\"Ibu meminta Rina: 'Nak, tolong ... adikmu segelas susu!'\"\nKata berimbuhan yang tepat adalah ....", opts: ["buatlah", "buatkan", "membuat", "buatan"], ans: 1, exp: "'Buatkan' bermakna membuatkan susu untuk orang lain (adik)." },
-    { topic: "Akhiran -lah & -kan", q: "Kalimat berikut yang menggunakan akhiran -lah dengan tepat adalah ....", opts: ["Duduklah di kursi yang kosong itu!", "Dudukan di kursi yang kosong itu!", "Menduduki di kursi yang kosong!", "Terduduk di kursi itu!"], ans: 0, exp: "'Duduklah' adalah bentuk kata perintah halus yang tepat." },
-    { topic: "Akhiran -lah & -kan", q: "Makna kata 'belikan' pada kalimat \"Ayah membelikan adik sepeda baru\" adalah ....", opts: ["Membeli untuk diri sendiri", "Membeli sesuatu untuk orang lain", "Menjual sepeda lama", "Memperbaiki sepeda"], ans: 1, exp: "Akhiran -kan menunjukkan tindakan membeli dilakukan untuk orang lain (adik)." },
+    // BAB 5: TUGU DAN MONUMEN DI JAKARTA (10 Soal)
+    {
+        topic: "Tugu & Monumen Jakarta",
+        q: "Tiang besar dan tinggi yang terbuat dari batu, bata, atau bahan lainnya sebagai penanda atau pengingat peristiwa bersejarah disebut ...",
+        options: ["Gapura", "Tugu", "Prasasti", "Candi"],
+        answer: 1,
+        exp: "Tugu adalah bangunan berbentuk tiang besar dan tinggi sebagai penanda peristiwa bersejarah."
+    },
+    {
+        topic: "Tugu & Monumen Jakarta",
+        q: "Kewajiban generasi muda terhadap tugu-tugu bersejarah yang ada di Jakarta adalah ...",
+        options: [
+            "Mencoret-coretnya sebagai tanda kenang-kenangan",
+            "Menjaga kelestariannya dan tidak merusaknya",
+            "Memanjat bagian atas patung untuk berfoto",
+            "Membiarkannya kotor dan penuh sampah"
+        ],
+        answer: 1,
+        exp: "Generasi muda wajib menjaga kebersihan dan kelestarian tugu bersejarah dengan tidak mencoret-coret atau merusaknya."
+    },
+    {
+        topic: "Tugu & Monumen Jakarta",
+        q: "Tugu Dirgantara yang terletak di kawasan Pancoran, Jakarta Selatan dirancang oleh pematung terkenal bernama ...",
+        options: ["Matvey Manizer", "Edhi Sunarso", "Raden Saleh", "Basuki Abdullah"],
+        answer: 1,
+        exp: "Tugu Dirgantara (Patung Pancoran) merupakan karya pematung Indonesia, Edhi Sunarso."
+    },
+    {
+        topic: "Tugu & Monumen Jakarta",
+        q: "Ciri khas patung pada Tugu Dirgantara (Patung Pancoran) adalah menggambarkan ...",
+        options: [
+            "Sepasang pemuda dan pemudi membawa bunga",
+            "Sosok manusia angkasa yang menunjuk ke arah utara",
+            "Dua tokoh proklamator kemerdekaan",
+            "Pahlawan yang memutus rantai penjajahan"
+        ],
+        answer: 1,
+        exp: "Tugu Dirgantara menggambarkan sosok manusia angkasa yang tangannya menunjuk ke arah utara."
+    },
+    {
+        topic: "Tugu & Monumen Jakarta",
+        q: "Tugu Tani (Patung Pahlawan) yang berada di Menteng, Jakarta Pusat merupakan pemberian dari pemerintah negara ...",
+        options: ["Amerika Serikat", "Uni Soviet (Rusia)", "Belanda", "Jepang"],
+        answer: 1,
+        exp: "Tugu Tani adalah hadiah persahabatan dari pemerintah Uni Soviet yang didesain oleh Matvey Manizer dan Ossip Manizer."
+    },
+    {
+        topic: "Tugu & Monumen Jakarta",
+        q: "Tugu yang terletak di Pegangsaan Timur, Jakarta Pusat dan menampilkan patung Ir. Soekarno serta Drs. Mohammad Hatta adalah ...",
+        options: ["Tugu Selamat Datang", "Tugu Proklamasi", "Tugu Pemuda Membangun", "Tugu Sudirman"],
+        answer: 1,
+        exp: "Tugu Proklamasi di Jalan Pegangsaan Timur menampilkan patung dwitunggal proklamator RI, Soekarno-Hatta."
+    },
+    {
+        topic: "Tugu & Monumen Jakarta",
+        q: "Tugu Selamat Datang terletak di kawasan ...",
+        options: ["Lapangan Banteng, Jakarta Pusat", "Bundaran HI, Jakarta Pusat", "Pancoran, Jakarta Selatan", "Menteng, Jakarta Pusat"],
+        answer: 1,
+        exp: "Tugu Selamat Datang berdiri di tengah Bundaran Hotel Indonesia (HI), Jakarta Pusat."
+    },
+    {
+        topic: "Tugu & Monumen Jakarta",
+        q: "Patung pada Tugu Selamat Datang menampilkan sosok sepasang pemuda dan pemudi yang sedang ...",
+        options: [
+            "Menunjuk ke arah langit",
+            "Melambaikan tangan dan membawa buket bunga untuk menyambut tamu",
+            "Membaca teks proklamasi kemerdekaan",
+            "Mengendarai kereta kuda"
+        ],
+        answer: 1,
+        exp: "Tugu Selamat Datang menampilkan sepasang pemuda-pemudi melambaikan tangan sambil memegang buket bunga."
+    },
+    {
+        topic: "Tugu & Monumen Jakarta",
+        q: "Tugu Pembebasan Irian Barat terletak di kawasan ...",
+        options: ["Lapangan Banteng", "Bundaran Senayan", "Monas", "Kuningan"],
+        answer: 0,
+        exp: "Tugu Pembebasan Irian Barat berada di kawasan Lapangan Banteng, Jakarta Pusat."
+    },
+    {
+        topic: "Tugu & Monumen Jakarta",
+        q: "Berikut ini yang BUKAN termasuk nama tugu atau monumen di wilayah DKI Jakarta adalah ...",
+        options: ["Tugu Kuda Arjuna Wiwaha", "Tugu Pemuda Membangun", "Tugu Khatulistiwa", "Tugu Patung Diponegoro"],
+        answer: 2,
+        exp: "Tugu Khatulistiwa terletak di Pontianak (Kalimantan Barat), bukan di Jakarta."
+    },
 
-    // 6. KALIMAT MAJEMUK SETARA - 9 Soal
-    { topic: "Kalimat Majemuk Setara", q: "Gabungan dua kalimat tunggal yang kedudukannya sejajar dan dihubungkan oleh kata hubung disebut ....", opts: ["Kalimat tanya", "Kalimat majemuk setara", "Kalimat perintah", "Kalimat pasif"], ans: 1, exp: "Kalimat majemuk setara terdiri atas dua klausa sejajar yang dihubungkan konjungsi setara." },
-    { topic: "Kalimat Majemuk Setara", q: "Kata hubung (konjungsi) yang digunakan untuk menyatakan hubungan pertentangan adalah ....", opts: ["Dan, serta", "Lalu, kemudian", "Tetapi, sedangkan", "Atau, maupun"], ans: 2, exp: "Konjungsi 'tetapi', 'sedangkan', dan 'melainkan' menyatakan hubungan pertentangan." },
-    { topic: "Kalimat Majemuk Setara", q: "\"Ayah membersihkan halaman ... ibu menyiram tanaman.\"\nKata hubung sejalan yang tepat untuk melengkapi kalimat tersebut adalah ....", opts: ["tetapi", "dan", "melainkan", "padahal"], ans: 1, exp: "Kedua kegiatan sejajar/penjumlahan sehingga dihubungkan dengan kata 'dan'." },
-    { topic: "Kalimat Majemuk Setara", q: "\"Adik ingin bermain di luar rumah, ... hujan turun dengan sangat deras.\"\nKata hubung yang tepat adalah ....", opts: ["dan", "lalu", "tetapi", "serta"], ans: 2, exp: "Keinginan bermain bertentangan dengan kondisi hujan deras, sehingga menggunakan 'tetapi'." },
-    { topic: "Kalimat Majemuk Setara", q: "Perhatikan dua kalimat tunggal berikut!\n1) Rani ingin bermain di taman.\n2) Adiknya ingin membaca buku di kamar.\nGabungan kalimat majemuk setara yang tepat adalah ....", opts: ["Rani ingin bermain di taman lalu adiknya ingin membaca buku di kamar.", "Rani ingin bermain di taman, sedangkan adiknya ingin membaca buku di kamar.", "Rani ingin bermain di taman dan adiknya tidak suka.", "Rani ingin bermain di taman karena adiknya membaca buku."], ans: 1, exp: "Kedua aktivitas berbeda/berlawanan sehingga paling tepat dihubungkan dengan 'sedangkan'." },
-    { topic: "Kalimat Majemuk Setara", q: "Kata hubung 'lalu' dan 'kemudian' dalam kalimat majemuk setara menyatakan hubungan ....", opts: ["Pertentangan", "Urutan waktu / sejalan", "Pemilihan", "Sebab akibat"], ans: 1, exp: "Kata 'lalu' dan 'kemudian' menghubungkan peristiwa yang berurutan secara sejalan." },
-    { topic: "Kalimat Majemuk Setara", q: "Manakah kalimat majemuk setara yang menyatakan hubungan pertentangan?", opts: ["Siti mencuci piring dan menyapu lantai.", "Budi bukan anak yang malas, melainkan anak yang sangat rajin.", "Kakak belajar di kamar lalu tidur.", "Ibu memasak nasi serta menggoreng ikan."], ans: 1, exp: "Kata hubung 'melainkan' menandai kalimat majemuk setara pertentangan." },
-    { topic: "Kalimat Majemuk Setara", q: "\"Dina mencuci tangan ... makan siang bersama keluarga.\"\nKonjungsi yang tepat adalah ....", opts: ["tetapi", "sedangkan", "kemudian", "melainkan"], ans: 2, exp: "'Kemudian' menunjukkan urutan kegiatan yang sejalan." },
-    { topic: "Kalimat Majemuk Setara", q: "Konjungsi yang menyatakan hubungan penjumlahan dalam kalimat majemuk setara adalah ....", opts: ["Tetapi", "Sedangkan", "Serta", "Melainkan"], ans: 2, exp: "'Serta' dan 'dan' merupakan kata hubung penjumlahan." },
-
-    // 7. TEKS DESKRIPSI - 8 Soal
-    { topic: "Teks Deskripsi", q: "Tujuan utama dari teks deskripsi adalah ....", opts: ["Menceritakan urutan peristiwa dari awal sampai akhir", "Menggambarkan ciri-ciri fisik atau keadaan suatu objek sehingga pembaca seolah melihatnya sendiri", "Menjelaskan langkah-langkah membuat makanan", "Membujuk pembaca agar membeli barang"], ans: 1, exp: "Teks deskripsi melukiskan objek/tempat secara terperinci agar pembaca seolah melihat atau merasakannya." },
-    { topic: "Teks Deskripsi", q: "Jenis kata yang paling banyak digunakan dalam teks deskripsi untuk menggambarkan keadaan objek adalah ....", opts: ["Kata tanya", "Kata sifat", "Kata bilangan", "Kata seru"], ans: 1, exp: "Kata sifat (seperti luas, bersih, rindang, sejuk) dominan dipakai dalam teks deskripsi." },
-    { topic: "Teks Deskripsi", q: "Perhatikan kutipan paragraf berikut!\n\"Taman sekolahku sangat asri. Di tengah taman terdapat kolam ikan kecil dengan air yang jernih. Pohon-pohon rindang membuat udara terasa sejuk.\"\nParagraf tersebut termasuk jenis teks ....", opts: ["Teks prosedur", "Teks deskripsi", "Teks naratif", "Teks berita"], ans: 1, exp: "Paragraf tersebut menggambarkan ciri-ciri fisik dan suasana taman sekolah." },
-    { topic: "Teks Deskripsi", q: "Ciri utama teks deskripsi adalah ....", opts: ["Memiliki alur cerita dan konflik tokoh", "Melukiskan objek secara rinci dan melibatkan pancaindra", "Berisi langkah-langkah yang berurutan", "Menggunakan salam pembuka dan penutup surat"], ans: 1, exp: "Teks deskripsi menggambarkan objek secara detail sehingga melibatkan penglihatan, pendengaran, atau perasaan." },
-    { topic: "Teks Deskripsi", q: "Jika kamu ingin menulis paragraf deskripsi tentang perpustakaan sekolah, kalimat yang paling sesuai adalah ....", opts: ["Kemarin aku meminjam buku cerita di perpustakaan.", "Perpustakaan sekolahku sangat nyaman, rak bukunya tertata rapi, dan ruangannya bersih.", "Cara meminjam buku adalah dengan menyerahkan kartu anggota.", "Ayo kita rajin membaca buku di perpustakaan!"], ans: 1, exp: "Kalimat tersebut mendeskripsikan kondisi fisik perpustakaan menggunakan kata sifat (nyaman, rapi, bersih)." },
-    { topic: "Teks Deskripsi", q: "\"Ruang kelas V memiliki dinding berwarna biru muda. Lantainya selalu bersih dan mengilap.\"\nIndra yang paling dominan digunakan pembaca untuk membayangkan teks tersebut adalah ....", opts: ["Indra pendengaran", "Indra penglihatan", "Indra pengecap", "Indra penciuman"], ans: 1, exp: "Warna dinding dan lantai mengilap ditangkap melalui indra penglihatan." },
-    { topic: "Teks Deskripsi", q: "Objek yang dapat dijadikan topik dalam menulis teks deskripsi adalah ....", opts: ["Cara membuat teh manis", "Keindahan halaman sekolah", "Langkah mencuci tangan", "Surat untuk nenek"], ans: 1, exp: "Keindahan halaman sekolah adalah objek tempat yang dapat digambarkan ciri-cirinya." },
-    { topic: "Teks Deskripsi", q: "Kalimat deskripsi yang menggambarkan suasana kantin sekolah adalah ....", opts: ["Kantin sekolah terletak di samping lapangan, ruangannya bersih dengan meja makan yang tersusun rapi.", "Pada jam istirahat, Rudi berlari menuju kantin untuk membeli roti.", "Setelah makan di kantin, buanglah bungkus makanan ke tempat sampah.", "Kantin sekolah buka setiap hari Senin sampai Jumat."], ans: 0, exp: "Kalimat A melukiskan letak dan kondisi fisik kantin secara terperinci." },
-
-    // 8. TEKS NARATIF & UNSUR INTRINSIK CERITA - 9 Soal
-    { topic: "Teks Naratif & Unsur Intrinsik", q: "Perbedaan utama antara teks naratif dan teks deskripsi adalah ....", opts: ["Teks naratif fokus menceritakan alur peristiwa/kejadian, sedangkan teks deskripsi fokus melukiskan ciri objek", "Teks naratif berisi langkah membuat sesuatu, sedangkan teks deskripsi berisi surat", "Teks naratif tidak memiliki tokoh, sedangkan teks deskripsi memiliki banyak tokoh", "Teks naratif menggunakan kata sifat, sedangkan teks deskripsi tidak"], ans: 0, exp: "Teks naratif menceritakan rangkaian peristiwa/alur waktu, sedangkan teks deskripsi menggambarkan ciri objek." },
-    { topic: "Teks Naratif & Unsur Intrinsik", q: "Pelaku yang mengalami peristiwa dalam sebuah cerita naratif disebut ....", opts: ["Latar", "Amanat", "Tokoh", "Alur"], ans: 2, exp: "Tokoh adalah pelaku dalam cerita." },
-    { topic: "Teks Naratif & Unsur Intrinsik", q: "Pesan moral atau pelajaran baik yang ingin disampaikan pengarang kepada pembaca disebut ....", opts: ["Watak", "Latar tempat", "Amanat", "Tema"], ans: 2, exp: "Amanat adalah pesan kebaikan atau moral yang dapat dipetik dari cerita." },
-    { topic: "Teks Naratif & Unsur Intrinsik", q: "Bacalah penggalan cerita berikut!\n\"Suatu pagi di tepi sungai yang jernih, seekor Semut terpeleset dan jatuh ke air. Melihat hal itu, Burung Merpati segera menjatuhkan sehelai daun untuk menolong Semut.\"\nLatar tempat terjadinya peristiwa tersebut adalah ....", opts: ["Di tengah hutan", "Di tepi sungai", "Di atas pohon", "Di padang rumput"], ans: 1, exp: "Keterangan tempat pada cerita tertulis jelas 'di tepi sungai'." },
-    { topic: "Teks Naratif & Unsur Intrinsik", q: "Berdasarkan penggalan cerita Semut dan Burung Merpati di atas, watak Burung Merpati adalah ....", opts: ["Licik", "Suka menolong", "Pemalas", "Sombong"], ans: 1, exp: "Burung Merpati segera membantu Semut yang tenggelam, menunjukkan watak suka menolong." },
-    { topic: "Teks Naratif & Unsur Intrinsik", q: "Amanat yang dapat diambil dari kisah Semut dan Burung Merpati yang saling menyelamatkan adalah ....", opts: ["Jangan bermain di dekat sungai", "Kita harus saling tolong-menolong sesama makhluk hidup", "Burung lebih kuat daripada semut", "Pemburu selalu berbuat jahat"], ans: 1, exp: "Pesan moral cerita tersebut adalah pentingnya saling menolong dalam kebaikan." },
-    { topic: "Teks Naratif & Unsur Intrinsik", q: "Keterangan mengenai tempat, waktu, dan suasana terjadinya peristiwa dalam cerita disebut ....", opts: ["Tokoh", "Watak", "Latar (Setting)", "Amanat"], ans: 2, exp: "Latar meliputi tempat, waktu, dan suasana dalam cerita." },
-    { topic: "Teks Naratif & Unsur Intrinsik", q: "Sifat atau karakter yang dimiliki oleh tokoh dalam sebuah cerita disebut ....", opts: ["Latar", "Watak", "Judul", "Alur"], ans: 1, exp: "Watak adalah sifat atau karakter tokoh (misalnya: jujur, pemberani, baik hati)." },
-    { topic: "Teks Naratif & Unsur Intrinsik", q: "Contoh latar waktu dalam sebuah teks naratif adalah ....", opts: ["Di halaman sekolah", "Pada pagi hari yang cerah", "Di ruang tamu", "Suasana sangat menegangkan"], ans: 1, exp: "'Pada pagi hari yang cerah' menunjukkan keterangan waktu." },
-
-    // 9. MAJAS (GAYA BAHASA) - 9 Soal
-    { topic: "Majas (Gaya Bahasa)", q: "Gaya bahasa yang mengumpamakan benda mati seolah-olah dapat bertingkah laku seperti manusia disebut majas ....", opts: ["Metafora", "Personifikasi", "Hiperbola", "Asosiasi"], ans: 1, exp: "Personifikasi membuat benda mati atau makhluk selain manusia seakan-akan berperilaku seperti manusia." },
-    { topic: "Majas (Gaya Bahasa)", q: "\"Angin malam berbisik lembut di telingaku.\"\nKalimat tersebut menggunakan majas ....", opts: ["Metafora", "Hiperbola", "Personifikasi", "Ironi"], ans: 2, exp: "Angin (benda mati) diumpamakan dapat 'berbisik' seperti manusia (majas personifikasi)." },
-    { topic: "Majas (Gaya Bahasa)", q: "\"Rudi selalu mendapat peringkat pertama sehingga ia dijuluki bintang kelas.\"\nKata 'bintang kelas' merupakan contoh majas ....", opts: ["Personifikasi", "Hiperbola", "Metafora", "Litotes"], ans: 2, exp: "Metafora membandingkan dua hal secara langsung tanpa kata pembanding ('bintang kelas' = siswa paling berprestasi)." },
-    { topic: "Majas (Gaya Bahasa)", q: "Gaya bahasa yang melebih-lebihkan kenyataan untuk memberikan kesan mendalam disebut majas ....", opts: ["Metafora", "Personifikasi", "Hiperbola", "Simile"], ans: 2, exp: "Hiperbola adalah majas yang melebih-lebihkan suatu keadaan." },
-    { topic: "Majas (Gaya Bahasa)", q: "Manakah kalimat di bawah ini yang menggunakan majas hiperbola?", opts: ["Daun-daun kelapa menari tertiup angin.", "Suaranya menggelegar membelah langit.", "Ayah adalah tulang punggung keluarga.", "Bulan tersenyum ramah di malam hari."], ans: 1, exp: "'Menggelegar membelah langit' melebih-lebihkan kerasnya suara (hiperbola)." },
-    { topic: "Majas (Gaya Bahasa)", q: "\"Ayah bekerja keras setiap hari karena ia adalah tulang punggung keluarga.\"\nMakna ungkapan bermajas metafora 'tulang punggung' adalah ....", opts: ["Bagian tubuh paling belakang", "Orang yang menjadi penopang utama nafkah keluarga", "Orang yang paling kuat mengangkat beban", "Anggota keluarga yang paling tua"], ans: 1, exp: "Tulang punggung adalah metafora untuk pencari nafkah utama dalam keluarga." },
-    { topic: "Majas (Gaya Bahasa)", q: "\"Aku sudah menunggumu di sini selama seribu tahun!\"\nKalimat tersebut bermajas ....", opts: ["Personifikasi", "Metafora", "Hiperbola", "Perumpamaan"], ans: 2, exp: "Menunggu selama 'seribu tahun' adalah pernyataan yang dilebih-lebihkan (hiperbola)." },
-    { topic: "Majas (Gaya Bahasa)", q: "Contoh kalimat bermajas personifikasi yang tepat adalah ....", opts: ["Harga beras kini melambung tinggi hingga ke angkasa.", "Ombak di pantai berkejar-kejaran menuju bibir pantai.", "Dewi adalah bunga desa yang ramah.", "Air matanya mengalir menganak sungai."], ans: 1, exp: "Ombak diumpamakan dapat 'berkejar-kejaran' seperti manusia." },
-    { topic: "Majas (Gaya Bahasa)", q: "Majas yang membandingkan dua hal secara langsung karena memiliki kesamaan sifat tanpa menggunakan kata 'seperti' atau 'bagai' adalah ....", opts: ["Metafora", "Personifikasi", "Hiperbola", "Repetisi"], ans: 0, exp: "Metafora adalah perbandingan langsung tanpa kata pembanding." },
-
-    // 10. KALIMAT LANGSUNG & TIDAK LANGSUNG - 8 Soal
-    { topic: "Kalimat Langsung & Tidak Langsung", q: "Ciri utama penulisan kalimat langsung adalah ucapan pembicara diapit oleh tanda baca ....", opts: ["Tanda kurung (...)", "Tanda petik ganda (\"...\")", "Tanda tanya (?)", "Tanda garis miring (/)"], ans: 1, exp: "Kalimat langsung menirukan ucapan secara persis dengan tanda petik ganda (\"...\")." },
-    { topic: "Kalimat Langsung & Tidak Langsung", q: "Manakah penulisan kalimat langsung di bawah ini yang BENAR?", opts: ["Ayah berkata \"Besok kita akan mengunjungi nenek.\"", "Ayah berkata, \"besok kita akan mengunjungi nenek.\"", "Ayah berkata, \"Besok kita akan mengunjungi nenek.\"", "Ayah berkata: besok kita akan mengunjungi nenek."], ans: 2, exp: "Setelah bagian pengiring diberi tanda koma (,), awal petikan diawali huruf kapital, dan diapit tanda petik ganda." },
-    { topic: "Kalimat Langsung & Tidak Langsung", q: "Perhatikan kalimat langsung berikut!\nAyah berkata, \"Besok kita akan mengunjungi nenek.\"\nBentuk kalimat tidak langsung yang tepat adalah ....", opts: ["Ayah mengatakan bahwa besok kita akan mengunjungi nenek.", "Ayah mengatakan bahwa besok mereka akan mengunjungi nenek.", "Ayah berkata bahwa \"besok mereka akan mengunjungi nenek.\"", "Ayah mengatakan besok kami akan mengunjungi nenek."], ans: 1, exp: "Pada kalimat tidak langsung, tanda petik dihilangkan, ditambah kata 'bahwa', dan kata ganti 'kita' berubah menjadi 'mereka'." },
-    { topic: "Kalimat Langsung & Tidak Langsung", q: "Kata penghubung yang sering digunakan untuk mengubah kalimat langsung menjadi kalimat tidak langsung adalah ....", opts: ["tetapi", "bahwa", "sedangkan", "melainkan"], ans: 1, exp: "Kata 'bahwa' sering dipakai untuk melaporkan kembali ucapan dalam kalimat tidak langsung." },
-    { topic: "Kalimat Langsung & Tidak Langsung", q: "Ibu bertanya kepada Rina, \"Apakah kamu sudah mengerjakan PR?\"\nJika diubah menjadi kalimat tidak langsung menjadi ....", opts: ["Ibu menanyakan kepada Rina apakah dia sudah mengerjakan PR.", "Ibu bertanya kepada Rina, apakah kamu sudah mengerjakan PR.", "Ibu menanyakan kepada Rina \"apakah dia sudah mengerjakan PR.\"", "Ibu bertanya bahwa kamu sudah mengerjakan PR."], ans: 0, exp: "Kata ganti 'kamu' berubah menjadi 'dia' dan tanda petik dihilangkan." },
-    { topic: "Kalimat Langsung & Tidak Langsung", q: "Kalimat berikut yang merupakan kalimat tidak langsung adalah ....", opts: ["\"Aku sangat senang hari ini,\" kata Siti.", "Siti mengatakan bahwa dia sangat senang hari ini.", "Guru berpesan, \"Rajinlah belajar agar sukses!\"", "\"Di mana letak perpustakaan?\" tanya Budi."], ans: 1, exp: "Kalimat B melaporkan ucapan Siti tanpa tanda petik dan menggunakan kata 'bahwa'." },
-    { topic: "Kalimat Langsung & Tidak Langsung", q: "Perubahan kata ganti orang 'aku' dalam kalimat langsung ketika diubah menjadi kalimat tidak langsung adalah ....", opts: ["Kamu", "Dia / Ia", "Kalian", "Kita"], ans: 1, exp: "Kata ganti orang pertama 'aku/saya' berubah menjadi orang ketiga 'dia/ia'." },
-    { topic: "Kalimat Langsung & Tidak Langsung", q: "Dodi berkata, \"Saya akan membawa bola besok.\"\nKalimat tidak langsung yang tepat adalah ....", opts: ["Dodi berkata bahwa saya akan membawa bola besok.", "Dodi berkata bahwa dia akan membawa bola besok.", "Dodi berkata, \"dia akan membawa bola besok.\"", "Dodi mengatakan bahwa kamu akan membawa bola besok."], ans: 1, exp: "Kata ganti 'saya' pada ucapan Dodi berubah menjadi 'dia' dalam kalimat tidak langsung." },
-
-    // 11. TEKS PROSEDUR - 7 Soal
-    { topic: "Teks Prosedur", q: "Teks yang berisi tujuan, alat/bahan, serta langkah-langkah untuk membuat atau melakukan sesuatu secara berurutan disebut ....", opts: ["Teks deskripsi", "Teks prosedur", "Teks naratif", "Teks persuasi"], ans: 1, exp: "Teks prosedur berisi panduan langkah-langkah sistematis untuk melakukan atau membuat sesuatu." },
-    { topic: "Teks Prosedur", q: "Jenis kalimat yang paling banyak digunakan dalam langkah-langkah teks prosedur adalah ....", opts: ["Kalimat tanya", "Kalimat perintah (imperatif)", "Kalimat berita", "Kalimat majas"], ans: 1, exp: "Langkah teks prosedur menggunakan kalimat perintah seperti 'Kupas', 'Potong', 'Masukkan'." },
-    { topic: "Teks Prosedur", q: "Perhatikan langkah-langkah membuat jus mangga yang acak berikut!\n1) Masukkan potongan mangga, gula, dan air ke dalam blender.\n2) Kupas dan potong buah mangga yang sudah dicuci.\n3) Tuang jus mangga ke dalam gelas dan siap disajikan.\n4) Nyalakan blender hingga mangga halus.\nUrutan langkah yang tepat adalah ....", opts: ["2 - 1 - 4 - 3", "1 - 2 - 4 - 3", "2 - 4 - 1 - 3", "4 - 2 - 1 - 3"], ans: 0, exp: "Urutan logis: kupas & potong (2) -> masukkan ke blender (1) -> nyalakan blender (4) -> tuang ke gelas (3)." },
-    { topic: "Teks Prosedur", q: "Kalimat berikut yang merupakan bagian dari teks prosedur adalah ....", opts: ["Mangga adalah buah yang kaya akan vitamin C.", "Masukkan dua sendok gula pasir ke dalam gelas!", "Kemarin ibu membuat jus mangga yang sangat segar.", "Apakah kamu menyukai jus mangga?"], ans: 1, exp: "'Masukkan dua sendok gula pasir ke dalam gelas!' adalah instruksi/kalimat perintah dalam teks prosedur." },
-    { topic: "Teks Prosedur", q: "Langkah-langkah dalam teks prosedur harus disusun secara ....", opts: ["Acak sesuai selera", "Berurutan dan sistematis", "Terbalik dari akhir ke awal", "Singkat tanpa alat dan bahan"], ans: 1, exp: "Langkah teks prosedur wajib berurutan agar hasil akhir berhasil dengan baik." },
-    { topic: "Teks Prosedur", q: "Perhatikan urutan cara mencuci tangan berikut:\n1. Basahi tangan dengan air mengalir.\n2. Tuangkan sabun secukupnya.\n3. ....\n4. Bilas tangan hingga bersih dan keringkan.\nKalimat yang tepat untuk melengkapi nomor 3 adalah ....", opts: ["Matikan keran air terlebih dahulu.", "Gosok telapak tangan, punggung tangan, dan sela-sela jari.", "Makanlah makanan dengan tangan bersih.", "Siapkan handuk kering di meja."], ans: 1, exp: "Setelah menuangkan sabun, langkah selanjutnya adalah menggosok seluruh bagian tangan." },
-    { topic: "Teks Prosedur", q: "Kata kerja perintah yang sering dijumpai pada teks prosedur memasak adalah ....", opts: ["Membaca, menulis, menghitung", "Kupaslah, aduklah, tuangkan", "Berlari, melompat, berjalan", "Tertawa, tersenyum, menangis"], ans: 1, exp: "Kupaslah, aduklah, dan tuangkan adalah kata kerja imperatif dalam aktivitas memasak." },
-
-    // 12. MENULIS SURAT PRIBADI - 7 Soal
-    { topic: "Surat Pribadi", q: "Surat yang ditulis untuk keperluan pribadi dan ditujukan kepada keluarga, sahabat, atau teman disebut ....", opts: ["Surat dinas", "Surat pribadi", "Surat niaga", "Surat lamaran"], ans: 1, exp: "Surat pribadi ditulis oleh perorangan untuk urusan pribadi kepada keluarga atau teman." },
-    { topic: "Surat Pribadi", q: "Perhatikan kutipan bagian surat berikut!\n\"Jakarta, 28 November 2026\"\nBagian surat pribadi tersebut dinamakan ....", opts: ["Salam pembuka", "Alamat tujuan surat", "Tempat dan tanggal pembuatan surat", "Salam penutup"], ans: 2, exp: "'Jakarta, 28 November 2026' menunjukkan tempat dan tanggal surat ditulis." },
-    { topic: "Surat Pribadi", q: "\"Halo sahabatku, Rina! Apa kabarmu di Bandung? Semoga kamu sehat selalu.\"\nKutipan tersebut merupakan bagian surat pribadi yang disebut ....", opts: ["Salam penutup", "Salam pembuka dan kalimat pembuka", "Identitas pengirim", "Tempat dan tanggal surat"], ans: 1, exp: "Sapaan dan pertanyaan kabar berada di bagian salam pembuka/pembuka surat." },
-    { topic: "Surat Pribadi", q: "Bagian surat pribadi yang berisi maksud atau tujuan utama pengirim menulis surat adalah ....", opts: ["Alamat tujuan", "Isi surat", "Salam penutup", "Tanda tangan"], ans: 1, exp: "Isi surat memuat pesan utama yang ingin disampaikan pengirim." },
-    { topic: "Surat Pribadi", q: "Berikut ini yang merupakan urutan bagian surat pribadi dari awal sampai akhir yang tepat adalah ....", opts: ["Salam pembuka - Tempat/tanggal - Isi - Penutup", "Tempat/tanggal - Alamat tujuan - Salam pembuka - Isi - Salam penutup - Nama pengirim", "Nama pengirim - Isi - Salam pembuka - Tempat/tanggal", "Alamat tujuan - Isi - Salam penutup - Salam pembuka"], ans: 1, exp: "Struktur surat pribadi dimulai dari tempat/tanggal, alamat tujuan, salam pembuka, isi, salam penutup, hingga nama pengirim." },
-    { topic: "Surat Pribadi", q: "\"Sekian dulu surat dariku ya, Nenek. Sampai jumpa di liburan sekolah nanti. Salam sayang, cucumu.\"\nBagian surat pribadi tersebut adalah ....", opts: ["Salam pembuka", "Alamat tujuan", "Penutup surat dan salam penutup", "Tempat dan tanggal surat"], ans: 2, exp: "Kalimat tersebut mengakhiri surat dan menyampaikan salam penutup." },
-    { topic: "Surat Pribadi", q: "Bahasa yang digunakan dalam menulis surat pribadi kepada teman sebaya sebaiknya menggunakan bahasa yang ....", opts: ["Kaku dan sangat resmi", "Santun, akrab, dan mudah dipahami", "Penuh singkatan yang sulit dibaca", "Kasar dan memerintah"], ans: 1, exp: "Surat pribadi menggunakan bahasa yang akrab dan luwes namun tetap santun." }
+    // BAB 6: PERMAINAN TRADISIONAL BENTENGAN & TOK KADAL LOBANG (10 Soal)
+    {
+        topic: "Permainan Tradisional",
+        q: "Kata 'benteng' pada permainan tradisional Bentengan memiliki arti ...",
+        options: ["Tempat bersembunyi dari hujan", "Tempat berlindung", "Garis batas lapangan", "Tiang bendera sekolah"],
+        answer: 1,
+        exp: "Permainan Bentengan berasal dari kata 'benteng' yang berarti tempat berlindung."
+    },
+    {
+        topic: "Permainan Tradisional",
+        q: "Benda-benda di sekitar yang dapat dijadikan sebagai benteng dalam permainan Bentengan antara lain ...",
+        options: [
+            "Air, api, dan tanah",
+            "Tiang, pilar, pohon, dinding, atau batu",
+            "Kertas, pensil, dan penghapus",
+            "Bola basket dan gawang"
+        ],
+        answer: 1,
+        exp: "Pemain dapat menggunakan tiang, pilar, pohon, dinding, atau batu besar sebagai benteng masing-masing tim."
+    },
+    {
+        topic: "Permainan Tradisional",
+        q: "Sebelum permainan Bentengan dimulai, perwakilan kedua kelompok melakukan suten dengan tujuan untuk ...",
+        options: [
+            "Menentukan siapa yang menjadi wasit",
+            "Menentukan tim yang mulai bermain terlebih dahulu",
+            "Memilih benda yang akan dijadikan benteng",
+            "Menghitung jumlah anggota kelompok"
+        ],
+        answer: 1,
+        exp: "Perwakilan kelompok melakukan suten untuk menentukan tim mana yang memulai permainan lebih dulu."
+    },
+    {
+        topic: "Permainan Tradisional",
+        q: "Dalam permainan Bentengan, apabila seorang anggota tim tersentuh oleh lawan yang lebih dulu keluar dari bentengnya, maka ia akan ...",
+        options: [
+            "Langsung memenangkan permainan",
+            "Ditawan di benteng lawan",
+            "Keluar dari lapangan dan pulang",
+            "Mendapatkan poin tambahan"
+        ],
+        answer: 1,
+        exp: "Pemain yang tertangkap/tersentuh lawan menjadi tawanan dan ditempatkan di dekat benteng lawan hingga diselamatkan temannya."
+    },
+    {
+        topic: "Permainan Tradisional",
+        q: "Pemain yang berhasil menyentuh benteng lawan akan berteriak '...' sebagai tanda kemenangan timnya.",
+        options: ["Merdeka!", "Benteng!", "Menang!", "Selesai!"],
+        answer: 1,
+        exp: "Pemain yang sukses menyentuh benteng lawan harus berteriak 'Benteng!' sebagai tanda kemenangan."
+    },
+    {
+        topic: "Permainan Tradisional",
+        q: "Permainan tradisional Betawi 'Tok Kadal Lobang' disebut juga dengan istilah ...",
+        options: ["Galasin", "Kalawadi", "Congklak", "Dampu Bulan"],
+        answer: 1,
+        exp: "Permainan tok kadal lobang dikenal juga dengan nama lain yaitu kalawadi."
+    },
+    {
+        topic: "Permainan Tradisional",
+        q: "Sejarah terciptanya permainan tok kadal lobang terinspirasi dari peristiwa ketika anak-anak Betawi ...",
+        options: [
+            "Melihat burung terbang di sawah",
+            "Kaget melihat kadal yang melompat keluar dari lubang tanah",
+            "Memancing ikan di sungai Ciliwung",
+            "Memanjat pohon mangga di kebun"
+        ],
+        answer: 1,
+        exp: "Permainan ini terinspirasi saat anak-anak Betawi terkejut melihat seekor kadal melompat keluar dari lubang tanah."
+    },
+    {
+        topic: "Permainan Tradisional",
+        q: "Alat utama yang digunakan untuk bermain tok kadal lobang adalah ...",
+        options: [
+            "Bola kasti dan pemukul besi",
+            "Tongkat kayu (induk dan anak kayu) serta lubang kecil di tanah",
+            "Karet gelang yang dianyam panjang",
+            "Pecahan genteng dan batu pipih"
+        ],
+        answer: 1,
+        exp: "Tok kadal lobang dimainkan menggunakan dua potong tongkat kayu (induk dan anak kayu) dan sebuah lubang kecil di tanah."
+    },
+    {
+        topic: "Permainan Tradisional",
+        q: "Suten di awal permainan tok kadal lobang dilakukan untuk menentukan ...",
+        options: [
+            "Ukuran panjang tongkat kayu",
+            "Kelompok pemain dan kelompok penjaga",
+            "Lokasi pembuatan lubang tanah",
+            "Hadiah bagi pemenang"
+        ],
+        answer: 1,
+        exp: "Suten dilakukan untuk menentukan kelompok mana yang bertugas sebagai pemain dan mana yang menjadi penjaga."
+    },
+    {
+        topic: "Permainan Tradisional",
+        q: "Nilai luhur yang dapat dipetik dari permainan Bentengan maupun Tok Kadal Lobang karena dimainkan secara berkelompok adalah ...",
+        options: [
+            "Suka menyalahkan teman satu tim",
+            "Kekompakan, kerja sama, kelincahan, dan sportivitas",
+            "Ingin menang dengan cara curang",
+            "Tidak mau berbagi peran dengan teman"
+        ],
+        answer: 1,
+        exp: "Kedua permainan kelompok ini menumbuhkan kekompakan, kerja sama, sosialisasi, dan sportivitas."
+    }
 ];
 
 let currentQuestions = [];
 let currentIndex = 0;
-let userAnswers = []; // Menyimpan indeks jawaban user atau null jika belum dijawab
+let userAnswers = [];
 let studentName = "";
 
 function shuffleArray(array) {
@@ -592,10 +1009,10 @@ function shuffleArray(array) {
 }
 
 function startQuiz() {
-    const nameInput = document.getElementById("studentName").value.trim();
+    const nameInput = document.getElementById("student-name").value.trim();
     if (!nameInput) {
-        alert("Silakan masukkan nama lengkapmu terlebih dahulu ya!");
-        document.getElementById("studentName").focus();
+        alert("Silakan isi nama lengkap kamu terlebih dahulu!");
+        document.getElementById("student-name").focus();
         return;
     }
     studentName = nameInput;
@@ -603,77 +1020,66 @@ function startQuiz() {
 }
 
 function initSession() {
-    // Acak 100 soal dan ambil 20 soal
-    currentQuestions = shuffleArray(questionBank).slice(0, 20);
+    currentQuestions = shuffleArray(questionBank).slice(0, 30);
     currentIndex = 0;
-    userAnswers = new Array(20).fill(null);
+    userAnswers = new Array(30).fill(null);
 
-    document.getElementById("startScreen").style.display = "none";
-    document.getElementById("resultScreen").style.display = "none";
-    document.getElementById("quizScreen").style.display = "block";
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.remove("hidden");
 
     renderQuestion();
 }
 
 function renderQuestion() {
-    const qData = currentQuestions[currentIndex];
+    const qObj = currentQuestions[currentIndex];
     const total = currentQuestions.length;
 
-    // Update header & progress bar
-    document.getElementById("questionCounter").innerText = `Soal ${currentIndex + 1} dari ${total}`;
-    document.getElementById("topicTag").innerText = qData.topic;
-    document.getElementById("progressBar").style.width = `${((currentIndex + 1) / total) * 100}%`;
-    document.getElementById("questionText").innerText = qData.q;
+    document.getElementById("question-counter").textContent = `Soal ${currentIndex + 1} / ${total}`;
+    document.getElementById("topic-badge").textContent = qObj.topic;
+    document.getElementById("progress-fill").style.width = `${((currentIndex + 1) / total) * 100}%`;
+    document.getElementById("question-text").textContent = `${currentIndex + 1}. ${qObj.q}`;
 
-    const optionsList = document.getElementById("optionsList");
-    optionsList.innerHTML = "";
+    const optionsContainer = document.getElementById("options-container");
+    optionsContainer.innerHTML = "";
 
     const letters = ["A", "B", "C", "D"];
-    const answeredIndex = userAnswers[currentIndex];
+    const chosen = userAnswers[currentIndex];
 
-    qData.opts.forEach((optText, idx) => {
+    qObj.options.forEach((opt, idx) => {
         const btn = document.createElement("button");
         btn.className = "option-btn";
-        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
 
-        if (answeredIndex !== null) {
+        if (chosen !== null) {
             btn.disabled = true;
-            if (idx === qData.ans) {
+            if (idx === qObj.answer) {
                 btn.classList.add("correct");
-            } else if (idx === answeredIndex) {
+            } else if (idx === chosen) {
                 btn.classList.add("wrong");
             }
-        } else {
-            btn.onclick = () => selectAnswer(idx);
         }
 
-        optionsList.appendChild(btn);
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt}</span>`;
+        btn.onclick = () => selectAnswer(idx);
+        optionsContainer.appendChild(btn);
     });
 
-    // Tampilkan feedback instan jika sudah dijawab
-    const feedbackBox = document.getElementById("feedbackBox");
-    if (answeredIndex !== null) {
-        const isCorrect = answeredIndex === qData.ans;
-        feedbackBox.className = `feedback-box ${isCorrect ? "correct" : "wrong"}`;
-        feedbackBox.innerHTML = `
-            <strong>${isCorrect ? "✅ Jawabanmu Benar!" : `❌ Kurang Tepat! Jawaban benar: ${letters[qData.ans]}. ${qData.opts[qData.ans]}`}</strong><br>
-            <span style="display:inline-block; margin-top:4px;">💡 <em>Pembahasan:</em> ${qData.exp}</span>
-        `;
+    const expBox = document.getElementById("explanation-box");
+    if (chosen !== null) {
+        const isCorrect = chosen === qObj.answer;
+        expBox.innerHTML = `<strong>${isCorrect ? "✅ Jawaban Benar!" : "❌ Kurang Tepat."}</strong><br>${qObj.exp}`;
+        expBox.classList.remove("hidden");
     } else {
-        feedbackBox.className = "feedback-box";
-        feedbackBox.innerHTML = "";
+        expBox.classList.add("hidden");
     }
 
-    // Atur tombol Back dan Next
-    document.getElementById("prevBtn").disabled = currentIndex === 0;
-    const nextBtn = document.getElementById("nextBtn");
-    nextBtn.disabled = answeredIndex === null;
-    nextBtn.innerText = currentIndex === total - 1 ? "Lihat Hasil 🏆" : "Lanjut ➡️";
+    document.getElementById("prev-btn").style.visibility = currentIndex === 0 ? "hidden" : "visible";
+    document.getElementById("next-btn").textContent = currentIndex === total - 1 ? "Selesai & Lihat Nilai" : "Selanjutnya →";
 }
 
-function selectAnswer(selectedIdx) {
+function selectAnswer(idx) {
     if (userAnswers[currentIndex] !== null) return;
-    userAnswers[currentIndex] = selectedIdx;
+    userAnswers[currentIndex] = idx;
     renderQuestion();
 }
 
@@ -685,6 +1091,11 @@ function prevQuestion() {
 }
 
 function nextQuestion() {
+    if (userAnswers[currentIndex] === null) {
+        alert("Pilih salah satu jawaban terlebih dahulu ya!");
+        return;
+    }
+
     if (currentIndex < currentQuestions.length - 1) {
         currentIndex++;
         renderQuestion();
@@ -694,28 +1105,46 @@ function nextQuestion() {
 }
 
 function showResults() {
-    document.getElementById("quizScreen").style.display = "none";
-    document.getElementById("resultScreen").style.display = "block";
-
-    let correct = 0;
+    let correctCount = 0;
     currentQuestions.forEach((q, idx) => {
-        if (userAnswers[idx] === q.ans) correct++;
+        if (userAnswers[idx] === q.answer) {
+            correctCount++;
+        }
     });
 
-    const wrong = currentQuestions.length - correct;
-    const score = Math.round((correct / currentQuestions.length) * 100);
+    const total = currentQuestions.length;
+    const score = Math.round((correctCount / total) * 100);
 
-    document.getElementById("resultStudentName").innerText = `Siswa: ${studentName}`;
-    document.getElementById("finalScore").innerText = score;
-    document.getElementById("correctCount").innerText = correct;
-    document.getElementById("wrongCount").innerText = wrong;
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
 
-    let msg = "";
-    if (score >= 90) msg = "Luar biasa! Kamu sudah sangat siap menghadapi SAS!";
-    else if (score >= 75) msg = "Bagus sekali! Terus berlatih agar nilaimu semakin sempurna.";
-    else msg = "Tetap semangat! Yuk baca pembahasan dan coba kerjakan lagi.";
+    document.getElementById("final-score").textContent = score;
+    document.getElementById("result-stats").textContent = `${studentName} • Benar ${correctCount} dari ${total} soal`;
 
-    document.getElementById("resultMessage").innerText = msg;
+    let greeting = "Terus Berlatih!";
+    if (score >= 90) greeting = "Luar Biasa! Nilai Sempurna!";
+    else if (score >= 75) greeting = "Bagus Sekali! Pertahankan!";
+    else if (score >= 60) greeting = "Cukup Baik, Ayo Latihan Lagi!";
+    document.getElementById("result-greeting").textContent = greeting;
+
+    const reviewContainer = document.getElementById("review-container");
+    reviewContainer.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    currentQuestions.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        const isCorrect = chosen === q.answer;
+        const item = document.createElement("div");
+        item.className = `review-item ${isCorrect ? "is-correct" : "is-wrong"}`;
+
+        item.innerHTML = `
+            <div class="review-q">${idx + 1}. ${q.q}</div>
+            <div class="review-ans">Jawaban Kamu: <strong>${letters[chosen]}. ${q.options[chosen]}</strong> ${isCorrect ? "✅" : "❌"}</div>
+            ${!isCorrect ? `<div class="review-ans" style="color: #065f46;">Kunci Jawaban: <strong>${letters[q.answer]}. ${q.options[q.answer]}</strong></div>` : ""}
+            <div class="review-exp">💡 ${q.exp}</div>
+        `;
+        reviewContainer.appendChild(item);
+    });
 }
 
 function restartQuiz() {
@@ -723,14 +1152,19 @@ function restartQuiz() {
 }
 
 function shareWhatsApp() {
-    let correct = 0;
+    let correctCount = 0;
     currentQuestions.forEach((q, idx) => {
-        if (userAnswers[idx] === q.ans) correct++;
+        if (userAnswers[idx] === q.answer) correctCount++;
     });
-    const score = Math.round((correct / currentQuestions.length) * 100);
-    const text = `Halo! Saya *${studentName}* telah menyelesaikan Latihan SAS Bahasa Indonesia Kelas V (20 Soal Acak).\n\n📊 *Hasil Latihan:*\n• Nilai Akhir: *${score}*\n• Benar: ${correct} soal\n• Salah: ${20 - correct} soal`;
-    const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
-    window.open(url, "_blank");
+    const score = Math.round((correctCount / currentQuestions.length) * 100);
+
+    const message = `*HASIL LATIHAN PLBJ KELAS 5 (SAS SM 1)*\n` +
+                    `Nama: ${studentName}\n` +
+                    `Skor: *${score}* (Benar ${correctCount}/30 soal)\n` +
+                    `Materi: Sirih Kuning, Monas, Bir Pletok, Gambang Kromong, Tugu Jakarta, & Permainan Tradisional.`;
+
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(waUrl, "_blank");
 }
 </script>
 
