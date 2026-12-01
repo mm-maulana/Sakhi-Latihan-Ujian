@@ -1,1172 +1,948 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Latihan Soal PLBJ Kelas 5 - SAS Semester 1 (2026/2027)</title>
-    <style>
-        :root {
-            --primary: #d97706;
-            --primary-dark: #b45309;
-            --secondary: #059669;
-            --bg: #fffbeb;
-            --card: #ffffff;
-            --text: #1f2937;
-            --muted: #6b7280;
-            --border: #fde68a;
-            --correct-bg: #d1fae5;
-            --correct-border: #10b981;
-            --wrong-bg: #fee2e2;
-            --wrong-border: #ef4444;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan SAS Ganjil Kelas 5 SD (2026/2027) - PLBJ & Matematika</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #f97316;
+      --secondary-dark: #ea580c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            padding: 16px;
-        }
+    body {
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
 
-        .container {
-            max-width: 760px;
-            margin: 0 auto;
-        }
+    .container {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+      margin: 12px auto;
+    }
 
-        .header {
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-            color: white;
-            padding: 24px;
-            border-radius: 16px;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
-            margin-bottom: 20px;
-        }
+    .header-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
 
-        .header h1 {
-            font-size: 1.5rem;
-            margin-bottom: 6px;
-        }
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.3;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
 
-        .header p {
-            font-size: 0.95rem;
-            opacity: 0.95;
-        }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
 
-        .card {
-            background: var(--card);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border);
-            margin-bottom: 20px;
-        }
+    .form-group {
+      margin-bottom: 16px;
+    }
 
-        .hidden {
-            display: none !important;
-        }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
 
-        /* Start Screen */
-        .input-group {
-            margin-bottom: 16px;
-        }
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
 
-        .input-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: var(--text);
-        }
+    input[type="text"]:focus, select:focus {
+      border-color: var(--primary);
+    }
 
-        .input-group input {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #e5e7eb;
-            border-radius: 10px;
-            font-size: 1rem;
-            transition: border-color 0.2s;
-        }
+    .subject-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
 
-        .input-group input:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
+    @media (max-width: 600px) {
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 18px;
+      }
+    }
 
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
-            margin: 20px 0;
-        }
+    .subject-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
 
-        .info-box {
-            background: #fef3c7;
-            padding: 14px;
-            border-radius: 12px;
-            text-align: center;
-        }
+    .subject-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+    }
 
-        .info-box span {
-            display: block;
-            font-size: 0.85rem;
-            color: var(--primary-dark);
-        }
+    .subject-card.plbj {
+      border-color: #fdba74;
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+    }
 
-        .info-box strong {
-            font-size: 1.15rem;
-            color: var(--text);
-        }
+    .subject-card.plbj:hover {
+      border-color: var(--secondary);
+    }
 
-        /* Buttons */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            width: 100%;
-        }
+    .subject-card.mtk {
+      border-color: #93c5fd;
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+    }
 
-        .btn-primary {
-            background-color: var(--primary);
-            color: white;
-        }
+    .subject-card.mtk:hover {
+      border-color: var(--primary);
+    }
 
-        .btn-primary:hover {
-            background-color: var(--primary-dark);
-        }
+    .subject-icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
 
-        .btn-secondary {
-            background-color: #f3f4f6;
-            color: var(--text);
-        }
+    .subject-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
 
-        .btn-secondary:hover {
-            background-color: #e5e7eb;
-        }
+    .subject-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
 
-        .btn-whatsapp {
-            background-color: #25D366;
-            color: white;
-            margin-top: 12px;
-        }
+    .subject-cta {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #fff;
+    }
 
-        .btn-whatsapp:hover {
-            background-color: #1ebe5d;
-        }
+    .plbj .subject-cta { background: var(--secondary); }
+    .mtk .subject-cta { background: var(--primary); }
 
-        /* Quiz Area */
-        .quiz-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
+    .hidden { display: none !important; }
 
-        .badge {
-            background: #fef3c7;
-            color: var(--primary-dark);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-        }
+    /* Quiz Header */
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 18px;
+    }
 
-        .progress-bar {
-            width: 100%;
-            height: 10px;
-            background: #e5e7eb;
-            border-radius: 999px;
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
+    .student-tag {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
 
-        .progress-fill {
-            height: 100%;
-            background: var(--primary);
-            width: 0%;
-            transition: width 0.3s ease;
-        }
+    .progress-wrap {
+      width: 100%;
+      background: #e2e8f0;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
 
-        .question-text {
-            font-size: 1.12rem;
-            font-weight: 600;
-            margin-bottom: 18px;
-            color: #111827;
-        }
+    .progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
 
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
 
-        .option-btn {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            text-align: left;
-            padding: 14px 16px;
-            background: #f9fafb;
-            border: 2px solid #e5e7eb;
-            border-radius: 12px;
-            cursor: pointer;
-            font-size: 1rem;
-            color: var(--text);
-            transition: all 0.15s;
-        }
+    .q-number {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1rem;
+    }
 
-        .option-btn:hover:not(:disabled) {
-            border-color: var(--primary);
-            background: #fffbeb;
-        }
+    .q-topic {
+      font-size: 0.8rem;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
 
-        .option-btn.selected {
-            border-color: var(--primary);
-            background: #fef3c7;
-            font-weight: 600;
-        }
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 18px;
+      color: #0f172a;
+    }
 
-        .option-btn.correct {
-            border-color: var(--correct-border);
-            background: var(--correct-bg);
-            color: #065f46;
-            font-weight: 600;
-        }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
 
-        .option-btn.wrong {
-            border-color: var(--wrong-border);
-            background: var(--wrong-bg);
-            color: #991b1b;
-        }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1.4;
+      transition: all 0.15s ease;
+    }
 
-        .option-letter {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: white;
-            border: 1px solid #d1d5db;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
+    .option-btn:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
 
-        .explanation-box {
-            margin-top: 16px;
-            padding: 14px;
-            border-radius: 10px;
-            background: #eff6ff;
-            border-left: 4px solid #3b82f6;
-            font-size: 0.95rem;
-            color: #1e3a8a;
-        }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      font-weight: 600;
+    }
 
-        .nav-buttons {
-            display: flex;
-            gap: 12px;
-            margin-top: 22px;
-        }
+    .opt-letter {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
 
-        /* Result Screen */
-        .score-circle {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            background: #fef3c7;
-            border: 6px solid var(--primary);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-        }
+    .option-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
 
-        .score-circle .score-num {
-            font-size: 2.3rem;
-            font-weight: 800;
-            color: var(--primary-dark);
-            line-height: 1;
-        }
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
 
-        .score-circle .score-label {
-            font-size: 0.85rem;
-            color: var(--muted);
-            margin-top: 4px;
-        }
+    .btn {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
 
-        .result-summary {
-            text-align: center;
-            margin-bottom: 20px;
-        }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        .review-item {
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 12px;
-            background: #fafafa;
-        }
+    .btn-outline {
+      background: #f1f5f9;
+      color: #334155;
+    }
 
-        .review-item.is-correct {
-            border-left: 5px solid var(--correct-border);
-        }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
 
-        .review-item.is-wrong {
-            border-left: 5px solid var(--wrong-border);
-        }
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
 
-        .review-q {
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
+    .btn-secondary {
+      background: var(--secondary);
+      color: #fff;
+    }
 
-        .review-ans {
-            font-size: 0.92rem;
-            margin-bottom: 4px;
-        }
+    .btn-wa {
+      background: #25D366;
+      color: #fff;
+    }
 
-        .review-exp {
-            font-size: 0.88rem;
-            color: #4b5563;
-            background: #f3f4f6;
-            padding: 8px 12px;
-            border-radius: 8px;
-            margin-top: 8px;
-        }
+    .grid-box {
+      border-top: 2px solid var(--border);
+      padding-top: 16px;
+    }
 
-        @media (max-width: 500px) {
-            .header h1 { font-size: 1.25rem; }
-            .card { padding: 18px; }
-            .nav-buttons { flex-direction: column; }
-        }
-    </style>
+    .grid-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .num-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .num-pill {
+      padding: 8px 0;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .num-pill.answered {
+      background: #dbeafe;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .num-pill.active {
+      ring: 2px solid #0f172a;
+      outline: 2px solid #0f172a;
+    }
+
+    /* Result Screen */
+    .score-card {
+      text-align: center;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .score-big {
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .stat-correct { background: var(--success-bg); color: var(--success); }
+    .stat-wrong { background: var(--danger-bg); color: var(--danger); }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .review-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .review-item.correct { border-left: 6px solid var(--success); }
+    .review-item.wrong { border-left: 6px solid var(--danger); }
+
+    .review-status {
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .review-item.correct .review-status { background: var(--success-bg); color: var(--success); }
+    .review-item.wrong .review-status { background: var(--danger-bg); color: var(--danger); }
+
+    .pembahasan-box {
+      margin-top: 10px;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+  </style>
 </head>
 <body>
 
 <div class="container">
-    <div class="header">
-        <h1>Latihan Soal PLBJ Kelas 5</h1>
-        <p>Persiapan SAS Semester 1 • Kurikulum Merdeka 2026/2027</p>
+  <!-- SCREEN 1: HOME -->
+  <div id="home-screen">
+    <span class="header-badge">KURIKULUM MERDEKA • TA 2026/2027</span>
+    <h1>Latihan SAS Ganjil Kelas 5 SD</h1>
+    <p class="subtitle">Pilih mata pelajaran di bawah ini. Setiap sesi menyajikan 30 soal acak lengkap dengan nilai otomatis dan pembahasan.</p>
+
+    <div class="form-group">
+      <label for="student-name">Nama Lengkap Siswa</label>
+      <input type="text" id="student-name" placeholder="Contoh: Muhammad Maulana" />
     </div>
 
-    <!-- START SCREEN -->
-    <div id="start-screen" class="card">
-        <div class="input-group">
-            <label for="student-name">Nama Lengkap Siswa:</label>
-            <input type="text" id="student-name" placeholder="Masukkan nama lengkap kamu..." autocomplete="off">
-        </div>
-
-        <div class="info-grid">
-            <div class="info-box">
-                <span>Jumlah Soal / Sesi</span>
-                <strong>30 Soal Acak</strong>
-            </div>
-            <div class="info-box">
-                <span>Bank Soal Materi</span>
-                <strong>60 Soal Lengkap</strong>
-            </div>
-            <div class="info-box">
-                <span>Cakupan Materi</span>
-                <strong>6 Bab PLBJ</strong>
-            </div>
-        </div>
-
-        <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 20px;">
-            Materi meliputi: Lagu &amp; Tari Sirih Kuning, Monas &amp; Replika, Bir Pletok, Gambang Kromong, Tugu &amp; Monumen Jakarta, serta Permainan Bentengan &amp; Tok Kadal Lobang. Setiap sesi mengacak 30 soal dari bank soal.
-        </p>
-
-        <button class="btn btn-primary" onclick="startQuiz()">Mulai Latihan (30 Soal)</button>
+    <div class="form-group">
+      <label for="student-class">Kelas</label>
+      <select id="student-class">
+        <option value="5A">Kelas 5A</option>
+        <option value="5B">Kelas 5B</option>
+        <option value="5C">Kelas 5C</option>
+        <option value="5D">Kelas 5D</option>
+        <option value="5">Kelas 5</option>
+      </select>
     </div>
 
-    <!-- QUIZ SCREEN -->
-    <div id="quiz-screen" class="card hidden">
-        <div class="quiz-top">
-            <span id="question-counter">Soal 1 / 30</span>
-            <span id="topic-badge" class="badge">Materi</span>
-        </div>
+    <div class="subject-grid">
+      <div class="subject-card plbj" onclick="startQuiz('PLBJ')">
+        <span class="subject-icon">🏛️</span>
+        <div class="subject-title">PLBJ Kelas 5</div>
+        <div class="subject-desc">Lagu & Tari Sirih Kuning, Monas, Bir Pletok, Gambang Kromong, Tugu Jakarta, Bentengan & Tok Kadal Lobang.</div>
+        <span class="subject-cta">Mulai Latihan PLBJ →</span>
+      </div>
 
-        <div class="progress-bar">
-            <div id="progress-fill" class="progress-fill"></div>
-        </div>
+      <div class="subject-card mtk" onclick="startQuiz('MTK')">
+        <span class="subject-icon">🧮</span>
+        <div class="subject-title">Matematika Kelas 5</div>
+        <div class="subject-desc">Bilangan Cacah s.d. Jutaan, Nilai Mata Uang, KPK & FPB, Bilangan Prima, serta Operasi Hitung Pecahan.</div>
+        <span class="subject-cta">Mulai Latihan MTK →</span>
+      </div>
+    </div>
+  </div>
 
-        <div id="question-text" class="question-text"></div>
-        <div id="options-container" class="options"></div>
-        <div id="explanation-box" class="explanation-box hidden"></div>
-
-        <div class="nav-buttons">
-            <button id="prev-btn" class="btn btn-secondary" onclick="prevQuestion()">← Sebelumnya</button>
-            <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()">Selanjutnya →</button>
-        </div>
+  <!-- SCREEN 2: QUIZ -->
+  <div id="quiz-screen" class="hidden">
+    <div class="quiz-topbar">
+      <div class="student-tag" id="display-student">Siswa</div>
+      <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" onclick="confirmExit()">← Menu Utama</button>
     </div>
 
-    <!-- RESULT SCREEN -->
-    <div id="result-screen" class="card hidden">
-        <div class="result-summary">
-            <div class="score-circle">
-                <span class="score-num" id="final-score">0</span>
-                <span class="score-label">Nilai Akhir</span>
-            </div>
-            <h2 id="result-greeting" style="margin-bottom: 6px;">Hebat!</h2>
-            <p id="result-stats" style="color: var(--muted); font-size: 0.95rem;"></p>
-        </div>
-
-        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">Bagikan Skor ke Grup WhatsApp</button>
-        <button class="btn btn-primary" style="margin-top: 10px;" onclick="restartQuiz()">Latihan Lagi (Acak 30 Soal Baru)</button>
-
-        <hr style="margin: 24px 0; border: none; border-top: 1px solid #e5e7eb;">
-        <h3 style="margin-bottom: 14px; font-size: 1.1rem;">Pembahasan Jawaban:</h3>
-        <div id="review-container"></div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
     </div>
+
+    <div class="q-meta">
+      <span class="q-number" id="q-number">Soal 1 dari 30</span>
+      <span class="q-topic" id="q-topic">Materi</span>
+    </div>
+
+    <div class="q-text" id="q-text">Pertanyaan muncul di sini</div>
+
+    <div class="options-list" id="options-list"></div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-outline" id="btn-prev" onclick="prevQuestion()">← Sebelumnya</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Selanjutnya →</button>
+      <button class="btn btn-success hidden" id="btn-finish" onclick="finishQuiz()">Selesai & Lihat Nilai ✓</button>
+    </div>
+
+    <div class="grid-box">
+      <div class="grid-title">Navigasi Nomor Soal (Klik untuk melompat):</div>
+      <div class="num-grid" id="num-grid"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: RESULT -->
+  <div id="result-screen" class="hidden">
+    <div class="score-card">
+      <div style="font-weight: 700; color: #475569;" id="res-subject-title">HASIL LATIHAN SAS GANJIL</div>
+      <div style="font-size: 1rem; margin-top: 4px;" id="res-student-info">Nama - Kelas</div>
+      <div class="score-big" id="res-score">100</div>
+      <div style="font-weight: 700; color: #1e293b;" id="res-predicate">Sangat Baik!</div>
+      <div class="stats-row">
+        <span class="stat-pill stat-correct" id="res-correct">Benar: 0</span>
+        <span class="stat-pill stat-wrong" id="res-wrong">Salah: 0</span>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-wa" onclick="shareWhatsApp()">📲 Kirim Hasil ke WhatsApp</button>
+      <button class="btn btn-primary" id="btn-retry-same" onclick="retrySameSubject()">🔄 Ulangi Mata Pelajaran Ini</button>
+      <button class="btn btn-secondary" onclick="goHome()">📚 Ganti Mata Pelajaran</button>
+    </div>
+
+    <h3 style="margin-bottom: 10px;">Pembahasan Jawaban</h3>
+    <div class="filter-bar">
+      <button class="btn btn-primary" id="filter-all" onclick="renderReview('all')" style="padding: 8px 14px; font-size: 0.85rem;">Semua Soal (30)</button>
+      <button class="btn btn-outline" id="filter-wrong" onclick="renderReview('wrong')" style="padding: 8px 14px; font-size: 0.85rem;">Yang Salah Saja</button>
+    </div>
+
+    <div id="review-list"></div>
+  </div>
 </div>
 
 <script>
-const questionBank = [
-    // BAB 1: LAGU DAN TARI SIRIH KUNING (10 Soal)
-    {
-        topic: "Sirih Kuning",
-        q: "Lagu 'Sirih Kuning' berasal dari daerah ...",
-        options: ["Jawa Barat", "Betawi (DKI Jakarta)", "Banten", "Sumatera Barat"],
-        answer: 1,
-        exp: "Lagu Sirih Kuning adalah lagu daerah tradisional masyarakat Betawi (DKI Jakarta)."
-    },
-    {
-        topic: "Sirih Kuning",
-        q: "Makna yang terkandung dalam lagu 'Sirih Kuning' menceritakan tentang ...",
-        options: [
-            "Kesedihan berpisah dengan keluarga",
-            "Kekompakan, persatuan, dan keakraban antarteman dan antarsaudara",
-            "Keindahan pemandangan gunung dan laut",
-            "Perjuangan melawan penjajah Belanda"
-        ],
-        answer: 1,
-        exp: "Lagu Sirih Kuning mengandung makna kekompakan, persatuan, serta keakraban antarteman dan antarsaudara."
-    },
-    {
-        topic: "Sirih Kuning",
-        q: "Tari Sirih Kuning merupakan tarian hasil pengembangan dari tari pergaulan Betawi klasik, yaitu ...",
-        options: ["Tari Jaipong", "Tari Cokek", "Tari Pendet", "Tari Saman"],
-        answer: 1,
-        exp: "Tari Sirih Kuning dikembangkan dari tari pergaulan klasik Betawi yang bernama Tari Cokek."
-    },
-    {
-        topic: "Sirih Kuning",
-        q: "Nuansa musik yang mengiringi pementasan Tari Sirih Kuning bersifat ...",
-        options: ["Sedih dan lambat", "Riang dan gembira", "Tegang dan mistis", "Hening tanpa musik"],
-        answer: 1,
-        exp: "Tari Sirih Kuning diiringi oleh alunan musik tradisional Betawi yang bernuansa riang."
-    },
-    {
-        topic: "Sirih Kuning",
-        q: "Pola penyajian Tari Sirih Kuning pada umumnya dibawakan secara ...",
-        options: ["Tunggal (sendirian)", "Berkelompok dan berpasangan", "Massal di lapangan bola", "Duduk bersila"],
-        answer: 1,
-        exp: "Tari Sirih Kuning biasa dibawakan secara berkelompok dan berpasangan."
-    },
-    {
-        topic: "Sirih Kuning",
-        q: "Jumlah gerakan pokok yang terdapat dalam Tari Sirih Kuning adalah ...",
-        options: ["2 gerakan pokok", "3 gerakan pokok", "5 gerakan pokok", "7 gerakan pokok"],
-        answer: 1,
-        exp: "Tari Sirih Kuning memiliki 3 gerakan pokok utama."
-    },
-    {
-        topic: "Sirih Kuning",
-        q: "Cara paling tepat bagi generasi muda untuk melestarikan lagu dan Tari Sirih Kuning adalah ...",
-        options: [
-            "Menyimpannya di museum saja",
-            "Mempelajari serta mempraktikkan lagu dan tariannya",
-            "Mengganti seluruh liriknya dengan bahasa asing",
-            "Melarang orang lain menyanyikannya"
-        ],
-        answer: 1,
-        exp: "Generasi muda melestarikan budaya daerah dengan cara mempelajari dan mempraktikkannya."
-    },
-    {
-        topic: "Sirih Kuning",
-        q: "Lanjutan lirik lagu Sirih Kuning berikut: 'Sirih kuning, nona, batangnya ijo, nona / Yang putih kuning, ya nona, ...'",
-        options: ["sampai kemari", "memang sejodo", "patah tangkainya", "mohon berhenti"],
-        answer: 1,
-        exp: "Bait lirik lengkapnya adalah: 'Yang putih kuning, ya nona, memang sejodo'."
-    },
-    {
-        topic: "Sirih Kuning",
-        q: "Pada bait terakhir lagu Sirih Kuning terdapat lirik 'Kami menyanyi, ya nona, ...' yang menandakan lagu akan berakhir, yaitu ...",
-        options: ["pusaka lama", "meninggi hari", "mohon berhenti", "sampai kemari"],
-        answer: 2,
-        exp: "Bait penutup berbunyi: 'Kami menyanyi, ya nona, mohon berhenti'."
-    },
-    {
-        topic: "Sirih Kuning",
-        q: "Lirik 'Lagunya asli, ya nona, pusaka lama' menunjukkan bahwa lagu Sirih Kuning merupakan ...",
-        options: ["Lagu modern masa kini", "Warisan budaya leluhur yang sudah lama ada", "Lagu ciptaan luar negeri", "Lagu khusus anak balita"],
-        answer: 1,
-        exp: "Frasa 'pusaka lama' bermakna warisan budaya tradisional turun-temurun."
-    },
+const BANK_SOAL = {
+  PLBJ: [
+    // Lagu & Tari Sirih Kuning (1-8)
+    { topic: "Lagu & Tari Sirih Kuning", q: "Lagu 'Sirih Kuning' merupakan lagu daerah yang berasal dari masyarakat ....", opts: ["Betawi", "Sunda", "Jawa Tengah", "Minangkabau"], ans: 0, exp: "Sirih Kuning adalah lagu dan tarian tradisional khas masyarakat Betawi (DKI Jakarta)." },
+    { topic: "Lagu & Tari Sirih Kuning", q: "Tari Sirih Kuning biasanya dipentaskan untuk acara ....", opts: ["Penyambutan tamu kehormatan dan pesta pernikahan adat Betawi", "Upacara panen padi di sawah", "Pertunjukan bela diri silat", "Upacara kematian adat"], ans: 0, exp: "Tari Sirih Kuning merupakan tari pergaulan dan penyambutan tamu atau pengantin dalam adat Betawi." },
+    { topic: "Lagu & Tari Sirih Kuning", q: "Lanjutan lirik lagu daerah Betawi berikut: 'Kalau tidak nona karena bulan, sayang...' adalah ....", opts: ["Tidaklah bintang ya nona meninggi hari", "Tidaklah saya ya nona datang kemari", "Tidaklah hujan ya nona turun ke bumi", "Tidaklah angin ya nona bertiup kencang"], ans: 1, exp: "Lirik lengkapnya: 'Kalau tidak nona karena bulan, sayang / Tidaklah saya ya nona datang kemari'." },
+    { topic: "Lagu & Tari Sirih Kuning", q: "Makna kata 'sirih kuning' dalam budaya masyarakat Betawi melambangkan ....", opts: ["Gadis remaja yang cantik dan berbudi luhur", "Makanan khas hari raya", "Senjata tradisional Betawi", "Rumah adat Betawi"], ans: 0, exp: "Daun sirih kuning yang segar dan indah melambangkan gadis remaja Betawi yang cantik dan santun." },
+    { topic: "Lagu & Tari Sirih Kuning", q: "Tari Sirih Kuning merupakan pengembangan dari salah satu tari tradisional Betawi yang lebih tua, yaitu tari ....", opts: ["Cokek", "Jaipong", "Saman", "Piring"], ans: 0, exp: "Tari Sirih Kuning dikembangkan dari tari Cokek dengan gerakan yang lebih dinamis dan ceria." },
+    { topic: "Lagu & Tari Sirih Kuning", q: "Gerakan utama dalam Tari Sirih Kuning didominasi oleh gerakan ....", opts: ["Kaki yang lincah dan ayunan tangan serta selendang", "Melompat tinggi sambil berteriak", "Duduk bersila sambil menepuk dada", "Berputar-putar membawa piring"], ans: 0, exp: "Tari Sirih Kuning memiliki ciri khas gerakan kaki yang lincah mengikuti irama gambang kromong serta ayunan selendang." },
+    { topic: "Lagu & Tari Sirih Kuning", q: "Properti utama yang sering digunakan penari putri dalam Tari Sirih Kuning adalah ....", opts: ["Selendang (cokek)", "Kipas bambu", "Payung kertas", "Tameng kayu"], ans: 0, exp: "Penari Sirih Kuning menggunakan selendang yang diikatkan di pinggang atau diayunkan saat menari." },
+    { topic: "Lagu & Tari Sirih Kuning", q: "Nilai luhur yang terkandung dalam Tari Sirih Kuning adalah ....", opts: ["Keramahan, kegembiraan, dan penghormatan kepada tamu", "Kesedihan dan duka cita", "Persaingan antar kelompok", "Keangkuhan dan kemewahan"], ans: 0, exp: "Tari Sirih Kuning mencerminkan keramahan dan kegembiraan masyarakat Betawi dalam menyambut tamu." },
 
-    // BAB 2: MONAS DAN PEMBUATAN REPLIKA (10 Soal)
-    {
-        topic: "Monas & Replika",
-        q: "Monas merupakan singkatan dari ...",
-        options: ["Monumen Negara", "Monumen Nasional", "Monumen Nusantara", "Monumen Nasionalsosialis"],
-        answer: 1,
-        exp: "Monas adalah singkatan dari Monumen Nasional."
-    },
-    {
-        topic: "Monas & Replika",
-        q: "Tugu Monas resmi dibuka untuk umum pada tanggal ...",
-        options: ["17 Agustus 1945", "12 Juli 1975", "22 Juni 1961", "10 November 1950"],
-        answer: 1,
-        exp: "Tugu Monas diresmikan untuk umum pada tanggal 12 Juli 1975."
-    },
-    {
-        topic: "Monas & Replika",
-        q: "Pembangunan Tugu Monas berasal dari gagasan Presiden Soekarno yang terinspirasi dari bangunan terkenal di Paris, yaitu ...",
-        options: ["Menara Pisa", "Menara Eiffel", "Patung Liberty", "Big Ben"],
-        answer: 1,
-        exp: "Presiden Soekarno terinspirasi dari Menara Eiffel di Paris saat menggagas pembangunan Monas."
-    },
-    {
-        topic: "Monas & Replika",
-        q: "Tujuan utama dibangunnya Tugu Monas adalah ...",
-        options: [
-            "Sebagai pusat perbelanjaan modern",
-            "Untuk mengenang dan melestarikan perjuangan bangsa Indonesia",
-            "Sebagai menara pemancar televisi swasta",
-            "Tempat tinggal para pejabat negara"
-        ],
-        answer: 1,
-        exp: "Monas dibangun untuk mengenang dan melestarikan semangat perjuangan kemerdekaan bangsa Indonesia."
-    },
-    {
-        topic: "Monas & Replika",
-        q: "Bagian puncak Tugu Monas berbentuk lidah api berlapis emas yang melambangkan ...",
-        options: [
-            "Kekayaan hasil tambang emas di Jakarta",
-            "Semangat perjuangan bangsa Indonesia yang tak pernah padam",
-            "Kemewahan kerajaan zaman dahulu",
-            "Cahaya matahari di siang hari"
-        ],
-        answer: 1,
-        exp: "Lidah api berlapis emas di puncak Monas melambangkan semangat perjuangan yang tak pernah padam."
-    },
-    {
-        topic: "Monas & Replika",
-        q: "Di dalam ruang museum bagian bawah Monas terdapat diorama yang menggambarkan ...",
-        options: [
-            "Jenis-jenis hewan langka di Indonesia",
-            "Peristiwa-peristiwa bersejarah bangsa Indonesia",
-            "Koleksi lukisan abstrak mancanegara",
-            "Peta jalur kereta api seluruh dunia"
-        ],
-        answer: 1,
-        exp: "Ruang museum Monas menampilkan diorama peristiwa bersejarah perjuangan bangsa Indonesia."
-    },
-    {
-        topic: "Monas & Replika",
-        q: "Miniatur atau tiruan suatu bangunan maupun benda dalam ukuran yang lebih kecil disebut ...",
-        options: ["Sketsa", "Replika", "Relief", "Prasasti"],
-        answer: 1,
-        exp: "Replika adalah tiruan atau miniatur dari suatu bangunan atau benda asli."
-    },
-    {
-        topic: "Monas & Replika",
-        q: "Bahan bekas seperti kardus sering dipilih untuk membuat replika Monas karena ...",
-        options: [
-            "Harganya sangat mahal dan langka",
-            "Mudah didapatkan dan mudah dibentuk",
-            "Tahan terhadap api dan air hujan",
-            "Beratnya sama dengan beton asli"
-        ],
-        answer: 1,
-        exp: "Kardus bekas mudah ditemukan di sekitar kita serta mudah dipotong dan dibentuk."
-    },
-    {
-        topic: "Monas & Replika",
-        q: "Memanfaatkan kardus bekas untuk membuat kerajinan replika Monas merupakan contoh penerapan sikap ...",
-        options: ["Boros bahan", "Peduli lingkungan dan kreatif", "Merusak fasilitas", "Acuh tak acuh"],
-        answer: 1,
-        exp: "Menggunakan barang bekas melatih kreativitas sekaligus menjaga lingkungan dari sampah."
-    },
-    {
-        topic: "Monas & Replika",
-        q: "Bagian cawan pada bangunan Monas berfungsi sebagai pelataran bawah yang di dalamnya terdapat ...",
-        options: ["Kolam renang umum", "Ruang Museum Sejarah Nasional", "Pasar tradisional", "Stasiun kereta bawah tanah"],
-        answer: 1,
-        exp: "Di dalam bagian cawan Monas terdapat Ruang Museum Sejarah Nasional yang berisi diorama."
-    },
+    // Monas & Pembuatan Replika (9-17)
+    { topic: "Monumen Nasional (Monas)", q: "Tinggi keseluruhan tugu Monumen Nasional (Monas) di Jakarta Pusat adalah ....", opts: ["132 meter", "115 meter", "145 meter", "100 meter"], ans: 0, exp: "Monumen Nasional (Monas) memiliki tinggi total 132 meter dari permukaan tanah hingga puncak lidah api." },
+    { topic: "Monumen Nasional (Monas)", q: "Lidah api yang berada di puncak tugu Monas dilapisi dengan ....", opts: ["Emas murni", "Perunggu", "Perak", "Tembaga"], ans: 0, exp: "Lidah api di puncak Monas dilapisi lembaran emas murni yang melambangkan semangat perjuangan bangsa Indonesia yang tak pernah padam." },
+    { topic: "Monumen Nasional (Monas)", q: "Arsitek utama yang merancang bangunan Monumen Nasional (Monas) adalah ....", opts: ["Frederich Silaban dan R.M. Soedarsono", "Ir. Soekarno dan Moh. Hatta", "Affandi dan Basuki Abdullah", "B.J. Habibie"], ans: 0, exp: "Monas dirancang oleh arsitek Frederich Silaban dan R.M. Soedarsono atas gagasan Presiden Soekarno." },
+    { topic: "Monumen Nasional (Monas)", q: "Bentuk bangunan tugu Monas melambangkan falsafah kesuburan dan keabadian berupa ....", opts: ["Lingga dan Yoni (alu dan lesung)", "Perahu dan layar", "Gunung dan lautan", "Keris dan perisai"], ans: 0, exp: "Tugu yang menjulang melambangkan Lingga (alu) dan pelataran cawan melambangkan Yoni (lesung) sebagai simbol kesuburan dan keabadian." },
+    { topic: "Monumen Nasional (Monas)", q: "Ruangan di dalam bagian cawan Monas yang menyimpan naskah asli Proklamasi Kemerdekaan RI disebut ....", opts: ["Ruang Kemerdekaan", "Museum Sejarah Nasional", "Pelataran Puncak", "Balai Agung"], ans: 0, exp: "Ruang Kemerdekaan berada di bagian cawan Monas dan menyimpan bendera pusaka, peta Nusantara, serta naskah asli Proklamasi." },
+    { topic: "Monumen Nasional (Monas)", q: "Bahan bekas yang paling mudah digunakan siswa SD untuk membuat replika tugu Monas yang ramah lingkungan adalah ....", opts: ["Kardus bekas dan botol plastik bekas", "Besi baja dan semen", "Kaca tebal dan marmer", "Logam timah cair"], ans: 0, exp: "Kardus bekas dan botol plastik bekas mudah dibentuk, aman bagi anak SD, serta mendukung daur ulang sampah." },
+    { topic: "Monumen Nasional (Monas)", q: "Alat yang digunakan untuk memotong kardus saat membuat replika Monas adalah ....", opts: ["Gunting atau cutter dengan pengawasan", "Gergaji mesin", "Palu besi", "Tang potong"], ans: 0, exp: "Gunting atau cutter digunakan untuk memotong pola bagian pelataran dan badan tugu dari kardus." },
+    { topic: "Monumen Nasional (Monas)", q: "Langkah pertama dalam membuat replika Monas dari kardus bekas adalah ....", opts: ["Membuat pola dan mengukur bagian pelataran, cawan, tugu, serta lidah api", "Langsung mengecat seluruh kardus", "Menempelkan hiasan emas", "Membuang sisa potongan kardus"], ans: 0, exp: "Pembuatan pola dan pengukuran bagian-bagian Monas dilakukan pertama kali agar bentuknya proporsional." },
+    { topic: "Monumen Nasional (Monas)", q: "Pembangunan Monumen Nasional (Monas) mulai dilaksanakan pada tanggal ....", opts: ["17 Agustus 1961", "17 Agustus 1945", "28 Oktober 1928", "10 November 1945"], ans: 0, exp: "Pembangunan Monas dimulai pada 17 Agustus 1961 dan dibuka untuk umum pada 12 Juli 1975." },
 
-    // BAB 3: MINUMAN TRADISIONAL BIR PLETOK (10 Soal)
-    {
-        topic: "Bir Pletok",
-        q: "Bir pletok merupakan minuman tradisional khas masyarakat Betawi yang bersifat ...",
-        options: ["Memabukkan dan mengandung alkohol", "Halal dan menyehatkan badan", "Hanya boleh diminum orang tua", "Mengandung bahan pengawet kimia"],
-        answer: 1,
-        exp: "Meskipun bernama 'bir', bir pletok tidak mengandung alkohol sehingga halal dan menyehatkan."
-    },
-    {
-        topic: "Bir Pletok",
-        q: "Asal-usul nama 'pletok' pada minuman bir pletok diambil dari ...",
-        options: [
-            "Nama penemu resep minuman tersebut",
-            "Bunyi tutup botol atau bambu saat dikocok atau dibuka",
-            "Nama salah satu rempah rahasia dari luar negeri",
-            "Warna merah pekat pada air rebusannya"
-        ],
-        answer: 1,
-        exp: "Kata 'pletok' berasal dari bunyi tutup botol atau ruas bambu saat minuman dikocok atau dibuka."
-    },
-    {
-        topic: "Bir Pletok",
-        q: "Bahan rempah dalam bir pletok yang berfungsi memberikan rasa hangat saat diminum adalah ...",
-        options: ["Daun pandan", "Jahe", "Kayu secang", "Gula pasir"],
-        answer: 1,
-        exp: "Jahe memberikan sensasi rasa pedas dan hangat di tubuh saat bir pletok diminum."
-    },
-    {
-        topic: "Bir Pletok",
-        q: "Warna merah alami pada minuman bir pletok dihasilkan dari bahan ...",
-        options: ["Pewarna makanan buatan", "Kayu secang", "Cabai merah", "Buah naga"],
-        answer: 1,
-        exp: "Serutan kayu secang yang direbus menghasilkan warna merah alami yang cantik pada bir pletok."
-    },
-    {
-        topic: "Bir Pletok",
-        q: "Rempah pembuat bir pletok yang berasal dari bagian kulit pohon adalah ...",
-        options: ["Cengkeh", "Kayu manis", "Kapulaga", "Lada hitam"],
-        answer: 1,
-        exp: "Kayu manis merupakan rempah beraroma harum yang berasal dari kulit bagian dalam pohon."
-    },
-    {
-        topic: "Bir Pletok",
-        q: "Selain jahe, secang, dan kayu manis, berikut ini adalah bahan-bahan pembuat bir pletok, kecuali ...",
-        options: ["Cengkeh dan kapulaga", "Serai dan daun pandan", "Bunga lawang dan lada hitam", "Kunyit asam dan asam jawa"],
-        answer: 3,
-        exp: "Bahan bir pletok meliputi jahe, secang, kayu manis, cengkeh, pandan, bunga lawang, kapulaga, serai, lada hitam, dan gula."
-    },
-    {
-        topic: "Bir Pletok",
-        q: "Berikut ini yang merupakan manfaat kesehatan dari meminum bir pletok adalah ...",
-        options: [
-            "Menyebabkan kantuk berat",
-            "Menghangatkan badan, mencegah masuk angin, dan melancarkan peredaran darah",
-            "Menurunkan suhu tubuh secara drastis",
-            "Membuat gigi menjadi keropos"
-        ],
-        answer: 1,
-        exp: "Bir pletok bermanfaat menghangatkan badan, mencegah masuk angin, serta melancarkan peredaran darah."
-    },
-    {
-        topic: "Bir Pletok",
-        q: "Bahan pembuat bir pletok yang berfungsi memberikan aroma harum khas pada rebusan adalah ...",
-        options: ["Lada hitam", "Daun pandan dan serai", "Garam dapur", "Kayu secang"],
-        answer: 1,
-        exp: "Daun pandan dan serai (sereh) menambah aroma wangi yang menyegarkan pada bir pletok."
-    },
-    {
-        topic: "Bir Pletok",
-        q: "Nilai luhur yang menonjol ketika siswa mempraktikkan pembuatan bir pletok secara berkelompok adalah ...",
-        options: [
-            "Persaingan tidak sehat",
-            "Kerja sama, ketelitian, dan melestarikan kuliner lokal",
-            "Kemalasan dan ketergantungan",
-            "Sikap individualis"
-        ],
-        answer: 1,
-        exp: "Membuat bir pletok bersama melatih kerja sama, ketelitian menakar bahan, dan pelestarian kuliner Betawi."
-    },
-    {
-        topic: "Bir Pletok",
-        q: "Bir pletok paling nikmat dan berkhasiat dikonsumsi terutama pada saat ...",
-        options: ["Cuaca panas terik di pantai", "Cuaca dingin atau malam hari untuk menghangatkan tubuh", "Saat sedang demam tinggi", "Sebelum tidur siang di tengah terik matahari"],
-        answer: 1,
-        exp: "Karena bersifat menghangatkan badan, bir pletok sangat cocok diminum saat cuaca dingin atau hujan."
-    },
+    // Minuman Tradisional Bir Pletok (18-26)
+    { topic: "Minuman Bir Pletok", q: "Meskipun bernama 'Bir Pletok', minuman khas Betawi ini halal dan menyehatkan karena ....", opts: ["Tidak mengandung alkohol sama sekali dan terbuat dari rempah-rempah", "Mengandung soda manis", "Terbuat dari susu sapi murni", "Dicampur ekstrak buah anggur"], ans: 0, exp: "Bir Pletok 100% bebas alkohol dan dibuat dari rempah-rempah alami seperti jahe, kayu secang, serai, dan daun pandan." },
+    { topic: "Minuman Bir Pletok", q: "Bahan rempah yang memberikan warna merah alami yang cantik pada Bir Pletok adalah ....", opts: ["Kayu secang", "Kunyit", "Daun suji", "Ketumbar"], ans: 0, exp: "Serutan kayu secang menghasilkan warna merah alami ketika direbus bersama air." },
+    { topic: "Minuman Bir Pletok", q: "Asal-usul nama 'pletok' pada minuman Bir Pletok berasal dari bunyi ....", opts: ["Es batu yang dikocok di dalam tabung bambu berbunyi 'pletak-pletok'", "Botol kaca yang pecah", "Kayu bakar yang meletup di tungku", "Tepuk tangan penonton lenong"], ans: 0, exp: "Dahulu bir pletok dikocok bersama es batu dalam bumbung bambu sehingga menimbulkan bunyi 'pletak-pletok'." },
+    { topic: "Minuman Bir Pletok", q: "Manfaat utama meminum Bir Pletok bagi kesehatan tubuh adalah ....", opts: ["Menghangatkan badan dan melancarkan peredaran darah", "Menyebabkan kantuk berat", "Membuat tubuh cepat lelah", "Meningkatkan rasa haus"], ans: 0, exp: "Kandungan jahe, serai, kayu manis, dan cengkih bermanfaat menghangatkan badan, meredakan masuk angin, dan melancarkan peredaran darah." },
+    { topic: "Minuman Bir Pletok", q: "Rempah berikut yang TIDAK digunakan dalam pembuatan Bir Pletok adalah ....", opts: ["Terasi udang", "Jahe merah", "Kayu manis", "Kapulaga"], ans: 0, exp: "Bir Pletok menggunakan jahe, serai, kayu secang, kayu manis, cengkih, kapulaga, daun pandan, dan gula." },
+    { topic: "Minuman Bir Pletok", q: "Tujuan menggeprek (mememarkan) jahe dan batang serai sebelum direbus adalah agar ....", opts: ["Sari dan aroma rempahnya cepat keluar", "Jahe berubah warna menjadi biru", "Air rebusan tidak mendidih", "Gula tidak larut"], ans: 0, exp: "Mememarkan jahe dan serai membuka serat rempah sehingga saripati dan aromanya keluar maksimal saat direbus." },
+    { topic: "Minuman Bir Pletok", q: "Bir Pletok dapat disajikan dalam kondisi ....", opts: ["Hangat maupun dingin dengan tambahan es batu", "Beku seperti es krim", "Kering berbentuk bubuk kopi", "Mentah tanpa direbus"], ans: 0, exp: "Bir Pletok nikmat diminum hangat saat cuaca dingin maupun dingin dengan es batu saat cuaca panas." },
+    { topic: "Minuman Bir Pletok", q: "Latar belakang terciptanya Bir Pletok oleh masyarakat Betawi pada masa kolonial adalah ....", opts: ["Meniru kebiasaan orang Belanda minum bir tetapi menggunakan bahan halal berkhasiat", "Menggantikan air putih sehari-hari", "Untuk dijual ke luar negeri saja", "Sebagai obat sakit gigi"], ans: 0, exp: "Masyarakat Betawi menciptakan minuman sehat dari rempah lokal sebagai tandingan minuman bir orang Belanda yang memabukkan." },
+    { topic: "Minuman Bir Pletok", q: "Daun yang ditambahkan dalam rebusan Bir Pletok untuk memberikan aroma harum khas adalah ....", opts: ["Daun pandan dan daun jeruk", "Daun pisang", "Daun pepaya", "Daun singkong"], ans: 0, exp: "Daun pandan dan daun jeruk memberikan aroma wangi yang menyegarkan pada Bir Pletok." },
 
-    // BAB 4: MUSIK TRADISIONAL GAMBANG KROMONG (10 Soal)
-    {
-        topic: "Gambang Kromong",
-        q: "Nama orkes musik 'Gambang Kromong' diambil dari nama dua alat musik utamanya, yaitu ...",
-        options: [
-            "Gendang dan kempul",
-            "Gambang dan kromong",
-            "Tehyan dan kongahyan",
-            "Kecrek dan ningnong"
-        ],
-        answer: 1,
-        exp: "Gambang Kromong dinamai berdasarkan dua instrumen utamanya, yaitu gambang dan kromong."
-    },
-    {
-        topic: "Gambang Kromong",
-        q: "Kesenian musik Gambang Kromong merupakan hasil perpaduan (akulturasi) budaya antara ...",
-        options: [
-            "Betawi (Indonesia) dan Arab",
-            "Betawi (Indonesia) dan Tiongkok",
-            "Betawi (Indonesia) dan Portugis",
-            "Betawi (Indonesia) dan India"
-        ],
-        answer: 1,
-        exp: "Gambang Kromong adalah hasil akulturasi budaya Indonesia (Betawi) dengan budaya Tiongkok."
-    },
-    {
-        topic: "Gambang Kromong",
-        q: "Kelompok alat musik Gambang Kromong yang berasal dari Tiongkok adalah ...",
-        options: [
-            "Gambang, kromong, dan gendang",
-            "Sukong, tehyan, dan kongahyan",
-            "Kempul, kecrek, dan kemong",
-            "Ningnong, gendang, dan gambang"
-        ],
-        answer: 1,
-        exp: "Sukong, tehyan, dan kongahyan merupakan alat musik gesek berdawai dua yang berasal dari Tiongkok."
-    },
-    {
-        topic: "Gambang Kromong",
-        q: "Alat musik Gambang Kromong berikut yang berasal dari Indonesia/Betawi adalah ...",
-        options: [
-            "Sukong dan tehyan",
-            "Gambang, kromong, gendang, dan kecrek",
-            "Kongahyan dan sukong",
-            "Biola dan selo"
-        ],
-        answer: 1,
-        exp: "Alat musik dari Indonesia/Betawi antara lain gambang, kromong, gendang, kempul, kecrek, kemong, dan ningnong."
-    },
-    {
-        topic: "Gambang Kromong",
-        q: "Cara memainkan alat musik sukong, tehyan, dan kongahyan adalah dengan cara ...",
-        options: ["Dipukul", "Digesek", "Ditiup", "Dipetik"],
-        answer: 1,
-        exp: "Sukong, tehyan, dan kongahyan dimainkan dengan cara digesek menggunakan alat penggesek."
-    },
-    {
-        topic: "Gambang Kromong",
-        q: "Alat musik gambang, gendang, kromong, kemong, dan ningnong dimainkan dengan cara ...",
-        options: ["Digesek", "Dipukul", "Ditiup", "Digoyangkan"],
-        answer: 1,
-        exp: "Gambang, gendang, kromong, kemong, dan ningnong termasuk alat musik perkusi yang dimainkan dengan cara dipukul."
-    },
-    {
-        topic: "Gambang Kromong",
-        q: "Alat musik Gambang Kromong yang memiliki bilah-bilah kayu berjumlah 18 buah sebagai sumber bunyi adalah ...",
-        options: ["Kromong", "Gambang", "Tehyan", "Ningnong"],
-        answer: 1,
-        exp: "Gambang terbuat dari bilah-bilah kayu yang disusun di atas kotak resonator dan dimainkan dengan dipukul."
-    },
-    {
-        topic: "Gambang Kromong",
-        q: "Alat musik berbentuk pencon kecil-kecil dari logam perunggu yang diletakkan berjajar pada dudukan kayu disebut ...",
-        options: ["Kromong", "Sukong", "Kecrek", "Gendang"],
-        answer: 0,
-        exp: "Kromong terbuat dari logam perunggu berbentuk pencon yang dipukul menggunakan pemukul khusus."
-    },
-    {
-        topic: "Gambang Kromong",
-        q: "Dalam pertunjukan seni Betawi, musik Gambang Kromong sering digunakan untuk mengiringi ...",
-        options: [
-            "Tari Sirih Kuning, Cokek, dan pertunjukan Lenong",
-            "Upacara adat Sekaten di Yogyakarta",
-            "Pertunjukan Wayang Kulit Purwa",
-            "Tari Kecak di Bali"
-        ],
-        answer: 0,
-        exp: "Gambang Kromong merupakan musik pengiring khas Tari Cokek, Tari Sirih Kuning, maupun teater rakyat Lenong."
-    },
-    {
-        topic: "Gambang Kromong",
-        q: "Keberadaan alat musik Betawi dan Tiongkok dalam satu orkes Gambang Kromong mengajarkan kita tentang nilai ...",
-        options: [
-            "Perbedaan yang harus dipertentangkan",
-            "Toleransi dan kerukunan antarbudaya",
-            "Keunggulan satu budaya atas budaya lain",
-            "Penolakan terhadap budaya luar"
-        ],
-        answer: 1,
-        exp: "Perpaduan instrumen Betawi dan Tiongkok mencerminkan keharmonisan serta toleransi antarbudaya di Jakarta."
-    },
+    // Musik Gambang Kromong (27-34)
+    { topic: "Musik Gambang Kromong", q: "Orkes musik Gambang Kromong merupakan perpaduan harmonis antara budaya Betawi dengan budaya ....", opts: ["Tionghoa", "Arab", "Portugis", "India"], ans: 0, exp: "Gambang Kromong adalah akulturasi seni musik Betawi dengan alat musik gesek dari budaya Tionghoa." },
+    { topic: "Musik Gambang Kromong", q: "Nama 'Gambang Kromong' diambil dari dua nama alat musik perkusi utamanya, yaitu ....", opts: ["Gambang dan Kromong", "Gendang dan Gong", "Kecrek dan Kempul", "Suling dan Rebana"], ans: 0, exp: "Nama Gambang Kromong berasal dari alat musik Gambang (bilah kayu) dan Kromong (pencon logam)." },
+    { topic: "Musik Gambang Kromong", q: "Alat musik gesek khas Tionghoa yang digunakan dalam orkes Gambang Kromong adalah ....", opts: ["Tehyan, Kongahyan, dan Sukong", "Biola, Celo, dan Kontrabas", "Rebab, Siter, dan Kecapi", "Sasando dan Tifa"], ans: 0, exp: "Tehyan (nada sedang), Kongahyan (nada tinggi), dan Sukong (nada rendah) adalah alat musik gesek dari tradisi Tionghoa." },
+    { topic: "Musik Gambang Kromong", q: "Jumlah bilah kayu pada alat musik Gambang dalam ansambel Gambang Kromong umumnya berjumlah ....", opts: ["18 bilah", "5 bilah", "7 bilah", "10 bilah"], ans: 0, exp: "Gambang pada orkes Gambang Kromong memiliki 18 bilah kayu yang biasanya terbuat dari kayu suangking atau kayu laban." },
+    { topic: "Musik Gambang Kromong", q: "Selain mengiringi Tari Sirih Kuning dan Cokek, musik Gambang Kromong juga sering mengiringi pertunjukan teater rakyat Betawi yaitu ....", opts: ["Lenong", "Wayang Kulit", "Ketoprak", "Ludruk"], ans: 0, exp: "Gambang Kromong adalah musik pengiring utama pertunjukan Lenong Betawi." },
+    { topic: "Musik Gambang Kromong", q: "Cara memainkan alat musik Kromong adalah dengan cara ....", opts: ["Dipukul menggunakan dua batang pemukul berlapis kain", "Ditiup pada bagian ujungnya", "Digesek menggunakan busur", "Dipetik dengan jari"], ans: 0, exp: "Kromong berbentuk seperti bonang kecil berjumlah 10 pencon yang dimainkan dengan cara dipukul." },
+    { topic: "Musik Gambang Kromong", q: "Alat musik tiup yang melengkapi ansambel Gambang Kromong adalah ....", opts: ["Bansing (suling bambu)", "Terompet logam", "Saksofon", "Harmonika"], ans: 0, exp: "Bansing adalah suling bambu khas dalam ansambel Gambang Kromong yang dimainkan dengan cara ditiup." },
+    { topic: "Musik Gambang Kromong", q: "Seniman legendaris Betawi yang sangat berjasa mempopulerkan lagu-lagu Gambang Kromong ke tingkat nasional adalah ....", opts: ["Benyamin Sueb", "W.R. Supratman", "Ismail Marzuki", "Gesang"], ans: 0, exp: "Benyamin Sueb mempopulerkan musik Gambang Kromong lewat lagu-lagu jenaka dan modern khas Betawi." },
 
-    // BAB 5: TUGU DAN MONUMEN DI JAKARTA (10 Soal)
-    {
-        topic: "Tugu & Monumen Jakarta",
-        q: "Tiang besar dan tinggi yang terbuat dari batu, bata, atau bahan lainnya sebagai penanda atau pengingat peristiwa bersejarah disebut ...",
-        options: ["Gapura", "Tugu", "Prasasti", "Candi"],
-        answer: 1,
-        exp: "Tugu adalah bangunan berbentuk tiang besar dan tinggi sebagai penanda peristiwa bersejarah."
-    },
-    {
-        topic: "Tugu & Monumen Jakarta",
-        q: "Kewajiban generasi muda terhadap tugu-tugu bersejarah yang ada di Jakarta adalah ...",
-        options: [
-            "Mencoret-coretnya sebagai tanda kenang-kenangan",
-            "Menjaga kelestariannya dan tidak merusaknya",
-            "Memanjat bagian atas patung untuk berfoto",
-            "Membiarkannya kotor dan penuh sampah"
-        ],
-        answer: 1,
-        exp: "Generasi muda wajib menjaga kebersihan dan kelestarian tugu bersejarah dengan tidak mencoret-coret atau merusaknya."
-    },
-    {
-        topic: "Tugu & Monumen Jakarta",
-        q: "Tugu Dirgantara yang terletak di kawasan Pancoran, Jakarta Selatan dirancang oleh pematung terkenal bernama ...",
-        options: ["Matvey Manizer", "Edhi Sunarso", "Raden Saleh", "Basuki Abdullah"],
-        answer: 1,
-        exp: "Tugu Dirgantara (Patung Pancoran) merupakan karya pematung Indonesia, Edhi Sunarso."
-    },
-    {
-        topic: "Tugu & Monumen Jakarta",
-        q: "Ciri khas patung pada Tugu Dirgantara (Patung Pancoran) adalah menggambarkan ...",
-        options: [
-            "Sepasang pemuda dan pemudi membawa bunga",
-            "Sosok manusia angkasa yang menunjuk ke arah utara",
-            "Dua tokoh proklamator kemerdekaan",
-            "Pahlawan yang memutus rantai penjajahan"
-        ],
-        answer: 1,
-        exp: "Tugu Dirgantara menggambarkan sosok manusia angkasa yang tangannya menunjuk ke arah utara."
-    },
-    {
-        topic: "Tugu & Monumen Jakarta",
-        q: "Tugu Tani (Patung Pahlawan) yang berada di Menteng, Jakarta Pusat merupakan pemberian dari pemerintah negara ...",
-        options: ["Amerika Serikat", "Uni Soviet (Rusia)", "Belanda", "Jepang"],
-        answer: 1,
-        exp: "Tugu Tani adalah hadiah persahabatan dari pemerintah Uni Soviet yang didesain oleh Matvey Manizer dan Ossip Manizer."
-    },
-    {
-        topic: "Tugu & Monumen Jakarta",
-        q: "Tugu yang terletak di Pegangsaan Timur, Jakarta Pusat dan menampilkan patung Ir. Soekarno serta Drs. Mohammad Hatta adalah ...",
-        options: ["Tugu Selamat Datang", "Tugu Proklamasi", "Tugu Pemuda Membangun", "Tugu Sudirman"],
-        answer: 1,
-        exp: "Tugu Proklamasi di Jalan Pegangsaan Timur menampilkan patung dwitunggal proklamator RI, Soekarno-Hatta."
-    },
-    {
-        topic: "Tugu & Monumen Jakarta",
-        q: "Tugu Selamat Datang terletak di kawasan ...",
-        options: ["Lapangan Banteng, Jakarta Pusat", "Bundaran HI, Jakarta Pusat", "Pancoran, Jakarta Selatan", "Menteng, Jakarta Pusat"],
-        answer: 1,
-        exp: "Tugu Selamat Datang berdiri di tengah Bundaran Hotel Indonesia (HI), Jakarta Pusat."
-    },
-    {
-        topic: "Tugu & Monumen Jakarta",
-        q: "Patung pada Tugu Selamat Datang menampilkan sosok sepasang pemuda dan pemudi yang sedang ...",
-        options: [
-            "Menunjuk ke arah langit",
-            "Melambaikan tangan dan membawa buket bunga untuk menyambut tamu",
-            "Membaca teks proklamasi kemerdekaan",
-            "Mengendarai kereta kuda"
-        ],
-        answer: 1,
-        exp: "Tugu Selamat Datang menampilkan sepasang pemuda-pemudi melambaikan tangan sambil memegang buket bunga."
-    },
-    {
-        topic: "Tugu & Monumen Jakarta",
-        q: "Tugu Pembebasan Irian Barat terletak di kawasan ...",
-        options: ["Lapangan Banteng", "Bundaran Senayan", "Monas", "Kuningan"],
-        answer: 0,
-        exp: "Tugu Pembebasan Irian Barat berada di kawasan Lapangan Banteng, Jakarta Pusat."
-    },
-    {
-        topic: "Tugu & Monumen Jakarta",
-        q: "Berikut ini yang BUKAN termasuk nama tugu atau monumen di wilayah DKI Jakarta adalah ...",
-        options: ["Tugu Kuda Arjuna Wiwaha", "Tugu Pemuda Membangun", "Tugu Khatulistiwa", "Tugu Patung Diponegoro"],
-        answer: 2,
-        exp: "Tugu Khatulistiwa terletak di Pontianak (Kalimantan Barat), bukan di Jakarta."
-    },
+    // Tugu dan Monumen di Jakarta (35-42)
+    { topic: "Tugu & Monumen Jakarta", q: "Monumen Selamat Datang yang berupa patung sepasang pemuda-pemudi melambaikan tangan terletak di ....", opts: ["Bundaran Hotel Indonesia (HI)", "Kawasan Kota Tua", "Taman Mini Indonesia Indah", "Pelabuhan Sunda Kelapa"], ans: 0, exp: "Monumen Selamat Datang berada di Bundaran HI, dibangun untuk menyambut atlet Asian Games IV tahun 1962." },
+    { topic: "Tugu & Monumen Jakarta", q: "Patung Dirgantara yang terletak di kawasan Pancoran, Jakarta Selatan sering disebut masyarakat dengan nama ....", opts: ["Patung Pancoran", "Patung Tani", "Patung Pemuda", "Patung Arjuna"], ans: 0, exp: "Patung Dirgantara terletak di persimpangan Pancoran dan melambangkan keberanian bangsa Indonesia menjelajahi angkasa." },
+    { topic: "Tugu & Monumen Jakarta", q: "Tugu Proklamasi yang menandai tempat dibacakannya teks Proklamasi Kemerdekaan RI terletak di Jalan ....", opts: ["Pegangsaan Timur No. 56 (sekarang Jl. Proklamasi)", "Jenderal Sudirman", "M.H. Thamrin", "Gatot Subroto"], ans: 0, exp: "Tugu Proklamasi berdiri di bekas kediaman Ir. Soekarno di Jl. Pegangsaan Timur No. 56, Jakarta Pusat." },
+    { topic: "Tugu & Monumen Jakarta", q: "Monumen Pancasila Sakti yang dibangun untuk mengenang jasa para Pahlawan Revolusi terletak di daerah ....", opts: ["Lubang Buaya, Jakarta Timur", "Senayan, Jakarta Pusat", "Ancol, Jakarta Utara", "Cilandak, Jakarta Selatan"], ans: 0, exp: "Monumen Pancasila Sakti berada di Lubang Buaya, Cipayung, Jakarta Timur." },
+    { topic: "Tugu & Monumen Jakarta", q: "Patung Pemuda Membangun yang memegang obor menyala terletak di kawasan ....", opts: ["Bundaran Senayan", "Monas", "Jatinegara", "Tanjung Priok"], ans: 0, exp: "Patung Pemuda Membangun terletak di Bundaran Senayan, Jakarta Selatan." },
+    { topic: "Tugu & Monumen Jakarta", q: "Monumen Perjuangan Jatinegara menggambarkan sosok ....", opts: ["Pemuda pejuang membawa bambu runcing", "Petani membawa cangkul", "Nelayan mendayung perahu", "Pedagang pasar"], ans: 0, exp: "Monumen Perjuangan Jatinegara menampilkan patung pemuda pejuang dengan bambu runcing untuk mengenang perlawanan rakyat Jatinegara." },
+    { topic: "Tugu & Monumen Jakarta", q: "Patung Pahlawan (Tugu Tani) di Menteng menggambarkan seorang ibu yang memberikan bekal nasi kepada anaknya yang berangkat berjuang. Nilai yang diajarkan adalah ....", opts: ["Rela berkorban dan dukungan keluarga untuk kemerdekaan", "Keinginan menjadi kaya raya", "Suka bertengkar", "Malas bekerja"], ans: 0, exp: "Tugu Tani melambangkan pengorbanan rakyat jelata dan doa restu seorang ibu bagi pejuang kemerdekaan." },
+    { topic: "Tugu & Monumen Jakarta", q: "Sikap yang benar saat berkunjung ke tugu atau monumen bersejarah di Jakarta adalah ....", opts: ["Menjaga kebersihan dan tidak mencoret-coret bangunan", "Memanjat patung untuk berfoto", "Membuang sampah di taman monumen", "Mengambil batu hiasan monumen"], ans: 0, exp: "Tugu dan monumen adalah cagar budaya yang harus dijaga kebersihan dan keutuhannya." },
 
-    // BAB 6: PERMAINAN TRADISIONAL BENTENGAN & TOK KADAL LOBANG (10 Soal)
-    {
-        topic: "Permainan Tradisional",
-        q: "Kata 'benteng' pada permainan tradisional Bentengan memiliki arti ...",
-        options: ["Tempat bersembunyi dari hujan", "Tempat berlindung", "Garis batas lapangan", "Tiang bendera sekolah"],
-        answer: 1,
-        exp: "Permainan Bentengan berasal dari kata 'benteng' yang berarti tempat berlindung."
-    },
-    {
-        topic: "Permainan Tradisional",
-        q: "Benda-benda di sekitar yang dapat dijadikan sebagai benteng dalam permainan Bentengan antara lain ...",
-        options: [
-            "Air, api, dan tanah",
-            "Tiang, pilar, pohon, dinding, atau batu",
-            "Kertas, pensil, dan penghapus",
-            "Bola basket dan gawang"
-        ],
-        answer: 1,
-        exp: "Pemain dapat menggunakan tiang, pilar, pohon, dinding, atau batu besar sebagai benteng masing-masing tim."
-    },
-    {
-        topic: "Permainan Tradisional",
-        q: "Sebelum permainan Bentengan dimulai, perwakilan kedua kelompok melakukan suten dengan tujuan untuk ...",
-        options: [
-            "Menentukan siapa yang menjadi wasit",
-            "Menentukan tim yang mulai bermain terlebih dahulu",
-            "Memilih benda yang akan dijadikan benteng",
-            "Menghitung jumlah anggota kelompok"
-        ],
-        answer: 1,
-        exp: "Perwakilan kelompok melakukan suten untuk menentukan tim mana yang memulai permainan lebih dulu."
-    },
-    {
-        topic: "Permainan Tradisional",
-        q: "Dalam permainan Bentengan, apabila seorang anggota tim tersentuh oleh lawan yang lebih dulu keluar dari bentengnya, maka ia akan ...",
-        options: [
-            "Langsung memenangkan permainan",
-            "Ditawan di benteng lawan",
-            "Keluar dari lapangan dan pulang",
-            "Mendapatkan poin tambahan"
-        ],
-        answer: 1,
-        exp: "Pemain yang tertangkap/tersentuh lawan menjadi tawanan dan ditempatkan di dekat benteng lawan hingga diselamatkan temannya."
-    },
-    {
-        topic: "Permainan Tradisional",
-        q: "Pemain yang berhasil menyentuh benteng lawan akan berteriak '...' sebagai tanda kemenangan timnya.",
-        options: ["Merdeka!", "Benteng!", "Menang!", "Selesai!"],
-        answer: 1,
-        exp: "Pemain yang sukses menyentuh benteng lawan harus berteriak 'Benteng!' sebagai tanda kemenangan."
-    },
-    {
-        topic: "Permainan Tradisional",
-        q: "Permainan tradisional Betawi 'Tok Kadal Lobang' disebut juga dengan istilah ...",
-        options: ["Galasin", "Kalawadi", "Congklak", "Dampu Bulan"],
-        answer: 1,
-        exp: "Permainan tok kadal lobang dikenal juga dengan nama lain yaitu kalawadi."
-    },
-    {
-        topic: "Permainan Tradisional",
-        q: "Sejarah terciptanya permainan tok kadal lobang terinspirasi dari peristiwa ketika anak-anak Betawi ...",
-        options: [
-            "Melihat burung terbang di sawah",
-            "Kaget melihat kadal yang melompat keluar dari lubang tanah",
-            "Memancing ikan di sungai Ciliwung",
-            "Memanjat pohon mangga di kebun"
-        ],
-        answer: 1,
-        exp: "Permainan ini terinspirasi saat anak-anak Betawi terkejut melihat seekor kadal melompat keluar dari lubang tanah."
-    },
-    {
-        topic: "Permainan Tradisional",
-        q: "Alat utama yang digunakan untuk bermain tok kadal lobang adalah ...",
-        options: [
-            "Bola kasti dan pemukul besi",
-            "Tongkat kayu (induk dan anak kayu) serta lubang kecil di tanah",
-            "Karet gelang yang dianyam panjang",
-            "Pecahan genteng dan batu pipih"
-        ],
-        answer: 1,
-        exp: "Tok kadal lobang dimainkan menggunakan dua potong tongkat kayu (induk dan anak kayu) dan sebuah lubang kecil di tanah."
-    },
-    {
-        topic: "Permainan Tradisional",
-        q: "Suten di awal permainan tok kadal lobang dilakukan untuk menentukan ...",
-        options: [
-            "Ukuran panjang tongkat kayu",
-            "Kelompok pemain dan kelompok penjaga",
-            "Lokasi pembuatan lubang tanah",
-            "Hadiah bagi pemenang"
-        ],
-        answer: 1,
-        exp: "Suten dilakukan untuk menentukan kelompok mana yang bertugas sebagai pemain dan mana yang menjadi penjaga."
-    },
-    {
-        topic: "Permainan Tradisional",
-        q: "Nilai luhur yang dapat dipetik dari permainan Bentengan maupun Tok Kadal Lobang karena dimainkan secara berkelompok adalah ...",
-        options: [
-            "Suka menyalahkan teman satu tim",
-            "Kekompakan, kerja sama, kelincahan, dan sportivitas",
-            "Ingin menang dengan cara curang",
-            "Tidak mau berbagi peran dengan teman"
-        ],
-        answer: 1,
-        exp: "Kedua permainan kelompok ini menumbuhkan kekompakan, kerja sama, sosialisasi, dan sportivitas."
-    }
-];
+    // Permainan Tradisional Bentengan & Tok Kadal Lobang (43-50)
+    { topic: "Permainan Tradisional Betawi", q: "Permainan tradisional Betawi yang dimainkan oleh dua kelompok untuk saling menjaga tiang atau pohon sebagai markas dan menawan lawan disebut ....", opts: ["Bentengan", "Tok Kadal Lobang", "Congklak", "Gasing"], ans: 0, exp: "Bentengan adalah permainan kelompok yang bertujuan menyentuh benteng lawan sambil melindungi benteng sendiri." },
+    { topic: "Permainan Tradisional Betawi", q: "Dalam permainan Bentengan, pemain yang paling berhak menawan pemain lawan adalah pemain yang ....", opts: ["Paling akhir menyentuh bentengnya sendiri", "Paling pertama berlari keluar", "Berbadan paling tinggi", "Memakai baju warna merah"], ans: 0, exp: "Aturan utama Bentengan adalah siapa yang paling terakhir menyentuh bentengnya memiliki 'kekuatan' untuk menawan lawan yang keluar lebih dulu." },
+    { topic: "Permainan Tradisional Betawi", q: "Sebuah tim dinyatakan menang dalam permainan Bentengan apabila berhasil ....", opts: ["Menyentuh benteng lawan sambil meneriakkan kata 'Benteng!'", "Menyembunyikan batu di dalam lubang", "Melompati tali paling tinggi", "Menghabiskan semua biji congklak"], ans: 0, exp: "Kemenangan diraih ketika salah satu anggota tim berhasil menyentuh tiang/benteng lawan tanpa tertangkap." },
+    { topic: "Permainan Tradisional Betawi", q: "Alat utama yang digunakan dalam permainan tradisional Betawi 'Tok Kadal Lobang' adalah ....", opts: ["Dua potong kayu (induk dan anak kayu) serta lubang kecil di tanah", "Bola sepak dan gawang", "Karet gelang yang dianyam", "Batu pipih dan kapur tulis"], ans: 0, exp: "Tok Kadal Lobang menggunakan dua batang kayu (tongkat pemukul panjang dan potongan kayu pendek) serta lubang di tanah." },
+    { topic: "Permainan Tradisional Betawi", q: "Istilah 'kadal' dalam permainan Tok Kadal Lobang merujuk pada ....", opts: ["Potongan kayu pendek yang dicungkil atau dipukul sejauh mungkin", "Hewan reptil asli", "Pemain yang kalah", "Garis batas lapangan"], ans: 0, exp: "Potongan kayu kecil yang diletakkan melintang di atas lubang tanah disebut 'kadal' atau anak kayu." },
+    { topic: "Permainan Tradisional Betawi", q: "Tahap pertama dalam permainan Tok Kadal Lobang setelah hompimpa adalah ....", opts: ["Mencungkil anak kayu dari atas lubang sejauh mungkin", "Melempar batu ke arah teman", "Berlari mengelilingi lapangan", "Menutup mata sambil berhitung"], ans: 0, exp: "Pemain pertama mencungkil anak kayu dari lubang tanah, sementara tim penjaga berusaha menangkapnya." },
+    { topic: "Permainan Tradisional Betawi", q: "Jika tim penjaga berhasil menangkap potongan kayu pendek yang dicungkil pemain dalam Tok Kadal Lobang, maka ....", opts: ["Terjadi pergantian posisi (pemain gugur/berganti jaga)", "Tim pemukul mendapat nilai ganda", "Permainan langsung selesai selamanya", "Kayu harus dipatahkan"], ans: 0, exp: "Apabila anak kayu tertangkap oleh penjaga sebelum jatuh ke tanah, pemukul dinyatakan mati/gugur dan berganti giliran." },
+    { topic: "Permainan Tradisional Betawi", q: "Manfaat bermain permainan tradisional seperti Bentengan dan Tok Kadal Lobang bagi siswa adalah ....", opts: ["Melatih ketangkasan fisik, kerja sama tim, dan sportivitas", "Membuat malas belajar", "Menghabiskan kuota internet", "Menimbulkan permusuhan"], ans: 0, exp: "Permainan tradisional melatih motorik, kelincahan, strategi kerja sama tim, dan kejujuran." }
+  ],
 
-let currentQuestions = [];
-let currentIndex = 0;
+  MTK: [
+    // Bab 1: Bilangan Cacah sampai 100.000 dan Jutaan (1-12)
+    { topic: "Bilangan Cacah", q: "Lambang bilangan dari 'empat ratus tujuh puluh dua ribu lima ratus sembilan' adalah ....", opts: ["472.509", "472.590", "427.509", "470.259"], ans: 0, exp: "Empat ratus tujuh puluh dua ribu = 472.000, ditambah lima ratus sembilan = 509, sehingga ditulis 472.509." },
+    { topic: "Bilangan Cacah", q: "Bilangan 3.845.620 dibaca ....", opts: ["Tiga juta delapan ratus empat puluh lima ribu enam ratus dua puluh", "Tiga ratus delapan puluh empat ribu lima ratus enam puluh dua", "Tiga juta delapan ratus lima puluh empat ribu enam ratus dua puluh", "Tiga juta delapan ratus empat puluh lima ribu enam ratus dua"], ans: 0, exp: "3 menempati jutaan, 845 menempati ribuan, dan 620 menempati satuan." },
+    { topic: "Bilangan Cacah", q: "Pada bilangan 2.764.915, angka 7 menempati nilai tempat ....", opts: ["Ratus ribuan", "Puluh ribuan", "Jutaan", "Ribuan"], ans: 0, exp: "Urutan dari kanan: 5 (satuan), 1 (puluhan), 9 (ratusan), 4 (ribuan), 6 (puluh ribuan), 7 (ratus ribuan), 2 (jutaan)." },
+    { topic: "Bilangan Cacah", q: "Nilai angka 6 pada bilangan 1.682.400 adalah ....", opts: ["600.000", "60.000", "6.000", "6.000.000"], ans: 0, exp: "Angka 6 berada pada posisi ratus ribuan sehingga nilainya adalah 600.000." },
+    { topic: "Bilangan Cacah", q: "Bentuk dekomposisi yang tepat untuk bilangan 54.308 adalah ....", opts: ["50.000 + 4.000 + 300 + 8", "50.000 + 4.000 + 30 + 8", "5.000 + 400 + 30 + 8", "50.000 + 400 + 300 + 8"], ans: 0, exp: "54.308 diuraikan menjadi 5 puluh ribuan (50.000) + 4 ribuan (4.000) + 3 ratusan (300) + 0 puluhan + 8 satuan." },
+    { topic: "Bilangan Cacah", q: "Komposisi bilangan dari 700.000 + 20.000 + 5.000 + 60 + 4 adalah ....", opts: ["725.064", "725.640", "725.604", "720.564"], ans: 0, exp: "700.000 + 20.000 + 5.000 + 0 (ratusan) + 60 + 4 = 725.064." },
+    { topic: "Bilangan Cacah", q: "Tanda perbandingan yang tepat untuk melengkapi 689.450 .... 698.120 adalah ....", opts: ["<", ">", "=", "≥"], ans: 0, exp: "Nilai ratus ribuan sama (6), pada nilai puluh ribuan 8 < 9, maka 689.450 < 698.120." },
+    { topic: "Bilangan Cacah", q: "Urutan bilangan berikut dari yang terkecil ke terbesar yang benar adalah ....", opts: ["125.400; 125.900; 152.100; 215.000", "215.000; 152.100; 125.900; 125.400", "125.900; 125.400; 152.100; 215.000", "125.400; 152.100; 125.900; 215.000"], ans: 0, exp: "Membandingkan dari nilai tempat tertinggi: 125.400 < 125.900 < 152.100 < 215.000." },
+    { topic: "Bilangan Cacah", q: "Selisih nilai angka 8 dan angka 3 pada bilangan 84.350 adalah ....", opts: ["79.700", "80.300", "77.000", "79.970"], ans: 0, exp: "Nilai angka 8 = 80.000 dan nilai angka 3 = 300. Selisihnya = 80.000 - 300 = 79.700." },
+    { topic: "Bilangan Cacah", q: "Bilangan yang lebih besar dari 1.450.000 tetapi lebih kecil dari 1.460.000 adalah ....", opts: ["1.455.250", "1.462.000", "1.449.900", "1.540.000"], ans: 0, exp: "1.455.250 berada di antara 1.450.000 dan 1.460.000." },
+    { topic: "Bilangan Cacah", q: "Hasil dari 350.000 + 425.500 adalah ....", opts: ["775.500", "775.000", "765.500", "875.500"], ans: 0, exp: "350.000 + 425.500 = 775.500." },
+    { topic: "Bilangan Cacah", q: "Jumlah penduduk Kota A adalah 1.245.000 jiwa, sedangkan Kota B adalah 1.254.000 jiwa. Pernyataan yang benar adalah ....", opts: ["Penduduk Kota A lebih sedikit daripada Kota B", "Penduduk Kota A lebih banyak daripada Kota B", "Penduduk kedua kota sama banyak", "Selisih penduduknya 90.000 jiwa"], ans: 0, exp: "1.245.000 < 1.254.000, sehingga penduduk Kota A lebih sedikit daripada Kota B." },
+
+    // Bab 2: Operasi Hitung Bilangan Cacah & Nilai Mata Uang (13-24)
+    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Ibu memiliki 3 lembar uang Rp50.000, 4 lembar uang Rp10.000, dan 5 keping uang logam Rp1.000. Jumlah seluruh uang Ibu adalah ....", opts: ["Rp195.000", "Rp185.000", "Rp205.000", "Rp190.500"], ans: 0, exp: "(3 × 50.000) + (4 × 10.000) + (5 × 1.000) = 150.000 + 40.000 + 5.000 = Rp195.000." },
+    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Budi membawa 2 lembar uang Rp50.000 untuk membeli tas seharga Rp76.500. Sisa uang Budi sekarang adalah ....", opts: ["Rp23.500", "Rp24.500", "Rp33.500", "Rp23.000"], ans: 0, exp: "Uang Budi = 2 × Rp50.000 = Rp100.000. Sisa uang = Rp100.000 - Rp76.500 = Rp23.500." },
+    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Harga 1 buku tulis adalah Rp4.500. Jika Siti membeli 12 buku tulis, total harga yang harus dibayar Siti adalah ....", opts: ["Rp54.000", "Rp48.000", "Rp52.500", "Rp56.000"], ans: 0, exp: "12 × Rp4.500 = Rp54.000." },
+    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Pak Ahmad memanen 1.440 buah mangga. Mangga tersebut akan dimasukkan ke dalam 12 keranjang sama banyak. Isi setiap keranjang adalah ....", opts: ["120 buah", "110 buah", "130 buah", "140 buah"], ans: 0, exp: "1.440 : 12 = 120 buah per keranjang." },
+    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Uang sebesar Rp85.000 jika ditukar dengan pecahan Rp5.000 akan mendapatkan sebanyak ....", opts: ["17 lembar", "15 lembar", "16 lembar", "18 lembar"], ans: 0, exp: "85.000 : 5.000 = 17 lembar." },
+    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Ayah membeli 3 kg apel dengan harga Rp28.000 per kg dan 2 kg jeruk dengan harga Rp16.000 per kg. Total belanja Ayah adalah ....", opts: ["Rp116.000", "Rp106.000", "Rp120.000", "Rp98.000"], ans: 0, exp: "(3 × 28.000) + (2 × 16.000) = 84.000 + 32.000 = Rp116.000." },
+    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Hasil dari 325 × 24 adalah ....", opts: ["7.800", "7.600", "6.800", "7.900"], ans: 0, exp: "325 × 20 = 6.500, ditambah 325 × 4 = 1.300, total = 7.800." },
+    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Hasil dari 4.375 : 25 adalah ....", opts: ["175", "165", "185", "155"], ans: 0, exp: "4.375 : 25 = 175 (karena 25 × 175 = 4.375)." },
+    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Rina memiliki uang Rp65.000. Ia membeli 2 kotak pensil seharga Rp17.500 per kotak. Sisa uang Rina adalah ....", opts: ["Rp30.000", "Rp35.000", "Rp47.500", "Rp25.000"], ans: 0, exp: "Harga 2 kotak pensil = 2 × Rp17.500 = Rp35.000. Sisa = Rp65.000 - Rp35.000 = Rp30.000." },
+    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Komposisi pecahan uang berikut yang nilainya sama dengan Rp75.000 adalah ....", opts: ["1 lembar Rp50.000 + 1 lembar Rp20.000 + 1 lembar Rp5.000", "3 lembar Rp20.000 + 2 lembar Rp5.000", "1 lembar Rp50.000 + 2 lembar Rp10.000 + 1 lembar Rp2.000", "7 lembar Rp10.000 + 1 lembar Rp2.000"], ans: 0, exp: "50.000 + 20.000 + 5.000 = Rp75.000." },
+    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Sebuah toko kue membuat 960 donat dalam sehari. Donat tersebut dikemas ke dalam kotak berisi 8 donat per kotak. Banyak kotak yang dibutuhkan adalah ....", opts: ["120 kotak", "115 kotak", "125 kotak", "130 kotak"], ans: 0, exp: "960 : 8 = 120 kotak." },
+    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Hasil dari 125.000 - 48.750 + 15.250 adalah ....", opts: ["91.500", "90.500", "92.500", "89.500"], ans: 0, exp: "125.000 - 48.750 = 76.250, lalu 76.250 + 15.250 = 91.500." },
+
+    // Bab 3: Kelipatan, Faktor, Bilangan Prima, KPK, dan FPB (25-37)
+    { topic: "Kelipatan & Faktor", q: "Kelipatan persekutuan pertama (terkecil) dari bilangan 6 dan 8 adalah ....", opts: ["24", "12", "48", "16"], ans: 0, exp: "Kelipatan 6: 6, 12, 18, 24... Kelipatan 8: 8, 16, 24... Jadi KPK = 24." },
+    { topic: "Kelipatan & Faktor", q: "Semua faktor dari bilangan 24 adalah ....", opts: ["1, 2, 3, 4, 6, 8, 12, 24", "1, 2, 3, 4, 6, 12, 24", "1, 2, 4, 6, 8, 12, 24", "2, 3, 4, 6, 8, 12"], ans: 0, exp: "24 habis dibagi oleh 1, 2, 3, 4, 6, 8, 12, dan 24." },
+    { topic: "Bilangan Prima", q: "Kelompok bilangan berikut yang semuanya merupakan bilangan prima adalah ....", opts: ["11, 13, 17, 19", "9, 11, 13, 15", "2, 3, 5, 9", "13, 15, 17, 21"], ans: 0, exp: "11, 13, 17, dan 19 masing-masing hanya memiliki tepat 2 faktor (1 dan bilangan itu sendiri)." },
+    { topic: "Bilangan Prima", q: "Satu-satunya bilangan prima yang merupakan bilangan genap adalah ....", opts: ["2", "4", "6", "1"], ans: 0, exp: "Angka 2 adalah satu-satunya bilangan prima genap karena hanya habis dibagi 1 dan 2." },
+    { topic: "KPK & FPB", q: "Faktorisasi prima dari bilangan 36 adalah ....", opts: ["2² × 3²", "2 × 3²", "2² × 3", "2³ × 3"], ans: 0, exp: "36 = 4 × 9 = 2² × 3²." },
+    { topic: "KPK & FPB", q: "KPK dari 12 dan 15 adalah ....", opts: ["60", "30", "45", "180"], ans: 0, exp: "12 = 2² × 3 dan 15 = 3 × 5. KPK = 2² × 3 × 5 = 60." },
+    { topic: "KPK & FPB", q: "FPB dari 28 dan 42 adalah ....", opts: ["14", "7", "21", "84"], ans: 0, exp: "28 = 2² × 7 dan 42 = 2 × 3 × 7. FPB = 2 × 7 = 14." },
+    { topic: "Soal Cerita KPK", q: "Lampu A berkedip setiap 4 detik sekali dan lampu B berkedip setiap 6 detik sekali. Jika pada pukul 08.00.00 keduanya berkedip bersamaan, keduanya akan berkedip bersamaan lagi pada pukul ....", opts: ["08.00.12", "08.00.10", "08.00.24", "08.00.08"], ans: 0, exp: "KPK dari 4 dan 6 adalah 12 detik. Jadi bertemu lagi pukul 08.00.00 + 12 detik = 08.00.12." },
+    { topic: "Soal Cerita KPK", q: "Andi berenang setiap 5 hari sekali, sedangkan Beno berenang setiap 6 hari sekali. Jika mereka berenang bersama pada tanggal 2 Maret, mereka akan berenang bersama lagi pada tanggal ....", opts: ["1 April", "31 Maret", "30 Maret", "2 April"], ans: 0, exp: "KPK(5, 6) = 30 hari. Bulan Maret ada 31 hari: 2 Maret + 30 hari = 32 Maret = 1 April." },
+    { topic: "Soal Cerita FPB", q: "Ibu memiliki 24 kue bolu dan 36 kue lapis. Kue-kue tersebut akan dimasukkan ke dalam piring dengan jumlah setiap jenis kue sama banyak. Jumlah piring terbanyak yang dibutuhkan Ibu adalah ....", opts: ["12 piring", "6 piring", "8 piring", "72 piring"], ans: 0, exp: "Cari FPB dari 24 dan 36. 24 = 2³ × 3, 36 = 2² × 3². FPB = 2² × 3 = 12 piring." },
+    { topic: "Soal Cerita FPB", q: "Sebanyak 30 buku tulis dan 45 pensil akan dibagikan kepada anak yatim dengan bagian yang sama banyak. Banyak pensil yang diterima setiap anak adalah ....", opts: ["3 pensil", "2 pensil", "15 pensil", "5 pensil"], ans: 0, exp: "FPB(30, 45) = 15 anak. Banyak pensil per anak = 45 : 15 = 3 pensil." },
+    { topic: "Kelipatan & Faktor", q: "Faktor persekutuan dari 18 dan 27 adalah ....", opts: ["1, 3, 9", "1, 2, 3, 9", "1, 3, 6, 9", "3, 9, 27"], ans: 0, exp: "Faktor 18 = {1,2,3,6,9,18}, Faktor 27 = {1,3,9,27}. Yang sama adalah 1, 3, dan 9." },
+    { topic: "KPK & FPB", q: "KPK dan FPB dari bilangan 20 dan 30 berturut-turut adalah ....", opts: ["60 dan 10", "10 dan 60", "60 dan 5", "120 dan 10"], ans: 0, exp: "20 = 2² × 5, 30 = 2 × 3 × 5. KPK = 60, FPB = 10." },
+
+    // Bab 4: Membandingkan, Mengurutkan, dan Operasi Hitung Pecahan (38-50)
+    { topic: "Membandingkan Pecahan", q: "Tanda perbandingan yang tepat untuk pecahan 3/4 .... 5/6 adalah ....", opts: ["<", ">", "=", "≥"], ans: 0, exp: "Samakan penyebut menjadi 12: 3/4 = 9/12 dan 5/6 = 10/12. Karena 9/12 < 10/12, maka 3/4 < 5/6." },
+    { topic: "Mengurutkan Pecahan", q: "Urutan pecahan berikut dari yang terkecil ke terbesar yang benar adalah ....", opts: ["1/3; 1/2; 3/4", "3/4; 1/2; 1/3", "1/2; 1/3; 3/4", "1/3; 3/4; 1/2"], ans: 0, exp: "Ubah ke penyebut 12: 1/3 = 4/12, 1/2 = 6/12, 3/4 = 9/12. Urutan terkecil: 1/3; 1/2; 3/4." },
+    { topic: "Pecahan Campuran", q: "Bentuk pecahan campuran dari 17/5 adalah ....", opts: ["3 2/5", "2 7/5", "3 1/5", "4 2/5"], ans: 0, exp: "17 dibagi 5 hasilnya 3 sisa 2, sehingga ditulis 3 2/5." },
+    { topic: "Penjumlahan Pecahan", q: "Hasil dari 3/8 + 4/8 adalah ....", opts: ["7/8", "7/16", "1/8", "12/8"], ans: 0, exp: "Karena penyebut sudah sama, jumlahkan pembilangnya: (3 + 4)/8 = 7/8." },
+    { topic: "Pengurangan Pecahan", q: "Hasil paling sederhana dari 9/10 - 4/10 adalah ....", opts: ["1/2", "5/10", "5/20", "13/10"], ans: 0, exp: "9/10 - 4/10 = 5/10, disederhanakan dengan dibagi 5 menjadi 1/2." },
+    { topic: "Penjumlahan Pecahan", q: "Hasil dari 1/3 + 2/5 adalah ....", opts: ["11/15", "3/8", "3/15", "7/15"], ans: 0, exp: "KPK(3, 5) = 15. 1/3 + 2/5 = 5/15 + 6/15 = 11/15." },
+    { topic: "Pengurangan Pecahan", q: "Hasil dari 5/6 - 1/4 adalah ....", opts: ["7/12", "4/2", "4/12", "9/12"], ans: 0, exp: "KPK(6, 4) = 12. 5/6 - 1/4 = 10/12 - 3/12 = 7/12." },
+    { topic: "Operasi Pecahan Campuran", q: "Hasil dari 2 1/4 + 1 2/3 adalah ....", opts: ["3 11/12", "3 3/7", "3 5/12", "4 1/12"], ans: 0, exp: "(2 + 1) + (1/4 + 2/3) = 3 + (3/12 + 8/12) = 3 11/12." },
+    { topic: "Operasi Pecahan Campuran", q: "Hasil dari 4 3/5 - 2 1/2 adalah ....", opts: ["2 1/10", "2 2/3", "2 4/10", "1 9/10"], ans: 0, exp: "(4 - 2) + (3/5 - 1/2) = 2 + (6/10 - 5/10) = 2 1/10." },
+    { topic: "Soal Cerita Pecahan", q: "Ibu membeli 1/2 kg gula pasir, kemudian membeli lagi 3/4 kg gula pasir. Berat seluruh gula pasir yang dibeli Ibu adalah ....", opts: ["1 1/4 kg", "4/6 kg", "1 1/2 kg", "5/4 kg"], ans: 0, exp: "1/2 + 3/4 = 2/4 + 3/4 = 5/4 = 1 1/4 kg." },
+    { topic: "Soal Cerita Pecahan", q: "Siti memiliki pita sepanjang 2 1/2 meter. Pita tersebut digunakan untuk menghias kado sepanjang 1 1/4 meter. Sisa pita Siti sekarang adalah ....", opts: ["1 1/4 meter", "1 1/2 meter", "3/4 meter", "1 meter"], ans: 0, exp: "2 1/2 - 1 1/4 = 2 2/4 - 1 1/4 = 1 1/4 meter." },
+    { topic: "Soal Cerita Pecahan", q: "Persediaan beras di dapur adalah 3 3/4 kg. Hari ini dimasak sebanyak 1 1/2 kg. Sisa beras yang masih tersedia adalah ....", opts: ["2 1/4 kg", "2 1/2 kg", "1 3/4 kg", "2 2/4 kg"], ans: 0, exp: "3 3/4 - 1 2/4 = 2 1/4 kg." },
+    { topic: "Membandingkan Pecahan", q: "Pecahan berikut yang senilai dengan 2/3 adalah ....", opts: ["8/12", "4/9", "6/12", "10/12"], ans: 0, exp: "Pembilang dan penyebut 2/3 masing-masing dikalikan 4 menghasilkan 8/12." }
+  ]
+};
+
+let currentSubject = '';
+let sessionQuestions = [];
 let userAnswers = [];
-let studentName = "";
+let currentIndex = 0;
 
-function shuffleArray(array) {
-    const arr = [...array];
-    for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
-function startQuiz() {
-    const nameInput = document.getElementById("student-name").value.trim();
-    if (!nameInput) {
-        alert("Silakan isi nama lengkap kamu terlebih dahulu!");
-        document.getElementById("student-name").focus();
-        return;
-    }
-    studentName = nameInput;
-    initSession();
-}
+function startQuiz(subject) {
+  const nameInput = document.getElementById('student-name').value.trim();
+  const classInput = document.getElementById('student-class').value;
 
-function initSession() {
-    currentQuestions = shuffleArray(questionBank).slice(0, 30);
-    currentIndex = 0;
-    userAnswers = new Array(30).fill(null);
+  if (!nameInput) {
+    alert('Silakan isi Nama Lengkap Siswa terlebih dahulu ya!');
+    document.getElementById('student-name').focus();
+    return;
+  }
 
-    document.getElementById("start-screen").classList.add("hidden");
-    document.getElementById("result-screen").classList.add("hidden");
-    document.getElementById("quiz-screen").classList.remove("hidden");
+  currentSubject = subject;
+  const rawPool = shuffleArray(BANK_SOAL[subject]).slice(0, 30);
 
-    renderQuestion();
+  // Acak urutan pilihan jawaban sambil menjaga indeks jawaban benar
+  sessionQuestions = rawPool.map(item => {
+    const correctText = item.opts[item.ans];
+    const shuffledOpts = shuffleArray(item.opts);
+    const newAnsIndex = shuffledOpts.indexOf(correctText);
+    return {
+      topic: item.topic,
+      q: item.q,
+      opts: shuffledOpts,
+      ans: newAnsIndex,
+      exp: item.exp
+    };
+  });
+
+  userAnswers = new Array(sessionQuestions.length).fill(null);
+  currentIndex = 0;
+
+  const subjectLabel = subject === 'PLBJ' ? 'PLBJ Kelas 5' : 'Matematika Kelas 5';
+  document.getElementById('display-student').textContent = `${nameInput} (${classInput}) • ${subjectLabel}`;
+
+  document.getElementById('home-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+
+  renderQuestion();
 }
 
 function renderQuestion() {
-    const qObj = currentQuestions[currentIndex];
-    const total = currentQuestions.length;
+  const total = sessionQuestions.length;
+  const item = sessionQuestions[currentIndex];
 
-    document.getElementById("question-counter").textContent = `Soal ${currentIndex + 1} / ${total}`;
-    document.getElementById("topic-badge").textContent = qObj.topic;
-    document.getElementById("progress-fill").style.width = `${((currentIndex + 1) / total) * 100}%`;
-    document.getElementById("question-text").textContent = `${currentIndex + 1}. ${qObj.q}`;
+  document.getElementById('q-number').textContent = `Soal ${currentIndex + 1} dari ${total}`;
+  document.getElementById('q-topic').textContent = item.topic;
+  document.getElementById('q-text').textContent = item.q;
 
-    const optionsContainer = document.getElementById("options-container");
-    optionsContainer.innerHTML = "";
+  const answeredCount = userAnswers.filter(a => a !== null).length;
+  document.getElementById('progress-bar').style.width = `${(answeredCount / total) * 100}%`;
 
-    const letters = ["A", "B", "C", "D"];
-    const chosen = userAnswers[currentIndex];
+  const optsContainer = document.getElementById('options-list');
+  optsContainer.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
 
-    qObj.options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
+  item.opts.forEach((optText, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (userAnswers[currentIndex] === idx ? ' selected' : '');
+    btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${optText}</span>`;
+    btn.onclick = () => selectOption(idx);
+    optsContainer.appendChild(btn);
+  });
 
-        if (chosen !== null) {
-            btn.disabled = true;
-            if (idx === qObj.answer) {
-                btn.classList.add("correct");
-            } else if (idx === chosen) {
-                btn.classList.add("wrong");
-            }
-        }
+  document.getElementById('btn-prev').disabled = currentIndex === 0;
 
-        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt}</span>`;
-        btn.onclick = () => selectAnswer(idx);
-        optionsContainer.appendChild(btn);
-    });
+  if (currentIndex === total - 1) {
+    document.getElementById('btn-next').classList.add('hidden');
+    document.getElementById('btn-finish').classList.remove('hidden');
+  } else {
+    document.getElementById('btn-next').classList.remove('hidden');
+    document.getElementById('btn-finish').classList.add('hidden');
+  }
 
-    const expBox = document.getElementById("explanation-box");
-    if (chosen !== null) {
-        const isCorrect = chosen === qObj.answer;
-        expBox.innerHTML = `<strong>${isCorrect ? "✅ Jawaban Benar!" : "❌ Kurang Tepat."}</strong><br>${qObj.exp}`;
-        expBox.classList.remove("hidden");
-    } else {
-        expBox.classList.add("hidden");
-    }
-
-    document.getElementById("prev-btn").style.visibility = currentIndex === 0 ? "hidden" : "visible";
-    document.getElementById("next-btn").textContent = currentIndex === total - 1 ? "Selesai & Lihat Nilai" : "Selanjutnya →";
+  renderNumberGrid();
 }
 
-function selectAnswer(idx) {
-    if (userAnswers[currentIndex] !== null) return;
-    userAnswers[currentIndex] = idx;
-    renderQuestion();
+function selectOption(idx) {
+  userAnswers[currentIndex] = idx;
+  renderQuestion();
 }
 
 function prevQuestion() {
-    if (currentIndex > 0) {
-        currentIndex--;
-        renderQuestion();
-    }
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
 }
 
 function nextQuestion() {
-    if (userAnswers[currentIndex] === null) {
-        alert("Pilih salah satu jawaban terlebih dahulu ya!");
-        return;
-    }
-
-    if (currentIndex < currentQuestions.length - 1) {
-        currentIndex++;
-        renderQuestion();
-    } else {
-        showResults();
-    }
+  if (currentIndex < sessionQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  }
 }
 
-function showResults() {
-    let correctCount = 0;
-    currentQuestions.forEach((q, idx) => {
-        if (userAnswers[idx] === q.answer) {
-            correctCount++;
-        }
-    });
-
-    const total = currentQuestions.length;
-    const score = Math.round((correctCount / total) * 100);
-
-    document.getElementById("quiz-screen").classList.add("hidden");
-    document.getElementById("result-screen").classList.remove("hidden");
-
-    document.getElementById("final-score").textContent = score;
-    document.getElementById("result-stats").textContent = `${studentName} • Benar ${correctCount} dari ${total} soal`;
-
-    let greeting = "Terus Berlatih!";
-    if (score >= 90) greeting = "Luar Biasa! Nilai Sempurna!";
-    else if (score >= 75) greeting = "Bagus Sekali! Pertahankan!";
-    else if (score >= 60) greeting = "Cukup Baik, Ayo Latihan Lagi!";
-    document.getElementById("result-greeting").textContent = greeting;
-
-    const reviewContainer = document.getElementById("review-container");
-    reviewContainer.innerHTML = "";
-    const letters = ["A", "B", "C", "D"];
-
-    currentQuestions.forEach((q, idx) => {
-        const chosen = userAnswers[idx];
-        const isCorrect = chosen === q.answer;
-        const item = document.createElement("div");
-        item.className = `review-item ${isCorrect ? "is-correct" : "is-wrong"}`;
-
-        item.innerHTML = `
-            <div class="review-q">${idx + 1}. ${q.q}</div>
-            <div class="review-ans">Jawaban Kamu: <strong>${letters[chosen]}. ${q.options[chosen]}</strong> ${isCorrect ? "✅" : "❌"}</div>
-            ${!isCorrect ? `<div class="review-ans" style="color: #065f46;">Kunci Jawaban: <strong>${letters[q.answer]}. ${q.options[q.answer]}</strong></div>` : ""}
-            <div class="review-exp">💡 ${q.exp}</div>
-        `;
-        reviewContainer.appendChild(item);
-    });
+function jumpTo(idx) {
+  currentIndex = idx;
+  renderQuestion();
 }
 
-function restartQuiz() {
-    initSession();
+function renderNumberGrid() {
+  const grid = document.getElementById('num-grid');
+  grid.innerHTML = '';
+  sessionQuestions.forEach((_, idx) => {
+    const pill = document.createElement('button');
+    pill.className = 'num-pill';
+    if (userAnswers[idx] !== null) pill.classList.add('answered');
+    if (idx === currentIndex) pill.classList.add('active');
+    pill.textContent = idx + 1;
+    pill.onclick = () => jumpTo(idx);
+    grid.appendChild(pill);
+  });
+}
+
+function finishQuiz() {
+  const unanswered = userAnswers.filter(a => a === null).length;
+  if (unanswered > 0) {
+    const ok = confirm(`Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin menyelesaikan latihan sekarang?`);
+    if (!ok) return;
+  }
+
+  let correctCount = 0;
+  sessionQuestions.forEach((item, idx) => {
+    if (userAnswers[idx] === item.ans) correctCount++;
+  });
+
+  const total = sessionQuestions.length;
+  const wrongCount = total - correctCount;
+  const finalScore = Math.round((correctCount / total) * 100);
+
+  const nameInput = document.getElementById('student-name').value.trim();
+  const classInput = document.getElementById('student-class').value;
+  const subjectLabel = currentSubject === 'PLBJ' ? 'PLBJ KELAS 5' : 'MATEMATIKA KELAS 5';
+
+  document.getElementById('res-subject-title').textContent = `HASIL LATIHAN SAS GANJIL - ${subjectLabel}`;
+  document.getElementById('res-student-info').textContent = `${nameInput} • Kelas ${classInput}`;
+  document.getElementById('res-score').textContent = finalScore;
+  document.getElementById('res-correct').textContent = `Benar: ${correctCount}`;
+  document.getElementById('res-wrong').textContent = `Salah: ${wrongCount}`;
+
+  let predicate = 'Tetap Semangat, Ayo Belajar Lagi!';
+  if (finalScore >= 90) predicate = 'Luar Biasa! Siap SAS Ganjil!';
+  else if (finalScore >= 75) predicate = 'Bagus! Pertahankan dan Tingkatkan!';
+  else if (finalScore >= 60) predicate = 'Cukup Baik, Pelajari Lagi Pembahasannya!';
+  document.getElementById('res-predicate').textContent = predicate;
+
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+
+  renderReview('all');
+}
+
+function renderReview(filter) {
+  const container = document.getElementById('review-list');
+  container.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  document.getElementById('filter-all').className = filter === 'all' ? 'btn btn-primary' : 'btn btn-outline';
+  document.getElementById('filter-wrong').className = filter === 'wrong' ? 'btn btn-primary' : 'btn btn-outline';
+
+  let shownCount = 0;
+  sessionQuestions.forEach((item, idx) => {
+    const userAns = userAnswers[idx];
+    const isCorrect = userAns === item.ans;
+
+    if (filter === 'wrong' && isCorrect) return;
+    shownCount++;
+
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (isCorrect ? 'correct' : 'wrong');
+
+    const userText = userAns !== null ? `${letters[userAns]}. ${item.opts[userAns]}` : 'Tidak dijawab';
+    const correctText = `${letters[item.ans]}. ${item.opts[item.ans]}`;
+
+    div.innerHTML = `
+      <span class="review-status">${isCorrect ? '✓ BENAR' : '✕ SALAH'} • Soal #${idx + 1} (${item.topic})</span>
+      <div style="font-weight: 600; margin-bottom: 8px;">${item.q}</div>
+      <div style="font-size: 0.92rem; margin-bottom: 4px;">Jawabanmu: <strong>${userText}</strong></div>
+      ${!isCorrect ? `<div style="font-size: 0.92rem; color: var(--success);">Jawaban Benar: <strong>${correctText}</strong></div>` : ''}
+      <div class="pembahasan-box"><strong>Pembahasan:</strong> ${item.exp}</div>
+    `;
+    container.appendChild(div);
+  });
+
+  if (shownCount === 0) {
+    container.innerHTML = `<div style="text-align:center; padding: 20px; color: var(--success); font-weight: 700;">Hebat! Tidak ada jawaban yang salah.</div>`;
+  }
 }
 
 function shareWhatsApp() {
-    let correctCount = 0;
-    currentQuestions.forEach((q, idx) => {
-        if (userAnswers[idx] === q.answer) correctCount++;
-    });
-    const score = Math.round((correctCount / currentQuestions.length) * 100);
+  const nameInput = document.getElementById('student-name').value.trim();
+  const classInput = document.getElementById('student-class').value;
+  const subjectLabel = currentSubject === 'PLBJ' ? 'PLBJ Kelas 5' : 'Matematika Kelas 5';
+  const score = document.getElementById('res-score').textContent;
+  const correct = document.getElementById('res-correct').textContent;
+  const wrong = document.getElementById('res-wrong').textContent;
 
-    const message = `*HASIL LATIHAN PLBJ KELAS 5 (SAS SM 1)*\n` +
-                    `Nama: ${studentName}\n` +
-                    `Skor: *${score}* (Benar ${correctCount}/30 soal)\n` +
-                    `Materi: Sirih Kuning, Monas, Bir Pletok, Gambang Kromong, Tugu Jakarta, & Permainan Tradisional.`;
+  const text = `*HASIL LATIHAN SAS GANJIL 2026/2027*\n` +
+               `Nama: ${nameInput}\n` +
+               `Kelas: ${classInput}\n` +
+               `Mata Pelajaran: ${subjectLabel}\n` +
+               `Nilai: *${score}*\n` +
+               `(${correct} | ${wrong})`;
 
-    const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
-    window.open(waUrl, "_blank");
+  const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank');
+}
+
+function retrySameSubject() {
+  startQuiz(currentSubject);
+}
+
+function goHome() {
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('home-screen').classList.remove('hidden');
+}
+
+function confirmExit() {
+  if (confirm('Kembali ke menu utama? Progres soal saat ini akan hilang.')) {
+    goHome();
+  }
 }
 </script>
-
 </body>
 </html>
