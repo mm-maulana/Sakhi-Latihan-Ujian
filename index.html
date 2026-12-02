@@ -1,948 +1,1775 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Latihan SAS Ganjil Kelas 5 SD (2026/2027) - PLBJ & Matematika</title>
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --secondary: #f97316;
-      --secondary-dark: #ea580c;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --border: #e2e8f0;
-      --radius: 16px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 16px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 820px;
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-      padding: 24px;
-      margin: 12px auto;
-    }
-
-    .header-badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: 1.65rem;
-      line-height: 1.3;
-      color: #0f172a;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 22px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-    }
-
-    input[type="text"], select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    input[type="text"]:focus, select:focus {
-      border-color: var(--primary);
-    }
-
-    .subject-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 20px;
-    }
-
-    @media (max-width: 600px) {
-      .subject-grid {
-        grid-template-columns: 1fr;
-      }
-      .container {
-        padding: 18px;
-      }
-    }
-
-    .subject-card {
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: left;
-      background: #fff;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .subject-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.07);
-    }
-
-    .subject-card.plbj {
-      border-color: #fdba74;
-      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
-    }
-
-    .subject-card.plbj:hover {
-      border-color: var(--secondary);
-    }
-
-    .subject-card.mtk {
-      border-color: #93c5fd;
-      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
-    }
-
-    .subject-card.mtk:hover {
-      border-color: var(--primary);
-    }
-
-    .subject-icon {
-      font-size: 2.2rem;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .subject-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: #0f172a;
-    }
-
-    .subject-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.45;
-      margin-bottom: 14px;
-    }
-
-    .subject-cta {
-      display: inline-block;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: #fff;
-    }
-
-    .plbj .subject-cta { background: var(--secondary); }
-    .mtk .subject-cta { background: var(--primary); }
-
-    .hidden { display: none !important; }
-
-    /* Quiz Header */
-    .quiz-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 14px;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 18px;
-    }
-
-    .student-tag {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #334155;
-      background: #f1f5f9;
-      padding: 6px 12px;
-      border-radius: 10px;
-    }
-
-    .progress-wrap {
-      width: 100%;
-      background: #e2e8f0;
-      height: 10px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      background: var(--primary);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-
-    .q-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .q-number {
-      font-weight: 800;
-      color: var(--primary);
-      font-size: 1rem;
-    }
-
-    .q-topic {
-      font-size: 0.8rem;
-      background: #f1f5f9;
-      color: #475569;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 600;
-    }
-
-    .q-text {
-      font-size: 1.12rem;
-      font-weight: 600;
-      line-height: 1.55;
-      margin-bottom: 18px;
-      color: #0f172a;
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .option-btn {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
-      cursor: pointer;
-      font-size: 1rem;
-      line-height: 1.4;
-      transition: all 0.15s ease;
-    }
-
-    .option-btn:hover {
-      border-color: #94a3b8;
-      background: #f8fafc;
-    }
-
-    .option-btn.selected {
-      border-color: var(--primary);
-      background: #eff6ff;
-      font-weight: 600;
-    }
-
-    .opt-letter {
-      min-width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: #e2e8f0;
-      color: #334155;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-    }
-
-    .option-btn.selected .opt-letter {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .nav-buttons {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .btn {
-      padding: 12px 18px;
-      border: none;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.1s;
-    }
-
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-outline {
-      background: #f1f5f9;
-      color: #334155;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: var(--secondary);
-      color: #fff;
-    }
-
-    .btn-wa {
-      background: #25D366;
-      color: #fff;
-    }
-
-    .grid-box {
-      border-top: 2px solid var(--border);
-      padding-top: 16px;
-    }
-
-    .grid-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .num-grid {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 6px;
-    }
-
-    @media (max-width: 520px) {
-      .num-grid {
-        grid-template-columns: repeat(6, 1fr);
-      }
-    }
-
-    .num-pill {
-      padding: 8px 0;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .num-pill.answered {
-      background: #dbeafe;
-      border-color: var(--primary);
-      color: var(--primary-dark);
-    }
-
-    .num-pill.active {
-      ring: 2px solid #0f172a;
-      outline: 2px solid #0f172a;
-    }
-
-    /* Result Screen */
-    .score-card {
-      text-align: center;
-      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
-      border: 2px solid #bfdbfe;
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-
-    .score-big {
-      font-size: 3.4rem;
-      font-weight: 900;
-      color: var(--primary);
-      line-height: 1.1;
-      margin: 8px 0;
-    }
-
-    .stats-row {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    .stat-pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .stat-correct { background: var(--success-bg); color: var(--success); }
-    .stat-wrong { background: var(--danger-bg); color: var(--danger); }
-
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 24px;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .review-item {
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .review-item.correct { border-left: 6px solid var(--success); }
-    .review-item.wrong { border-left: 6px solid var(--danger); }
-
-    .review-status {
-      font-size: 0.82rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 6px;
-    }
-
-    .review-item.correct .review-status { background: var(--success-bg); color: var(--success); }
-    .review-item.wrong .review-status { background: var(--danger-bg); color: var(--danger); }
-
-    .pembahasan-box {
-      margin-top: 10px;
-      background: #f8fafc;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
-      color: #334155;
-      border: 1px solid #e2e8f0;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Pintar IPAS Kelas 5 SD - Kurikulum Merdeka 2026/2027</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (ceria untuk judul) & Nunito (mudah dibaca untuk soal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon Edukatif -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        skyEdu: '#0EA5E9',
+                        sunEdu: '#F59E0B',
+                        natureEdu: '#10B981',
+                        earthEdu: '#8B5CF6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+            min-height: 100vh;
+        }
+        .card-bounce {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .card-bounce:hover {
+            transform: translateY(-4px);
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.3s ease-out forwards;
+        }
+        /* Custom scrollbar untuk panel nomor soal */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
 </head>
-<body>
+<body class="font-sans text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900">
 
-<div class="container">
-  <!-- SCREEN 1: HOME -->
-  <div id="home-screen">
-    <span class="header-badge">KURIKULUM MERDEKA • TA 2026/2027</span>
-    <h1>Latihan SAS Ganjil Kelas 5 SD</h1>
-    <p class="subtitle">Pilih mata pelajaran di bawah ini. Setiap sesi menyajikan 30 soal acak lengkap dengan nilai otomatis dan pembahasan.</p>
+    <!-- Navbar / Header -->
+    <header class="bg-white/90 backdrop-blur-md border-b-2 border-sky-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="confirmGoHome()">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center shadow-md text-xl">
+                    <i class="fa-solid fa-rocket"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg sm:text-xl text-sky-900 leading-tight">Petualangan IPAS</h1>
+                    <p class="text-xs font-bold text-amber-600">Kelas 5 SD • Kurikulum Merdeka 2026/2027</p>
+                </div>
+            </div>
 
-    <div class="form-group">
-      <label for="student-name">Nama Lengkap Siswa</label>
-      <input type="text" id="student-name" placeholder="Contoh: Muhammad Maulana" />
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="header-student-badge" class="hidden sm:flex items-center gap-2 bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-full text-sm font-bold text-sky-800">
+                    <i class="fa-solid fa-user-astronaut text-sky-500"></i>
+                    <span id="header-student-name">Siswa Hebat</span>
+                </div>
+                <button id="btn-sound" onclick="toggleSound()" title="Suara Efek" class="w-10 h-10 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-700 flex items-center justify-center transition shadow-sm">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ================= VIEW 1: HOME / MENU UTAMA ================= -->
+        <section id="view-home" class="animate-pop">
+            <!-- Hero Banner & Input Nama -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-sky-100 mb-8 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-40 h-40 bg-amber-200/40 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-8 -bottom-8 w-40 h-40 bg-emerald-200/40 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-left max-w-xl">
+                        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full mb-3 uppercase tracking-wider">
+                            <i class="fa-solid fa-star text-amber-500 mr-1"></i> Bank 100 Soal Lengkap • 4 Sesi Latihan
+                        </span>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-800 mb-3 leading-snug">
+                            Siap Jadi Juara <span class="text-sky-600">IPAS</span> Hari Ini?
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base mb-5 leading-relaxed">
+                            Latihan soal interaktif sesuai kisi-kisi terbaru: <strong>Cahaya, Ekosistem, Rantai Makanan, Atmosfer, & Permukaan Bumi</strong>. Ada pembahasan langsung di setiap nomor!
+                        </p>
+
+                        <!-- Input Nama Siswa -->
+                        <div class="bg-sky-50/80 p-4 rounded-2xl border-2 border-sky-200 max-w-md mx-auto md:mx-0">
+                            <label for="input-student-name" class="block text-xs font-extrabold text-sky-900 uppercase tracking-wide mb-1.5">
+                                <i class="fa-solid fa-pen-nib mr-1"></i> Masukkan Nama Lengkapmu Sebelum Mulai:
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="text" id="input-student-name" placeholder="Contoh: Budi Santoso - 5A"
+                                    class="w-full px-4 py-2.5 rounded-xl border-2 border-sky-300 focus:border-sky-500 focus:outline-none font-bold text-slate-800 bg-white placeholder:font-normal placeholder:text-slate-400">
+                                <button onclick="saveStudentName()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2.5 rounded-xl shadow transition shrink-0">
+                                    Simpan
+                                </button>
+                            </div>
+                            <p id="name-feedback" class="text-xs font-bold text-emerald-600 mt-1.5 hidden">
+                                <i class="fa-solid fa-circle-check"></i> Nama tersimpan! Pilih sesi latihan di bawah ini.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Ilustrasi SVG Edukatif -->
+                    <div class="w-44 h-44 sm:w-52 sm:h-52 shrink-0 flex items-center justify-center">
+                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-lg">
+                            <!-- Matahari -->
+                            <circle cx="150" cy="48" r="24" fill="#FBBF24"/>
+                            <circle cx="150" cy="48" r="18" fill="#F59E0B"/>
+                            <!-- Bumi -->
+                            <circle cx="95" cy="112" r="58" fill="#38BDF8"/>
+                            <!-- Benua Hijau -->
+                            <path d="M65 80 Q85 70 100 88 T125 95 Q130 120 110 135 T75 130 Q55 110 65 80 Z" fill="#34D399"/>
+                            <path d="M115 65 Q135 65 140 80 Q125 85 115 65 Z" fill="#10B981"/>
+                            <!-- Awan & Atmosfer -->
+                            <circle cx="95" cy="112" r="66" fill="none" stroke="#BAE6FD" stroke-width="4" stroke-dasharray="10 6"/>
+                            <rect x="42" y="135" width="46" height="16" rx="8" fill="#FFFFFF"/>
+                            <circle cx="56" cy="133" r="10" fill="#FFFFFF"/>
+                            <circle cx="72" cy="135" r="8" fill="#FFFFFF"/>
+                            <!-- Kaca Pembesar -->
+                            <circle cx="135" cy="142" r="22" fill="#FEF3C7" stroke="#D97706" stroke-width="5"/>
+                            <line x1="151" y1="158" x2="174" y2="181" stroke="#92400E" stroke-width="8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 4 Kartu Sesi Latihan -->
+            <div class="mb-4 flex items-center justify-between">
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+                    <i class="fa-solid fa-layer-group text-sky-500 mr-2"></i>Pilih Sesi Latihan (25 Soal / Sesi)
+                </h3>
+                <span class="text-xs sm:text-sm font-bold text-slate-500 bg-white/80 px-3 py-1 rounded-full border border-slate-200">
+                    Total: 100 Soal
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                <!-- Sesi 1 -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-amber-200 card-bounce flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <span class="bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full">
+                                SESI 1 • 25 SOAL
+                            </span>
+                            <span id="badge-score-0" class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                Belum dikerjakan
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-400 text-white flex items-center justify-center text-2xl shadow-sm shrink-0">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-slate-800">Cahaya & Alat Optik</h4>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Sifat cahaya (merambat lurus, tembus bening, pantul, bias, pelangi), cermin datar/cekung/cembung, lup, periskop, dan bagian mata.
+                        </p>
+                    </div>
+                    <button onclick="startSession(0)" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition">
+                        <span>Mulai Sesi 1</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Sesi 2 -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-emerald-200 card-bounce flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <span class="bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-full">
+                                SESI 2 • 25 SOAL
+                            </span>
+                            <span id="badge-score-1" class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                Belum dikerjakan
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-sm shrink-0">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-slate-800">Ekosistem & Simbiosis</h4>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Komponen biotik & abiotik, individu, populasi, komunitas, ekosistem alami/buatan, simbiosis (mutualisme, komensalisme, parasitisme), & adaptasi.
+                        </p>
+                    </div>
+                    <button onclick="startSession(1)" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition">
+                        <span>Mulai Sesi 2</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Sesi 3 -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-lime-200 card-bounce flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <span class="bg-lime-100 text-lime-800 font-extrabold text-xs px-3 py-1 rounded-full">
+                                SESI 3 • 25 SOAL
+                            </span>
+                            <span id="badge-score-2" class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                Belum dikerjakan
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-12 h-12 rounded-2xl bg-lime-500 text-white flex items-center justify-center text-2xl shadow-sm shrink-0">
+                                <i class="fa-solid fa-link"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-slate-800">Rantai & Jaring Makanan</h4>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Peran produsen, konsumen tingkat 1/2/3/puncak, pengurai (dekomposer), piramida makanan, aliran energi, & dampak perubahan populasi.
+                        </p>
+                    </div>
+                    <button onclick="startSession(2)" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-lime-500 to-green-600 hover:from-lime-600 hover:to-green-700 text-white font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition">
+                        <span>Mulai Sesi 3</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Sesi 4 -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-sky-200 card-bounce flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <span class="bg-sky-100 text-sky-800 font-extrabold text-xs px-3 py-1 rounded-full">
+                                SESI 4 • 25 SOAL
+                            </span>
+                            <span id="badge-score-3" class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                Belum dikerjakan
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-2xl shadow-sm shrink-0">
+                                <i class="fa-solid fa-earth-asia"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-slate-800">Atmosfer & Permukaan Bumi</h4>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Lapisan atmosfer (troposfer-eksosfer), ozon, cuaca & iklim, struktur lapisan bumi, kenampakan alam daratan & perairan, serta siklus air.
+                        </p>
+                    </div>
+                    <button onclick="startSession(3)" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition">
+                        <span>Mulai Sesi 4</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mode Tantangan Acak 25 Soal -->
+            <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4 text-center sm:text-left">
+                    <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-3xl shrink-0 mx-auto sm:mx-0">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Mode Tantangan Campuran</span>
+                        <h4 class="font-display font-bold text-xl mt-1">Simulasi Ujian Acak (25 Soal)</h4>
+                        <p class="text-indigo-100 text-sm">Mengambil 25 soal secara acak dari gabungan seluruh 100 bank soal kisi-kisi.</p>
+                    </div>
+                </div>
+                <button onclick="startRandomSession()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-display font-bold shadow-md transition shrink-0">
+                    <i class="fa-solid fa-bolt mr-1"></i> Mulai Acak
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 2: QUIZ INTERFACE ================= -->
+        <section id="view-quiz" class="hidden animate-pop">
+            <!-- Top Quiz Bar -->
+            <div class="bg-white rounded-2xl p-4 shadow-md border-2 border-sky-100 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <button onclick="confirmGoHome()" class="text-sm font-bold text-slate-600 hover:text-sky-700 flex items-center gap-1.5 bg-slate-100 hover:bg-sky-50 px-3 py-1.5 rounded-xl transition">
+                        <i class="fa-solid fa-house"></i> Menu Utama
+                    </button>
+                    <div class="text-center">
+                        <span id="quiz-session-title" class="font-display font-bold text-sky-900 text-base sm:text-lg">Sesi 1: Cahaya</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-xl">
+                            <i class="fa-solid fa-check-circle mr-1"></i>Benar: <span id="live-correct-count">0</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-gradient-to-r from-sky-400 to-emerald-500 h-3 rounded-full transition-all duration-300" style="width: 4%"></div>
+                </div>
+                <div class="flex justify-between text-xs font-bold text-slate-500 mt-1.5">
+                    <span>Soal <span id="current-q-num" class="text-sky-700">1</span> dari 25</span>
+                    <span>Terjawab: <span id="answered-count">0</span>/25</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- Kolom Utama: Kartu Soal & Pilihan Jawaban -->
+                <div class="lg:col-span-2 flex flex-col gap-4">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-sky-100">
+                        <!-- Badge Nomor & Topik -->
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span id="q-badge-number" class="bg-sky-600 text-white font-display font-bold text-sm px-4 py-1.5 rounded-full shadow-sm">
+                                Soal No. 1
+                            </span>
+                            <span id="q-badge-topic" class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                                Sifat Cahaya
+                            </span>
+                        </div>
+
+                        <!-- Teks Pertanyaan -->
+                        <h3 id="question-text" class="font-bold text-lg sm:text-xl text-slate-800 leading-relaxed mb-6">
+                            Memuat pertanyaan...
+                        </h3>
+
+                        <!-- Opsi Jawaban A, B, C, D -->
+                        <div id="options-container" class="space-y-3">
+                            <!-- Diisi via JavaScript -->
+                        </div>
+
+                        <!-- Kotak Instant Feedback & Pembahasan -->
+                        <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 animate-pop">
+                            <div class="flex items-start gap-3">
+                                <div id="feedback-icon" class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-lg shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 id="feedback-title" class="font-display font-bold text-base sm:text-lg mb-1">
+                                        Hebat! Jawabanmu Benar!
+                                    </h4>
+                                    <p id="feedback-explanation" class="text-sm leading-relaxed text-slate-700">
+                                        Penjelasan soal akan muncul di sini.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Navigasi Bawah: BACK & NEXT / SELESAI -->
+                    <div class="flex items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-md border border-slate-200">
+                        <button id="btn-prev" onclick="prevQuestion()" class="px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 font-display font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back</span>
+                        </button>
+
+                        <button id="btn-next" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-display font-bold flex items-center gap-2 shadow-md transition">
+                            <span id="btn-next-text">Selanjutnya</span>
+                            <i id="btn-next-icon" class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Samping: Navigasi Nomor Soal 1-25 -->
+                <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-slate-100 h-fit">
+                    <h4 class="font-display font-bold text-base text-slate-800 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-grid text-sky-500"></i> Navigasi Nomor (1 - 25)
+                    </h4>
+                    <div id="question-nav-grid" class="grid grid-cols-5 gap-2 mb-4">
+                        <!-- Tombol 1-25 digenerate JS -->
+                    </div>
+                    <div class="border-t border-slate-100 pt-3 flex flex-wrap gap-3 text-xs font-bold text-slate-600">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Benar
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span> Salah
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span> Belum
+                        </div>
+                    </div>
+                    <button onclick="finishQuiz()" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold text-sm shadow transition">
+                        <i class="fa-solid fa-flag-checkered mr-1"></i> Selesai & Lihat Nilai
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 3: RESULT & WHATSAPP SHARE ================= -->
+        <section id="view-result" class="hidden animate-pop">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border-2 border-sky-100 text-center max-w-2xl mx-auto relative overflow-hidden">
+                <!-- Pita Dekorasi -->
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-100 text-amber-500 text-4xl mb-4 shadow-inner">
+                    <i id="result-trophy-icon" class="fa-solid fa-trophy"></i>
+                </div>
+
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800 mb-1">
+                    Sesi Latihan Selesai!
+                </h2>
+                <p id="result-student-info" class="text-sky-700 font-bold text-base mb-5">
+                    Siswa Hebat • Sesi 1
+                </p>
+
+                <!-- Skor Utama -->
+                <div class="bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-200 rounded-3xl p-6 mb-6">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Skor Akhir Kamu</span>
+                    <div id="result-score" class="font-display font-bold text-6xl sm:text-7xl text-sky-600 my-2">
+                        100
+                    </div>
+                    <div id="result-stars" class="text-2xl text-amber-400 mb-2">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p id="result-predicate" class="font-bold text-slate-700 text-sm sm:text-base">
+                        Luar Biasa! Kamu menguasai materi ini dengan sangat baik!
+                    </p>
+                </div>
+
+                <!-- Statistik Benar / Salah / Kosong -->
+                <div class="grid grid-cols-3 gap-3 mb-7">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                        <div class="text-xs font-bold text-emerald-700">Benar</div>
+                        <div id="stat-correct" class="font-display font-bold text-2xl text-emerald-600">0</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3">
+                        <div class="text-xs font-bold text-rose-700">Salah</div>
+                        <div id="stat-wrong" class="font-display font-bold text-2xl text-rose-600">0</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                        <div class="text-xs font-bold text-slate-600">Kosong</div>
+                        <div id="stat-empty" class="font-display font-bold text-2xl text-slate-600">0</div>
+                    </div>
+                </div>
+
+                <!-- Tombol Utama Share WhatsApp -->
+                <button onclick="shareToWhatsApp()" class="w-full py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-display font-bold text-lg shadow-lg flex items-center justify-center gap-3 mb-4 transition transform hover:-translate-y-0.5">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Bagikan Hasil ke WhatsApp (WA)</span>
+                </button>
+
+                <!-- Tombol Aksi Sekunder -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button onclick="reviewQuiz()" class="py-3 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-magnifying-glass"></i> Cek Pembahasan
+                    </button>
+                    <button onclick="retrySession()" class="py-3 px-4 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-rotate-right"></i> Ulangi Sesi
+                    </button>
+                    <button onclick="goHome()" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-house"></i> Menu Utama
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal Konfirmasi (Pengganti confirm()/alert()) -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border-2 border-sky-100 text-center animate-pop">
+            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-3">
+                <i id="modal-icon" class="fa-solid fa-circle-question"></i>
+            </div>
+            <h3 id="modal-title" class="font-display font-bold text-xl text-slate-800 mb-2">Konfirmasi</h3>
+            <p id="modal-message" class="text-sm text-slate-600 mb-5">Apakah kamu yakin?</p>
+            <div id="modal-buttons" class="flex gap-3 justify-center">
+                <button onclick="closeModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm">Batal</button>
+                <button id="modal-confirm-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm">Ya, Lanjut</button>
+            </div>
+        </div>
     </div>
 
-    <div class="form-group">
-      <label for="student-class">Kelas</label>
-      <select id="student-class">
-        <option value="5A">Kelas 5A</option>
-        <option value="5B">Kelas 5B</option>
-        <option value="5C">Kelas 5C</option>
-        <option value="5D">Kelas 5D</option>
-        <option value="5">Kelas 5</option>
-      </select>
-    </div>
-
-    <div class="subject-grid">
-      <div class="subject-card plbj" onclick="startQuiz('PLBJ')">
-        <span class="subject-icon">🏛️</span>
-        <div class="subject-title">PLBJ Kelas 5</div>
-        <div class="subject-desc">Lagu & Tari Sirih Kuning, Monas, Bir Pletok, Gambang Kromong, Tugu Jakarta, Bentengan & Tok Kadal Lobang.</div>
-        <span class="subject-cta">Mulai Latihan PLBJ →</span>
-      </div>
-
-      <div class="subject-card mtk" onclick="startQuiz('MTK')">
-        <span class="subject-icon">🧮</span>
-        <div class="subject-title">Matematika Kelas 5</div>
-        <div class="subject-desc">Bilangan Cacah s.d. Jutaan, Nilai Mata Uang, KPK & FPB, Bilangan Prima, serta Operasi Hitung Pecahan.</div>
-        <span class="subject-cta">Mulai Latihan MTK →</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- SCREEN 2: QUIZ -->
-  <div id="quiz-screen" class="hidden">
-    <div class="quiz-topbar">
-      <div class="student-tag" id="display-student">Siswa</div>
-      <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" onclick="confirmExit()">← Menu Utama</button>
-    </div>
-
-    <div class="progress-wrap">
-      <div class="progress-bar" id="progress-bar"></div>
-    </div>
-
-    <div class="q-meta">
-      <span class="q-number" id="q-number">Soal 1 dari 30</span>
-      <span class="q-topic" id="q-topic">Materi</span>
-    </div>
-
-    <div class="q-text" id="q-text">Pertanyaan muncul di sini</div>
-
-    <div class="options-list" id="options-list"></div>
-
-    <div class="nav-buttons">
-      <button class="btn btn-outline" id="btn-prev" onclick="prevQuestion()">← Sebelumnya</button>
-      <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Selanjutnya →</button>
-      <button class="btn btn-success hidden" id="btn-finish" onclick="finishQuiz()">Selesai & Lihat Nilai ✓</button>
-    </div>
-
-    <div class="grid-box">
-      <div class="grid-title">Navigasi Nomor Soal (Klik untuk melompat):</div>
-      <div class="num-grid" id="num-grid"></div>
-    </div>
-  </div>
-
-  <!-- SCREEN 3: RESULT -->
-  <div id="result-screen" class="hidden">
-    <div class="score-card">
-      <div style="font-weight: 700; color: #475569;" id="res-subject-title">HASIL LATIHAN SAS GANJIL</div>
-      <div style="font-size: 1rem; margin-top: 4px;" id="res-student-info">Nama - Kelas</div>
-      <div class="score-big" id="res-score">100</div>
-      <div style="font-weight: 700; color: #1e293b;" id="res-predicate">Sangat Baik!</div>
-      <div class="stats-row">
-        <span class="stat-pill stat-correct" id="res-correct">Benar: 0</span>
-        <span class="stat-pill stat-wrong" id="res-wrong">Salah: 0</span>
-      </div>
-    </div>
-
-    <div class="result-actions">
-      <button class="btn btn-wa" onclick="shareWhatsApp()">📲 Kirim Hasil ke WhatsApp</button>
-      <button class="btn btn-primary" id="btn-retry-same" onclick="retrySameSubject()">🔄 Ulangi Mata Pelajaran Ini</button>
-      <button class="btn btn-secondary" onclick="goHome()">📚 Ganti Mata Pelajaran</button>
-    </div>
-
-    <h3 style="margin-bottom: 10px;">Pembahasan Jawaban</h3>
-    <div class="filter-bar">
-      <button class="btn btn-primary" id="filter-all" onclick="renderReview('all')" style="padding: 8px 14px; font-size: 0.85rem;">Semua Soal (30)</button>
-      <button class="btn btn-outline" id="filter-wrong" onclick="renderReview('wrong')" style="padding: 8px 14px; font-size: 0.85rem;">Yang Salah Saja</button>
-    </div>
-
-    <div id="review-list"></div>
-  </div>
-</div>
-
-<script>
-const BANK_SOAL = {
-  PLBJ: [
-    // Lagu & Tari Sirih Kuning (1-8)
-    { topic: "Lagu & Tari Sirih Kuning", q: "Lagu 'Sirih Kuning' merupakan lagu daerah yang berasal dari masyarakat ....", opts: ["Betawi", "Sunda", "Jawa Tengah", "Minangkabau"], ans: 0, exp: "Sirih Kuning adalah lagu dan tarian tradisional khas masyarakat Betawi (DKI Jakarta)." },
-    { topic: "Lagu & Tari Sirih Kuning", q: "Tari Sirih Kuning biasanya dipentaskan untuk acara ....", opts: ["Penyambutan tamu kehormatan dan pesta pernikahan adat Betawi", "Upacara panen padi di sawah", "Pertunjukan bela diri silat", "Upacara kematian adat"], ans: 0, exp: "Tari Sirih Kuning merupakan tari pergaulan dan penyambutan tamu atau pengantin dalam adat Betawi." },
-    { topic: "Lagu & Tari Sirih Kuning", q: "Lanjutan lirik lagu daerah Betawi berikut: 'Kalau tidak nona karena bulan, sayang...' adalah ....", opts: ["Tidaklah bintang ya nona meninggi hari", "Tidaklah saya ya nona datang kemari", "Tidaklah hujan ya nona turun ke bumi", "Tidaklah angin ya nona bertiup kencang"], ans: 1, exp: "Lirik lengkapnya: 'Kalau tidak nona karena bulan, sayang / Tidaklah saya ya nona datang kemari'." },
-    { topic: "Lagu & Tari Sirih Kuning", q: "Makna kata 'sirih kuning' dalam budaya masyarakat Betawi melambangkan ....", opts: ["Gadis remaja yang cantik dan berbudi luhur", "Makanan khas hari raya", "Senjata tradisional Betawi", "Rumah adat Betawi"], ans: 0, exp: "Daun sirih kuning yang segar dan indah melambangkan gadis remaja Betawi yang cantik dan santun." },
-    { topic: "Lagu & Tari Sirih Kuning", q: "Tari Sirih Kuning merupakan pengembangan dari salah satu tari tradisional Betawi yang lebih tua, yaitu tari ....", opts: ["Cokek", "Jaipong", "Saman", "Piring"], ans: 0, exp: "Tari Sirih Kuning dikembangkan dari tari Cokek dengan gerakan yang lebih dinamis dan ceria." },
-    { topic: "Lagu & Tari Sirih Kuning", q: "Gerakan utama dalam Tari Sirih Kuning didominasi oleh gerakan ....", opts: ["Kaki yang lincah dan ayunan tangan serta selendang", "Melompat tinggi sambil berteriak", "Duduk bersila sambil menepuk dada", "Berputar-putar membawa piring"], ans: 0, exp: "Tari Sirih Kuning memiliki ciri khas gerakan kaki yang lincah mengikuti irama gambang kromong serta ayunan selendang." },
-    { topic: "Lagu & Tari Sirih Kuning", q: "Properti utama yang sering digunakan penari putri dalam Tari Sirih Kuning adalah ....", opts: ["Selendang (cokek)", "Kipas bambu", "Payung kertas", "Tameng kayu"], ans: 0, exp: "Penari Sirih Kuning menggunakan selendang yang diikatkan di pinggang atau diayunkan saat menari." },
-    { topic: "Lagu & Tari Sirih Kuning", q: "Nilai luhur yang terkandung dalam Tari Sirih Kuning adalah ....", opts: ["Keramahan, kegembiraan, dan penghormatan kepada tamu", "Kesedihan dan duka cita", "Persaingan antar kelompok", "Keangkuhan dan kemewahan"], ans: 0, exp: "Tari Sirih Kuning mencerminkan keramahan dan kegembiraan masyarakat Betawi dalam menyambut tamu." },
-
-    // Monas & Pembuatan Replika (9-17)
-    { topic: "Monumen Nasional (Monas)", q: "Tinggi keseluruhan tugu Monumen Nasional (Monas) di Jakarta Pusat adalah ....", opts: ["132 meter", "115 meter", "145 meter", "100 meter"], ans: 0, exp: "Monumen Nasional (Monas) memiliki tinggi total 132 meter dari permukaan tanah hingga puncak lidah api." },
-    { topic: "Monumen Nasional (Monas)", q: "Lidah api yang berada di puncak tugu Monas dilapisi dengan ....", opts: ["Emas murni", "Perunggu", "Perak", "Tembaga"], ans: 0, exp: "Lidah api di puncak Monas dilapisi lembaran emas murni yang melambangkan semangat perjuangan bangsa Indonesia yang tak pernah padam." },
-    { topic: "Monumen Nasional (Monas)", q: "Arsitek utama yang merancang bangunan Monumen Nasional (Monas) adalah ....", opts: ["Frederich Silaban dan R.M. Soedarsono", "Ir. Soekarno dan Moh. Hatta", "Affandi dan Basuki Abdullah", "B.J. Habibie"], ans: 0, exp: "Monas dirancang oleh arsitek Frederich Silaban dan R.M. Soedarsono atas gagasan Presiden Soekarno." },
-    { topic: "Monumen Nasional (Monas)", q: "Bentuk bangunan tugu Monas melambangkan falsafah kesuburan dan keabadian berupa ....", opts: ["Lingga dan Yoni (alu dan lesung)", "Perahu dan layar", "Gunung dan lautan", "Keris dan perisai"], ans: 0, exp: "Tugu yang menjulang melambangkan Lingga (alu) dan pelataran cawan melambangkan Yoni (lesung) sebagai simbol kesuburan dan keabadian." },
-    { topic: "Monumen Nasional (Monas)", q: "Ruangan di dalam bagian cawan Monas yang menyimpan naskah asli Proklamasi Kemerdekaan RI disebut ....", opts: ["Ruang Kemerdekaan", "Museum Sejarah Nasional", "Pelataran Puncak", "Balai Agung"], ans: 0, exp: "Ruang Kemerdekaan berada di bagian cawan Monas dan menyimpan bendera pusaka, peta Nusantara, serta naskah asli Proklamasi." },
-    { topic: "Monumen Nasional (Monas)", q: "Bahan bekas yang paling mudah digunakan siswa SD untuk membuat replika tugu Monas yang ramah lingkungan adalah ....", opts: ["Kardus bekas dan botol plastik bekas", "Besi baja dan semen", "Kaca tebal dan marmer", "Logam timah cair"], ans: 0, exp: "Kardus bekas dan botol plastik bekas mudah dibentuk, aman bagi anak SD, serta mendukung daur ulang sampah." },
-    { topic: "Monumen Nasional (Monas)", q: "Alat yang digunakan untuk memotong kardus saat membuat replika Monas adalah ....", opts: ["Gunting atau cutter dengan pengawasan", "Gergaji mesin", "Palu besi", "Tang potong"], ans: 0, exp: "Gunting atau cutter digunakan untuk memotong pola bagian pelataran dan badan tugu dari kardus." },
-    { topic: "Monumen Nasional (Monas)", q: "Langkah pertama dalam membuat replika Monas dari kardus bekas adalah ....", opts: ["Membuat pola dan mengukur bagian pelataran, cawan, tugu, serta lidah api", "Langsung mengecat seluruh kardus", "Menempelkan hiasan emas", "Membuang sisa potongan kardus"], ans: 0, exp: "Pembuatan pola dan pengukuran bagian-bagian Monas dilakukan pertama kali agar bentuknya proporsional." },
-    { topic: "Monumen Nasional (Monas)", q: "Pembangunan Monumen Nasional (Monas) mulai dilaksanakan pada tanggal ....", opts: ["17 Agustus 1961", "17 Agustus 1945", "28 Oktober 1928", "10 November 1945"], ans: 0, exp: "Pembangunan Monas dimulai pada 17 Agustus 1961 dan dibuka untuk umum pada 12 Juli 1975." },
-
-    // Minuman Tradisional Bir Pletok (18-26)
-    { topic: "Minuman Bir Pletok", q: "Meskipun bernama 'Bir Pletok', minuman khas Betawi ini halal dan menyehatkan karena ....", opts: ["Tidak mengandung alkohol sama sekali dan terbuat dari rempah-rempah", "Mengandung soda manis", "Terbuat dari susu sapi murni", "Dicampur ekstrak buah anggur"], ans: 0, exp: "Bir Pletok 100% bebas alkohol dan dibuat dari rempah-rempah alami seperti jahe, kayu secang, serai, dan daun pandan." },
-    { topic: "Minuman Bir Pletok", q: "Bahan rempah yang memberikan warna merah alami yang cantik pada Bir Pletok adalah ....", opts: ["Kayu secang", "Kunyit", "Daun suji", "Ketumbar"], ans: 0, exp: "Serutan kayu secang menghasilkan warna merah alami ketika direbus bersama air." },
-    { topic: "Minuman Bir Pletok", q: "Asal-usul nama 'pletok' pada minuman Bir Pletok berasal dari bunyi ....", opts: ["Es batu yang dikocok di dalam tabung bambu berbunyi 'pletak-pletok'", "Botol kaca yang pecah", "Kayu bakar yang meletup di tungku", "Tepuk tangan penonton lenong"], ans: 0, exp: "Dahulu bir pletok dikocok bersama es batu dalam bumbung bambu sehingga menimbulkan bunyi 'pletak-pletok'." },
-    { topic: "Minuman Bir Pletok", q: "Manfaat utama meminum Bir Pletok bagi kesehatan tubuh adalah ....", opts: ["Menghangatkan badan dan melancarkan peredaran darah", "Menyebabkan kantuk berat", "Membuat tubuh cepat lelah", "Meningkatkan rasa haus"], ans: 0, exp: "Kandungan jahe, serai, kayu manis, dan cengkih bermanfaat menghangatkan badan, meredakan masuk angin, dan melancarkan peredaran darah." },
-    { topic: "Minuman Bir Pletok", q: "Rempah berikut yang TIDAK digunakan dalam pembuatan Bir Pletok adalah ....", opts: ["Terasi udang", "Jahe merah", "Kayu manis", "Kapulaga"], ans: 0, exp: "Bir Pletok menggunakan jahe, serai, kayu secang, kayu manis, cengkih, kapulaga, daun pandan, dan gula." },
-    { topic: "Minuman Bir Pletok", q: "Tujuan menggeprek (mememarkan) jahe dan batang serai sebelum direbus adalah agar ....", opts: ["Sari dan aroma rempahnya cepat keluar", "Jahe berubah warna menjadi biru", "Air rebusan tidak mendidih", "Gula tidak larut"], ans: 0, exp: "Mememarkan jahe dan serai membuka serat rempah sehingga saripati dan aromanya keluar maksimal saat direbus." },
-    { topic: "Minuman Bir Pletok", q: "Bir Pletok dapat disajikan dalam kondisi ....", opts: ["Hangat maupun dingin dengan tambahan es batu", "Beku seperti es krim", "Kering berbentuk bubuk kopi", "Mentah tanpa direbus"], ans: 0, exp: "Bir Pletok nikmat diminum hangat saat cuaca dingin maupun dingin dengan es batu saat cuaca panas." },
-    { topic: "Minuman Bir Pletok", q: "Latar belakang terciptanya Bir Pletok oleh masyarakat Betawi pada masa kolonial adalah ....", opts: ["Meniru kebiasaan orang Belanda minum bir tetapi menggunakan bahan halal berkhasiat", "Menggantikan air putih sehari-hari", "Untuk dijual ke luar negeri saja", "Sebagai obat sakit gigi"], ans: 0, exp: "Masyarakat Betawi menciptakan minuman sehat dari rempah lokal sebagai tandingan minuman bir orang Belanda yang memabukkan." },
-    { topic: "Minuman Bir Pletok", q: "Daun yang ditambahkan dalam rebusan Bir Pletok untuk memberikan aroma harum khas adalah ....", opts: ["Daun pandan dan daun jeruk", "Daun pisang", "Daun pepaya", "Daun singkong"], ans: 0, exp: "Daun pandan dan daun jeruk memberikan aroma wangi yang menyegarkan pada Bir Pletok." },
-
-    // Musik Gambang Kromong (27-34)
-    { topic: "Musik Gambang Kromong", q: "Orkes musik Gambang Kromong merupakan perpaduan harmonis antara budaya Betawi dengan budaya ....", opts: ["Tionghoa", "Arab", "Portugis", "India"], ans: 0, exp: "Gambang Kromong adalah akulturasi seni musik Betawi dengan alat musik gesek dari budaya Tionghoa." },
-    { topic: "Musik Gambang Kromong", q: "Nama 'Gambang Kromong' diambil dari dua nama alat musik perkusi utamanya, yaitu ....", opts: ["Gambang dan Kromong", "Gendang dan Gong", "Kecrek dan Kempul", "Suling dan Rebana"], ans: 0, exp: "Nama Gambang Kromong berasal dari alat musik Gambang (bilah kayu) dan Kromong (pencon logam)." },
-    { topic: "Musik Gambang Kromong", q: "Alat musik gesek khas Tionghoa yang digunakan dalam orkes Gambang Kromong adalah ....", opts: ["Tehyan, Kongahyan, dan Sukong", "Biola, Celo, dan Kontrabas", "Rebab, Siter, dan Kecapi", "Sasando dan Tifa"], ans: 0, exp: "Tehyan (nada sedang), Kongahyan (nada tinggi), dan Sukong (nada rendah) adalah alat musik gesek dari tradisi Tionghoa." },
-    { topic: "Musik Gambang Kromong", q: "Jumlah bilah kayu pada alat musik Gambang dalam ansambel Gambang Kromong umumnya berjumlah ....", opts: ["18 bilah", "5 bilah", "7 bilah", "10 bilah"], ans: 0, exp: "Gambang pada orkes Gambang Kromong memiliki 18 bilah kayu yang biasanya terbuat dari kayu suangking atau kayu laban." },
-    { topic: "Musik Gambang Kromong", q: "Selain mengiringi Tari Sirih Kuning dan Cokek, musik Gambang Kromong juga sering mengiringi pertunjukan teater rakyat Betawi yaitu ....", opts: ["Lenong", "Wayang Kulit", "Ketoprak", "Ludruk"], ans: 0, exp: "Gambang Kromong adalah musik pengiring utama pertunjukan Lenong Betawi." },
-    { topic: "Musik Gambang Kromong", q: "Cara memainkan alat musik Kromong adalah dengan cara ....", opts: ["Dipukul menggunakan dua batang pemukul berlapis kain", "Ditiup pada bagian ujungnya", "Digesek menggunakan busur", "Dipetik dengan jari"], ans: 0, exp: "Kromong berbentuk seperti bonang kecil berjumlah 10 pencon yang dimainkan dengan cara dipukul." },
-    { topic: "Musik Gambang Kromong", q: "Alat musik tiup yang melengkapi ansambel Gambang Kromong adalah ....", opts: ["Bansing (suling bambu)", "Terompet logam", "Saksofon", "Harmonika"], ans: 0, exp: "Bansing adalah suling bambu khas dalam ansambel Gambang Kromong yang dimainkan dengan cara ditiup." },
-    { topic: "Musik Gambang Kromong", q: "Seniman legendaris Betawi yang sangat berjasa mempopulerkan lagu-lagu Gambang Kromong ke tingkat nasional adalah ....", opts: ["Benyamin Sueb", "W.R. Supratman", "Ismail Marzuki", "Gesang"], ans: 0, exp: "Benyamin Sueb mempopulerkan musik Gambang Kromong lewat lagu-lagu jenaka dan modern khas Betawi." },
-
-    // Tugu dan Monumen di Jakarta (35-42)
-    { topic: "Tugu & Monumen Jakarta", q: "Monumen Selamat Datang yang berupa patung sepasang pemuda-pemudi melambaikan tangan terletak di ....", opts: ["Bundaran Hotel Indonesia (HI)", "Kawasan Kota Tua", "Taman Mini Indonesia Indah", "Pelabuhan Sunda Kelapa"], ans: 0, exp: "Monumen Selamat Datang berada di Bundaran HI, dibangun untuk menyambut atlet Asian Games IV tahun 1962." },
-    { topic: "Tugu & Monumen Jakarta", q: "Patung Dirgantara yang terletak di kawasan Pancoran, Jakarta Selatan sering disebut masyarakat dengan nama ....", opts: ["Patung Pancoran", "Patung Tani", "Patung Pemuda", "Patung Arjuna"], ans: 0, exp: "Patung Dirgantara terletak di persimpangan Pancoran dan melambangkan keberanian bangsa Indonesia menjelajahi angkasa." },
-    { topic: "Tugu & Monumen Jakarta", q: "Tugu Proklamasi yang menandai tempat dibacakannya teks Proklamasi Kemerdekaan RI terletak di Jalan ....", opts: ["Pegangsaan Timur No. 56 (sekarang Jl. Proklamasi)", "Jenderal Sudirman", "M.H. Thamrin", "Gatot Subroto"], ans: 0, exp: "Tugu Proklamasi berdiri di bekas kediaman Ir. Soekarno di Jl. Pegangsaan Timur No. 56, Jakarta Pusat." },
-    { topic: "Tugu & Monumen Jakarta", q: "Monumen Pancasila Sakti yang dibangun untuk mengenang jasa para Pahlawan Revolusi terletak di daerah ....", opts: ["Lubang Buaya, Jakarta Timur", "Senayan, Jakarta Pusat", "Ancol, Jakarta Utara", "Cilandak, Jakarta Selatan"], ans: 0, exp: "Monumen Pancasila Sakti berada di Lubang Buaya, Cipayung, Jakarta Timur." },
-    { topic: "Tugu & Monumen Jakarta", q: "Patung Pemuda Membangun yang memegang obor menyala terletak di kawasan ....", opts: ["Bundaran Senayan", "Monas", "Jatinegara", "Tanjung Priok"], ans: 0, exp: "Patung Pemuda Membangun terletak di Bundaran Senayan, Jakarta Selatan." },
-    { topic: "Tugu & Monumen Jakarta", q: "Monumen Perjuangan Jatinegara menggambarkan sosok ....", opts: ["Pemuda pejuang membawa bambu runcing", "Petani membawa cangkul", "Nelayan mendayung perahu", "Pedagang pasar"], ans: 0, exp: "Monumen Perjuangan Jatinegara menampilkan patung pemuda pejuang dengan bambu runcing untuk mengenang perlawanan rakyat Jatinegara." },
-    { topic: "Tugu & Monumen Jakarta", q: "Patung Pahlawan (Tugu Tani) di Menteng menggambarkan seorang ibu yang memberikan bekal nasi kepada anaknya yang berangkat berjuang. Nilai yang diajarkan adalah ....", opts: ["Rela berkorban dan dukungan keluarga untuk kemerdekaan", "Keinginan menjadi kaya raya", "Suka bertengkar", "Malas bekerja"], ans: 0, exp: "Tugu Tani melambangkan pengorbanan rakyat jelata dan doa restu seorang ibu bagi pejuang kemerdekaan." },
-    { topic: "Tugu & Monumen Jakarta", q: "Sikap yang benar saat berkunjung ke tugu atau monumen bersejarah di Jakarta adalah ....", opts: ["Menjaga kebersihan dan tidak mencoret-coret bangunan", "Memanjat patung untuk berfoto", "Membuang sampah di taman monumen", "Mengambil batu hiasan monumen"], ans: 0, exp: "Tugu dan monumen adalah cagar budaya yang harus dijaga kebersihan dan keutuhannya." },
-
-    // Permainan Tradisional Bentengan & Tok Kadal Lobang (43-50)
-    { topic: "Permainan Tradisional Betawi", q: "Permainan tradisional Betawi yang dimainkan oleh dua kelompok untuk saling menjaga tiang atau pohon sebagai markas dan menawan lawan disebut ....", opts: ["Bentengan", "Tok Kadal Lobang", "Congklak", "Gasing"], ans: 0, exp: "Bentengan adalah permainan kelompok yang bertujuan menyentuh benteng lawan sambil melindungi benteng sendiri." },
-    { topic: "Permainan Tradisional Betawi", q: "Dalam permainan Bentengan, pemain yang paling berhak menawan pemain lawan adalah pemain yang ....", opts: ["Paling akhir menyentuh bentengnya sendiri", "Paling pertama berlari keluar", "Berbadan paling tinggi", "Memakai baju warna merah"], ans: 0, exp: "Aturan utama Bentengan adalah siapa yang paling terakhir menyentuh bentengnya memiliki 'kekuatan' untuk menawan lawan yang keluar lebih dulu." },
-    { topic: "Permainan Tradisional Betawi", q: "Sebuah tim dinyatakan menang dalam permainan Bentengan apabila berhasil ....", opts: ["Menyentuh benteng lawan sambil meneriakkan kata 'Benteng!'", "Menyembunyikan batu di dalam lubang", "Melompati tali paling tinggi", "Menghabiskan semua biji congklak"], ans: 0, exp: "Kemenangan diraih ketika salah satu anggota tim berhasil menyentuh tiang/benteng lawan tanpa tertangkap." },
-    { topic: "Permainan Tradisional Betawi", q: "Alat utama yang digunakan dalam permainan tradisional Betawi 'Tok Kadal Lobang' adalah ....", opts: ["Dua potong kayu (induk dan anak kayu) serta lubang kecil di tanah", "Bola sepak dan gawang", "Karet gelang yang dianyam", "Batu pipih dan kapur tulis"], ans: 0, exp: "Tok Kadal Lobang menggunakan dua batang kayu (tongkat pemukul panjang dan potongan kayu pendek) serta lubang di tanah." },
-    { topic: "Permainan Tradisional Betawi", q: "Istilah 'kadal' dalam permainan Tok Kadal Lobang merujuk pada ....", opts: ["Potongan kayu pendek yang dicungkil atau dipukul sejauh mungkin", "Hewan reptil asli", "Pemain yang kalah", "Garis batas lapangan"], ans: 0, exp: "Potongan kayu kecil yang diletakkan melintang di atas lubang tanah disebut 'kadal' atau anak kayu." },
-    { topic: "Permainan Tradisional Betawi", q: "Tahap pertama dalam permainan Tok Kadal Lobang setelah hompimpa adalah ....", opts: ["Mencungkil anak kayu dari atas lubang sejauh mungkin", "Melempar batu ke arah teman", "Berlari mengelilingi lapangan", "Menutup mata sambil berhitung"], ans: 0, exp: "Pemain pertama mencungkil anak kayu dari lubang tanah, sementara tim penjaga berusaha menangkapnya." },
-    { topic: "Permainan Tradisional Betawi", q: "Jika tim penjaga berhasil menangkap potongan kayu pendek yang dicungkil pemain dalam Tok Kadal Lobang, maka ....", opts: ["Terjadi pergantian posisi (pemain gugur/berganti jaga)", "Tim pemukul mendapat nilai ganda", "Permainan langsung selesai selamanya", "Kayu harus dipatahkan"], ans: 0, exp: "Apabila anak kayu tertangkap oleh penjaga sebelum jatuh ke tanah, pemukul dinyatakan mati/gugur dan berganti giliran." },
-    { topic: "Permainan Tradisional Betawi", q: "Manfaat bermain permainan tradisional seperti Bentengan dan Tok Kadal Lobang bagi siswa adalah ....", opts: ["Melatih ketangkasan fisik, kerja sama tim, dan sportivitas", "Membuat malas belajar", "Menghabiskan kuota internet", "Menimbulkan permusuhan"], ans: 0, exp: "Permainan tradisional melatih motorik, kelincahan, strategi kerja sama tim, dan kejujuran." }
-  ],
-
-  MTK: [
-    // Bab 1: Bilangan Cacah sampai 100.000 dan Jutaan (1-12)
-    { topic: "Bilangan Cacah", q: "Lambang bilangan dari 'empat ratus tujuh puluh dua ribu lima ratus sembilan' adalah ....", opts: ["472.509", "472.590", "427.509", "470.259"], ans: 0, exp: "Empat ratus tujuh puluh dua ribu = 472.000, ditambah lima ratus sembilan = 509, sehingga ditulis 472.509." },
-    { topic: "Bilangan Cacah", q: "Bilangan 3.845.620 dibaca ....", opts: ["Tiga juta delapan ratus empat puluh lima ribu enam ratus dua puluh", "Tiga ratus delapan puluh empat ribu lima ratus enam puluh dua", "Tiga juta delapan ratus lima puluh empat ribu enam ratus dua puluh", "Tiga juta delapan ratus empat puluh lima ribu enam ratus dua"], ans: 0, exp: "3 menempati jutaan, 845 menempati ribuan, dan 620 menempati satuan." },
-    { topic: "Bilangan Cacah", q: "Pada bilangan 2.764.915, angka 7 menempati nilai tempat ....", opts: ["Ratus ribuan", "Puluh ribuan", "Jutaan", "Ribuan"], ans: 0, exp: "Urutan dari kanan: 5 (satuan), 1 (puluhan), 9 (ratusan), 4 (ribuan), 6 (puluh ribuan), 7 (ratus ribuan), 2 (jutaan)." },
-    { topic: "Bilangan Cacah", q: "Nilai angka 6 pada bilangan 1.682.400 adalah ....", opts: ["600.000", "60.000", "6.000", "6.000.000"], ans: 0, exp: "Angka 6 berada pada posisi ratus ribuan sehingga nilainya adalah 600.000." },
-    { topic: "Bilangan Cacah", q: "Bentuk dekomposisi yang tepat untuk bilangan 54.308 adalah ....", opts: ["50.000 + 4.000 + 300 + 8", "50.000 + 4.000 + 30 + 8", "5.000 + 400 + 30 + 8", "50.000 + 400 + 300 + 8"], ans: 0, exp: "54.308 diuraikan menjadi 5 puluh ribuan (50.000) + 4 ribuan (4.000) + 3 ratusan (300) + 0 puluhan + 8 satuan." },
-    { topic: "Bilangan Cacah", q: "Komposisi bilangan dari 700.000 + 20.000 + 5.000 + 60 + 4 adalah ....", opts: ["725.064", "725.640", "725.604", "720.564"], ans: 0, exp: "700.000 + 20.000 + 5.000 + 0 (ratusan) + 60 + 4 = 725.064." },
-    { topic: "Bilangan Cacah", q: "Tanda perbandingan yang tepat untuk melengkapi 689.450 .... 698.120 adalah ....", opts: ["<", ">", "=", "≥"], ans: 0, exp: "Nilai ratus ribuan sama (6), pada nilai puluh ribuan 8 < 9, maka 689.450 < 698.120." },
-    { topic: "Bilangan Cacah", q: "Urutan bilangan berikut dari yang terkecil ke terbesar yang benar adalah ....", opts: ["125.400; 125.900; 152.100; 215.000", "215.000; 152.100; 125.900; 125.400", "125.900; 125.400; 152.100; 215.000", "125.400; 152.100; 125.900; 215.000"], ans: 0, exp: "Membandingkan dari nilai tempat tertinggi: 125.400 < 125.900 < 152.100 < 215.000." },
-    { topic: "Bilangan Cacah", q: "Selisih nilai angka 8 dan angka 3 pada bilangan 84.350 adalah ....", opts: ["79.700", "80.300", "77.000", "79.970"], ans: 0, exp: "Nilai angka 8 = 80.000 dan nilai angka 3 = 300. Selisihnya = 80.000 - 300 = 79.700." },
-    { topic: "Bilangan Cacah", q: "Bilangan yang lebih besar dari 1.450.000 tetapi lebih kecil dari 1.460.000 adalah ....", opts: ["1.455.250", "1.462.000", "1.449.900", "1.540.000"], ans: 0, exp: "1.455.250 berada di antara 1.450.000 dan 1.460.000." },
-    { topic: "Bilangan Cacah", q: "Hasil dari 350.000 + 425.500 adalah ....", opts: ["775.500", "775.000", "765.500", "875.500"], ans: 0, exp: "350.000 + 425.500 = 775.500." },
-    { topic: "Bilangan Cacah", q: "Jumlah penduduk Kota A adalah 1.245.000 jiwa, sedangkan Kota B adalah 1.254.000 jiwa. Pernyataan yang benar adalah ....", opts: ["Penduduk Kota A lebih sedikit daripada Kota B", "Penduduk Kota A lebih banyak daripada Kota B", "Penduduk kedua kota sama banyak", "Selisih penduduknya 90.000 jiwa"], ans: 0, exp: "1.245.000 < 1.254.000, sehingga penduduk Kota A lebih sedikit daripada Kota B." },
-
-    // Bab 2: Operasi Hitung Bilangan Cacah & Nilai Mata Uang (13-24)
-    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Ibu memiliki 3 lembar uang Rp50.000, 4 lembar uang Rp10.000, dan 5 keping uang logam Rp1.000. Jumlah seluruh uang Ibu adalah ....", opts: ["Rp195.000", "Rp185.000", "Rp205.000", "Rp190.500"], ans: 0, exp: "(3 × 50.000) + (4 × 10.000) + (5 × 1.000) = 150.000 + 40.000 + 5.000 = Rp195.000." },
-    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Budi membawa 2 lembar uang Rp50.000 untuk membeli tas seharga Rp76.500. Sisa uang Budi sekarang adalah ....", opts: ["Rp23.500", "Rp24.500", "Rp33.500", "Rp23.000"], ans: 0, exp: "Uang Budi = 2 × Rp50.000 = Rp100.000. Sisa uang = Rp100.000 - Rp76.500 = Rp23.500." },
-    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Harga 1 buku tulis adalah Rp4.500. Jika Siti membeli 12 buku tulis, total harga yang harus dibayar Siti adalah ....", opts: ["Rp54.000", "Rp48.000", "Rp52.500", "Rp56.000"], ans: 0, exp: "12 × Rp4.500 = Rp54.000." },
-    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Pak Ahmad memanen 1.440 buah mangga. Mangga tersebut akan dimasukkan ke dalam 12 keranjang sama banyak. Isi setiap keranjang adalah ....", opts: ["120 buah", "110 buah", "130 buah", "140 buah"], ans: 0, exp: "1.440 : 12 = 120 buah per keranjang." },
-    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Uang sebesar Rp85.000 jika ditukar dengan pecahan Rp5.000 akan mendapatkan sebanyak ....", opts: ["17 lembar", "15 lembar", "16 lembar", "18 lembar"], ans: 0, exp: "85.000 : 5.000 = 17 lembar." },
-    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Ayah membeli 3 kg apel dengan harga Rp28.000 per kg dan 2 kg jeruk dengan harga Rp16.000 per kg. Total belanja Ayah adalah ....", opts: ["Rp116.000", "Rp106.000", "Rp120.000", "Rp98.000"], ans: 0, exp: "(3 × 28.000) + (2 × 16.000) = 84.000 + 32.000 = Rp116.000." },
-    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Hasil dari 325 × 24 adalah ....", opts: ["7.800", "7.600", "6.800", "7.900"], ans: 0, exp: "325 × 20 = 6.500, ditambah 325 × 4 = 1.300, total = 7.800." },
-    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Hasil dari 4.375 : 25 adalah ....", opts: ["175", "165", "185", "155"], ans: 0, exp: "4.375 : 25 = 175 (karena 25 × 175 = 4.375)." },
-    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Rina memiliki uang Rp65.000. Ia membeli 2 kotak pensil seharga Rp17.500 per kotak. Sisa uang Rina adalah ....", opts: ["Rp30.000", "Rp35.000", "Rp47.500", "Rp25.000"], ans: 0, exp: "Harga 2 kotak pensil = 2 × Rp17.500 = Rp35.000. Sisa = Rp65.000 - Rp35.000 = Rp30.000." },
-    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Komposisi pecahan uang berikut yang nilainya sama dengan Rp75.000 adalah ....", opts: ["1 lembar Rp50.000 + 1 lembar Rp20.000 + 1 lembar Rp5.000", "3 lembar Rp20.000 + 2 lembar Rp5.000", "1 lembar Rp50.000 + 2 lembar Rp10.000 + 1 lembar Rp2.000", "7 lembar Rp10.000 + 1 lembar Rp2.000"], ans: 0, exp: "50.000 + 20.000 + 5.000 = Rp75.000." },
-    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Sebuah toko kue membuat 960 donat dalam sehari. Donat tersebut dikemas ke dalam kotak berisi 8 donat per kotak. Banyak kotak yang dibutuhkan adalah ....", opts: ["120 kotak", "115 kotak", "125 kotak", "130 kotak"], ans: 0, exp: "960 : 8 = 120 kotak." },
-    { topic: "Nilai Mata Uang & Operasi Hitung", q: "Hasil dari 125.000 - 48.750 + 15.250 adalah ....", opts: ["91.500", "90.500", "92.500", "89.500"], ans: 0, exp: "125.000 - 48.750 = 76.250, lalu 76.250 + 15.250 = 91.500." },
-
-    // Bab 3: Kelipatan, Faktor, Bilangan Prima, KPK, dan FPB (25-37)
-    { topic: "Kelipatan & Faktor", q: "Kelipatan persekutuan pertama (terkecil) dari bilangan 6 dan 8 adalah ....", opts: ["24", "12", "48", "16"], ans: 0, exp: "Kelipatan 6: 6, 12, 18, 24... Kelipatan 8: 8, 16, 24... Jadi KPK = 24." },
-    { topic: "Kelipatan & Faktor", q: "Semua faktor dari bilangan 24 adalah ....", opts: ["1, 2, 3, 4, 6, 8, 12, 24", "1, 2, 3, 4, 6, 12, 24", "1, 2, 4, 6, 8, 12, 24", "2, 3, 4, 6, 8, 12"], ans: 0, exp: "24 habis dibagi oleh 1, 2, 3, 4, 6, 8, 12, dan 24." },
-    { topic: "Bilangan Prima", q: "Kelompok bilangan berikut yang semuanya merupakan bilangan prima adalah ....", opts: ["11, 13, 17, 19", "9, 11, 13, 15", "2, 3, 5, 9", "13, 15, 17, 21"], ans: 0, exp: "11, 13, 17, dan 19 masing-masing hanya memiliki tepat 2 faktor (1 dan bilangan itu sendiri)." },
-    { topic: "Bilangan Prima", q: "Satu-satunya bilangan prima yang merupakan bilangan genap adalah ....", opts: ["2", "4", "6", "1"], ans: 0, exp: "Angka 2 adalah satu-satunya bilangan prima genap karena hanya habis dibagi 1 dan 2." },
-    { topic: "KPK & FPB", q: "Faktorisasi prima dari bilangan 36 adalah ....", opts: ["2² × 3²", "2 × 3²", "2² × 3", "2³ × 3"], ans: 0, exp: "36 = 4 × 9 = 2² × 3²." },
-    { topic: "KPK & FPB", q: "KPK dari 12 dan 15 adalah ....", opts: ["60", "30", "45", "180"], ans: 0, exp: "12 = 2² × 3 dan 15 = 3 × 5. KPK = 2² × 3 × 5 = 60." },
-    { topic: "KPK & FPB", q: "FPB dari 28 dan 42 adalah ....", opts: ["14", "7", "21", "84"], ans: 0, exp: "28 = 2² × 7 dan 42 = 2 × 3 × 7. FPB = 2 × 7 = 14." },
-    { topic: "Soal Cerita KPK", q: "Lampu A berkedip setiap 4 detik sekali dan lampu B berkedip setiap 6 detik sekali. Jika pada pukul 08.00.00 keduanya berkedip bersamaan, keduanya akan berkedip bersamaan lagi pada pukul ....", opts: ["08.00.12", "08.00.10", "08.00.24", "08.00.08"], ans: 0, exp: "KPK dari 4 dan 6 adalah 12 detik. Jadi bertemu lagi pukul 08.00.00 + 12 detik = 08.00.12." },
-    { topic: "Soal Cerita KPK", q: "Andi berenang setiap 5 hari sekali, sedangkan Beno berenang setiap 6 hari sekali. Jika mereka berenang bersama pada tanggal 2 Maret, mereka akan berenang bersama lagi pada tanggal ....", opts: ["1 April", "31 Maret", "30 Maret", "2 April"], ans: 0, exp: "KPK(5, 6) = 30 hari. Bulan Maret ada 31 hari: 2 Maret + 30 hari = 32 Maret = 1 April." },
-    { topic: "Soal Cerita FPB", q: "Ibu memiliki 24 kue bolu dan 36 kue lapis. Kue-kue tersebut akan dimasukkan ke dalam piring dengan jumlah setiap jenis kue sama banyak. Jumlah piring terbanyak yang dibutuhkan Ibu adalah ....", opts: ["12 piring", "6 piring", "8 piring", "72 piring"], ans: 0, exp: "Cari FPB dari 24 dan 36. 24 = 2³ × 3, 36 = 2² × 3². FPB = 2² × 3 = 12 piring." },
-    { topic: "Soal Cerita FPB", q: "Sebanyak 30 buku tulis dan 45 pensil akan dibagikan kepada anak yatim dengan bagian yang sama banyak. Banyak pensil yang diterima setiap anak adalah ....", opts: ["3 pensil", "2 pensil", "15 pensil", "5 pensil"], ans: 0, exp: "FPB(30, 45) = 15 anak. Banyak pensil per anak = 45 : 15 = 3 pensil." },
-    { topic: "Kelipatan & Faktor", q: "Faktor persekutuan dari 18 dan 27 adalah ....", opts: ["1, 3, 9", "1, 2, 3, 9", "1, 3, 6, 9", "3, 9, 27"], ans: 0, exp: "Faktor 18 = {1,2,3,6,9,18}, Faktor 27 = {1,3,9,27}. Yang sama adalah 1, 3, dan 9." },
-    { topic: "KPK & FPB", q: "KPK dan FPB dari bilangan 20 dan 30 berturut-turut adalah ....", opts: ["60 dan 10", "10 dan 60", "60 dan 5", "120 dan 10"], ans: 0, exp: "20 = 2² × 5, 30 = 2 × 3 × 5. KPK = 60, FPB = 10." },
-
-    // Bab 4: Membandingkan, Mengurutkan, dan Operasi Hitung Pecahan (38-50)
-    { topic: "Membandingkan Pecahan", q: "Tanda perbandingan yang tepat untuk pecahan 3/4 .... 5/6 adalah ....", opts: ["<", ">", "=", "≥"], ans: 0, exp: "Samakan penyebut menjadi 12: 3/4 = 9/12 dan 5/6 = 10/12. Karena 9/12 < 10/12, maka 3/4 < 5/6." },
-    { topic: "Mengurutkan Pecahan", q: "Urutan pecahan berikut dari yang terkecil ke terbesar yang benar adalah ....", opts: ["1/3; 1/2; 3/4", "3/4; 1/2; 1/3", "1/2; 1/3; 3/4", "1/3; 3/4; 1/2"], ans: 0, exp: "Ubah ke penyebut 12: 1/3 = 4/12, 1/2 = 6/12, 3/4 = 9/12. Urutan terkecil: 1/3; 1/2; 3/4." },
-    { topic: "Pecahan Campuran", q: "Bentuk pecahan campuran dari 17/5 adalah ....", opts: ["3 2/5", "2 7/5", "3 1/5", "4 2/5"], ans: 0, exp: "17 dibagi 5 hasilnya 3 sisa 2, sehingga ditulis 3 2/5." },
-    { topic: "Penjumlahan Pecahan", q: "Hasil dari 3/8 + 4/8 adalah ....", opts: ["7/8", "7/16", "1/8", "12/8"], ans: 0, exp: "Karena penyebut sudah sama, jumlahkan pembilangnya: (3 + 4)/8 = 7/8." },
-    { topic: "Pengurangan Pecahan", q: "Hasil paling sederhana dari 9/10 - 4/10 adalah ....", opts: ["1/2", "5/10", "5/20", "13/10"], ans: 0, exp: "9/10 - 4/10 = 5/10, disederhanakan dengan dibagi 5 menjadi 1/2." },
-    { topic: "Penjumlahan Pecahan", q: "Hasil dari 1/3 + 2/5 adalah ....", opts: ["11/15", "3/8", "3/15", "7/15"], ans: 0, exp: "KPK(3, 5) = 15. 1/3 + 2/5 = 5/15 + 6/15 = 11/15." },
-    { topic: "Pengurangan Pecahan", q: "Hasil dari 5/6 - 1/4 adalah ....", opts: ["7/12", "4/2", "4/12", "9/12"], ans: 0, exp: "KPK(6, 4) = 12. 5/6 - 1/4 = 10/12 - 3/12 = 7/12." },
-    { topic: "Operasi Pecahan Campuran", q: "Hasil dari 2 1/4 + 1 2/3 adalah ....", opts: ["3 11/12", "3 3/7", "3 5/12", "4 1/12"], ans: 0, exp: "(2 + 1) + (1/4 + 2/3) = 3 + (3/12 + 8/12) = 3 11/12." },
-    { topic: "Operasi Pecahan Campuran", q: "Hasil dari 4 3/5 - 2 1/2 adalah ....", opts: ["2 1/10", "2 2/3", "2 4/10", "1 9/10"], ans: 0, exp: "(4 - 2) + (3/5 - 1/2) = 2 + (6/10 - 5/10) = 2 1/10." },
-    { topic: "Soal Cerita Pecahan", q: "Ibu membeli 1/2 kg gula pasir, kemudian membeli lagi 3/4 kg gula pasir. Berat seluruh gula pasir yang dibeli Ibu adalah ....", opts: ["1 1/4 kg", "4/6 kg", "1 1/2 kg", "5/4 kg"], ans: 0, exp: "1/2 + 3/4 = 2/4 + 3/4 = 5/4 = 1 1/4 kg." },
-    { topic: "Soal Cerita Pecahan", q: "Siti memiliki pita sepanjang 2 1/2 meter. Pita tersebut digunakan untuk menghias kado sepanjang 1 1/4 meter. Sisa pita Siti sekarang adalah ....", opts: ["1 1/4 meter", "1 1/2 meter", "3/4 meter", "1 meter"], ans: 0, exp: "2 1/2 - 1 1/4 = 2 2/4 - 1 1/4 = 1 1/4 meter." },
-    { topic: "Soal Cerita Pecahan", q: "Persediaan beras di dapur adalah 3 3/4 kg. Hari ini dimasak sebanyak 1 1/2 kg. Sisa beras yang masih tersedia adalah ....", opts: ["2 1/4 kg", "2 1/2 kg", "1 3/4 kg", "2 2/4 kg"], ans: 0, exp: "3 3/4 - 1 2/4 = 2 1/4 kg." },
-    { topic: "Membandingkan Pecahan", q: "Pecahan berikut yang senilai dengan 2/3 adalah ....", opts: ["8/12", "4/9", "6/12", "10/12"], ans: 0, exp: "Pembilang dan penyebut 2/3 masing-masing dikalikan 4 menghasilkan 8/12." }
-  ]
-};
-
-let currentSubject = '';
-let sessionQuestions = [];
-let userAnswers = [];
-let currentIndex = 0;
-
-function shuffleArray(arr) {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-function startQuiz(subject) {
-  const nameInput = document.getElementById('student-name').value.trim();
-  const classInput = document.getElementById('student-class').value;
-
-  if (!nameInput) {
-    alert('Silakan isi Nama Lengkap Siswa terlebih dahulu ya!');
-    document.getElementById('student-name').focus();
-    return;
-  }
-
-  currentSubject = subject;
-  const rawPool = shuffleArray(BANK_SOAL[subject]).slice(0, 30);
-
-  // Acak urutan pilihan jawaban sambil menjaga indeks jawaban benar
-  sessionQuestions = rawPool.map(item => {
-    const correctText = item.opts[item.ans];
-    const shuffledOpts = shuffleArray(item.opts);
-    const newAnsIndex = shuffledOpts.indexOf(correctText);
-    return {
-      topic: item.topic,
-      q: item.q,
-      opts: shuffledOpts,
-      ans: newAnsIndex,
-      exp: item.exp
-    };
-  });
-
-  userAnswers = new Array(sessionQuestions.length).fill(null);
-  currentIndex = 0;
-
-  const subjectLabel = subject === 'PLBJ' ? 'PLBJ Kelas 5' : 'Matematika Kelas 5';
-  document.getElementById('display-student').textContent = `${nameInput} (${classInput}) • ${subjectLabel}`;
-
-  document.getElementById('home-screen').classList.add('hidden');
-  document.getElementById('result-screen').classList.add('hidden');
-  document.getElementById('quiz-screen').classList.remove('hidden');
-
-  renderQuestion();
-}
-
-function renderQuestion() {
-  const total = sessionQuestions.length;
-  const item = sessionQuestions[currentIndex];
-
-  document.getElementById('q-number').textContent = `Soal ${currentIndex + 1} dari ${total}`;
-  document.getElementById('q-topic').textContent = item.topic;
-  document.getElementById('q-text').textContent = item.q;
-
-  const answeredCount = userAnswers.filter(a => a !== null).length;
-  document.getElementById('progress-bar').style.width = `${(answeredCount / total) * 100}%`;
-
-  const optsContainer = document.getElementById('options-list');
-  optsContainer.innerHTML = '';
-  const letters = ['A', 'B', 'C', 'D'];
-
-  item.opts.forEach((optText, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'option-btn' + (userAnswers[currentIndex] === idx ? ' selected' : '');
-    btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${optText}</span>`;
-    btn.onclick = () => selectOption(idx);
-    optsContainer.appendChild(btn);
-  });
-
-  document.getElementById('btn-prev').disabled = currentIndex === 0;
-
-  if (currentIndex === total - 1) {
-    document.getElementById('btn-next').classList.add('hidden');
-    document.getElementById('btn-finish').classList.remove('hidden');
-  } else {
-    document.getElementById('btn-next').classList.remove('hidden');
-    document.getElementById('btn-finish').classList.add('hidden');
-  }
-
-  renderNumberGrid();
-}
-
-function selectOption(idx) {
-  userAnswers[currentIndex] = idx;
-  renderQuestion();
-}
-
-function prevQuestion() {
-  if (currentIndex > 0) {
-    currentIndex--;
-    renderQuestion();
-  }
-}
-
-function nextQuestion() {
-  if (currentIndex < sessionQuestions.length - 1) {
-    currentIndex++;
-    renderQuestion();
-  }
-}
-
-function jumpTo(idx) {
-  currentIndex = idx;
-  renderQuestion();
-}
-
-function renderNumberGrid() {
-  const grid = document.getElementById('num-grid');
-  grid.innerHTML = '';
-  sessionQuestions.forEach((_, idx) => {
-    const pill = document.createElement('button');
-    pill.className = 'num-pill';
-    if (userAnswers[idx] !== null) pill.classList.add('answered');
-    if (idx === currentIndex) pill.classList.add('active');
-    pill.textContent = idx + 1;
-    pill.onclick = () => jumpTo(idx);
-    grid.appendChild(pill);
-  });
-}
-
-function finishQuiz() {
-  const unanswered = userAnswers.filter(a => a === null).length;
-  if (unanswered > 0) {
-    const ok = confirm(`Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin menyelesaikan latihan sekarang?`);
-    if (!ok) return;
-  }
-
-  let correctCount = 0;
-  sessionQuestions.forEach((item, idx) => {
-    if (userAnswers[idx] === item.ans) correctCount++;
-  });
-
-  const total = sessionQuestions.length;
-  const wrongCount = total - correctCount;
-  const finalScore = Math.round((correctCount / total) * 100);
-
-  const nameInput = document.getElementById('student-name').value.trim();
-  const classInput = document.getElementById('student-class').value;
-  const subjectLabel = currentSubject === 'PLBJ' ? 'PLBJ KELAS 5' : 'MATEMATIKA KELAS 5';
-
-  document.getElementById('res-subject-title').textContent = `HASIL LATIHAN SAS GANJIL - ${subjectLabel}`;
-  document.getElementById('res-student-info').textContent = `${nameInput} • Kelas ${classInput}`;
-  document.getElementById('res-score').textContent = finalScore;
-  document.getElementById('res-correct').textContent = `Benar: ${correctCount}`;
-  document.getElementById('res-wrong').textContent = `Salah: ${wrongCount}`;
-
-  let predicate = 'Tetap Semangat, Ayo Belajar Lagi!';
-  if (finalScore >= 90) predicate = 'Luar Biasa! Siap SAS Ganjil!';
-  else if (finalScore >= 75) predicate = 'Bagus! Pertahankan dan Tingkatkan!';
-  else if (finalScore >= 60) predicate = 'Cukup Baik, Pelajari Lagi Pembahasannya!';
-  document.getElementById('res-predicate').textContent = predicate;
-
-  document.getElementById('quiz-screen').classList.add('hidden');
-  document.getElementById('result-screen').classList.remove('hidden');
-
-  renderReview('all');
-}
-
-function renderReview(filter) {
-  const container = document.getElementById('review-list');
-  container.innerHTML = '';
-  const letters = ['A', 'B', 'C', 'D'];
-
-  document.getElementById('filter-all').className = filter === 'all' ? 'btn btn-primary' : 'btn btn-outline';
-  document.getElementById('filter-wrong').className = filter === 'wrong' ? 'btn btn-primary' : 'btn btn-outline';
-
-  let shownCount = 0;
-  sessionQuestions.forEach((item, idx) => {
-    const userAns = userAnswers[idx];
-    const isCorrect = userAns === item.ans;
-
-    if (filter === 'wrong' && isCorrect) return;
-    shownCount++;
-
-    const div = document.createElement('div');
-    div.className = 'review-item ' + (isCorrect ? 'correct' : 'wrong');
-
-    const userText = userAns !== null ? `${letters[userAns]}. ${item.opts[userAns]}` : 'Tidak dijawab';
-    const correctText = `${letters[item.ans]}. ${item.opts[item.ans]}`;
-
-    div.innerHTML = `
-      <span class="review-status">${isCorrect ? '✓ BENAR' : '✕ SALAH'} • Soal #${idx + 1} (${item.topic})</span>
-      <div style="font-weight: 600; margin-bottom: 8px;">${item.q}</div>
-      <div style="font-size: 0.92rem; margin-bottom: 4px;">Jawabanmu: <strong>${userText}</strong></div>
-      ${!isCorrect ? `<div style="font-size: 0.92rem; color: var(--success);">Jawaban Benar: <strong>${correctText}</strong></div>` : ''}
-      <div class="pembahasan-box"><strong>Pembahasan:</strong> ${item.exp}</div>
-    `;
-    container.appendChild(div);
-  });
-
-  if (shownCount === 0) {
-    container.innerHTML = `<div style="text-align:center; padding: 20px; color: var(--success); font-weight: 700;">Hebat! Tidak ada jawaban yang salah.</div>`;
-  }
-}
-
-function shareWhatsApp() {
-  const nameInput = document.getElementById('student-name').value.trim();
-  const classInput = document.getElementById('student-class').value;
-  const subjectLabel = currentSubject === 'PLBJ' ? 'PLBJ Kelas 5' : 'Matematika Kelas 5';
-  const score = document.getElementById('res-score').textContent;
-  const correct = document.getElementById('res-correct').textContent;
-  const wrong = document.getElementById('res-wrong').textContent;
-
-  const text = `*HASIL LATIHAN SAS GANJIL 2026/2027*\n` +
-               `Nama: ${nameInput}\n` +
-               `Kelas: ${classInput}\n` +
-               `Mata Pelajaran: ${subjectLabel}\n` +
-               `Nilai: *${score}*\n` +
-               `(${correct} | ${wrong})`;
-
-  const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
-  window.open(url, '_blank');
-}
-
-function retrySameSubject() {
-  startQuiz(currentSubject);
-}
-
-function goHome() {
-  document.getElementById('result-screen').classList.add('hidden');
-  document.getElementById('quiz-screen').classList.add('hidden');
-  document.getElementById('home-screen').classList.remove('hidden');
-}
-
-function confirmExit() {
-  if (confirm('Kembali ke menu utama? Progres soal saat ini akan hilang.')) {
-    goHome();
-  }
-}
-</script>
+    <footer class="text-center py-6 text-xs font-bold text-slate-500">
+        Bank Soal IPAS Kelas 5 SD Kurikulum Merdeka (2026/2027) • Cahaya, Ekosistem, Rantai Makanan, Atmosfer & Permukaan Bumi
+    </footer>
+
+    <!-- ================= JAVASCRIPT: BANK 100 SOAL & LOGIKA APLIKASI ================= -->
+    <script>
+        /**
+         * BANK SOAL LENGKAP IPAS KELAS 5 SD KURIKULUM MERDEKA 2026/2027
+         * Total: 100 Soal (4 Sesi x 25 Soal)
+         * Kisi-kisi: Cahaya, Ekosistem, Rantai Makanan, Atmosfer, Permukaan Bumi
+         */
+        const QUESTION_BANK = [
+            // =====================================================================
+            // SESI 1: CAHAYA & ALAT OPTIK SEDERHANA (25 SOAL)
+            // =====================================================================
+            {
+                id: 1, session: 0, topic: "Sifat Cahaya",
+                question: "Ketika senter dinyalakan di ruangan gelap, berkas cahayanya tampak lurus memanjang. Hal ini membuktikan sifat cahaya yaitu ....",
+                options: ["Cahaya dapat dipantulkan", "Cahaya merambat lurus", "Cahaya dapat dibiaskan", "Cahaya dapat diuraikan"],
+                answer: 1,
+                explanation: "Berkas cahaya senter yang lurus menunjukkan bahwa cahaya selalu merambat lurus jika melewati satu medium yang sama."
+            },
+            {
+                id: 2, session: 0, topic: "Sifat Cahaya",
+                question: "Cahaya matahari dapat masuk ke dalam ruang kelas melalui jendela kaca yang bersih. Peristiwa ini membuktikan bahwa cahaya ....",
+                options: ["Menembus benda bening", "Dapat diuraikan", "Tidak dapat dipantulkan", "Menembus benda gelap"],
+                answer: 0,
+                explanation: "Kaca jendela yang bersih merupakan benda bening (transparan) sehingga cahaya matahari dapat menembusnya."
+            },
+            {
+                id: 3, session: 0, topic: "Benda & Cahaya",
+                question: "Benda yang sama sekali tidak dapat ditembus oleh cahaya sehingga membentuk bayangan gelap di belakangnya disebut ....",
+                options: ["Benda bening", "Benda transparan", "Benda gelap (opak)", "Benda berkilau"],
+                answer: 2,
+                explanation: "Benda gelap (opak) seperti tembok, kayu, dan buku tebal tidak dapat ditembus cahaya sehingga menghasilkan bayangan."
+            },
+            {
+                id: 4, session: 0, topic: "Sifat Cahaya",
+                question: "Sebuah pensil yang dimasukkan ke dalam gelas bening berisi air akan terlihat seolah-olah patah atau bengkok. Peristiwa ini terjadi karena cahaya ....",
+                options: ["Merambat lurus", "Dipantulkan", "Dibiaskan", "Diuraikan"],
+                answer: 2,
+                explanation: "Pembiasan cahaya terjadi ketika cahaya merambat melalui dua medium dengan kerapatan berbeda, yaitu dari udara ke air."
+            },
+            {
+                id: 5, session: 0, topic: "Sifat Cahaya",
+                question: "Pelangi sering muncul di langit setelah hujan turun dan matahari bersinar. Pelangi merupakan bukti bahwa cahaya putih matahari dapat ....",
+                options: ["Dibiaskan sempurna", "Diuraikan menjadi berbagai warna", "Diserap oleh awan", "Dipantulkan oleh tanah"],
+                answer: 1,
+                explanation: "Dispersi (penguraian) cahaya terjadi saat cahaya putih matahari diuraikan oleh titik-titik air hujan menjadi warna mejikuhibiniu."
+            },
+            {
+                id: 6, session: 0, topic: "Pemantulan Cahaya",
+                question: "Pemantulan cahaya yang terjadi apabila berkas cahaya mengenai permukaan yang rata, licin, dan mengilap seperti cermin disebut pemantulan ....",
+                options: ["Baur", "Difus", "Teratur", "Acak"],
+                answer: 2,
+                explanation: "Permukaan rata dan mengilap memantulkan berkas cahaya ke satu arah yang teratur sehingga menghasilkan bayangan yang jelas."
+            },
+            {
+                id: 7, session: 0, topic: "Pemantulan Cahaya",
+                question: "Ketika cahaya mengenai permukaan jalan beraspal yang kasar atau permukaan air yang bergelombang, akan terjadi pemantulan ....",
+                options: ["Teratur", "Baur (difus)", "Sempurna", "Lurus"],
+                answer: 1,
+                explanation: "Permukaan yang tidak rata atau kasar memantulkan cahaya ke segala arah sehingga disebut pemantulan baur (difus)."
+            },
+            {
+                id: 8, session: 0, topic: "Cermin",
+                question: "Cermin yang biasa kita gunakan untuk bercermin di kamar memiliki permukaan datar. Sifat bayangan yang dibentuk oleh cermin datar adalah ....",
+                options: ["Nyata, terbalik, diperbesar", "Maya, tegak, sama besar dengan bendanya", "Maya, tegak, diperkecil", "Nyata, tegak, sama besar"],
+                answer: 1,
+                explanation: "Cermin datar menghasilkan bayangan maya (tidak dapat ditangkap layar), tegak, dan ukurannya sama besar dengan benda aslinya."
+            },
+            {
+                id: 9, session: 0, topic: "Cermin",
+                question: "Kaca spion pada sepeda motor dan mobil menggunakan cermin cembung karena cermin cembung memiliki sifat ....",
+                options: ["Memperbesar bayangan benda", "Mempersempit area pandang", "Menghasilkan bayangan tegak dan diperkecil sehingga jangkauan pandang luas", "Membuat bayangan terbalik"],
+                answer: 2,
+                explanation: "Cermin cembung bersifat menyebarkan cahaya (divergen) dan menghasilkan bayangan tegak, maya, serta diperkecil sehingga area di belakang kendaraan terlihat luas."
+            },
+            {
+                id: 10, session: 0, topic: "Cermin",
+                question: "Bagian dalam lampu senter dan lampu depan mobil menggunakan reflektor berbentuk cermin cekung yang berfungsi untuk ....",
+                options: ["Menyerap panas lampu", "Mengumpulkan dan memantulkan cahaya agar lebih terang terarah", "Menguraikan warna cahaya", "Memperkecil sorotan cahaya"],
+                answer: 1,
+                explanation: "Cermin cekung bersifat mengumpulkan cahaya (konvergen) sehingga cahaya lampu senter dapat memancar fokus dan terang."
+            },
+            {
+                id: 11, session: 0, topic: "Alat Optik",
+                question: "Alat optik yang digunakan oleh awak kapal selam untuk mengamati keadaan di permukaan laut dari dalam air adalah ....",
+                options: ["Mikroskop", "Teleskop", "Periskop", "Lup"],
+                answer: 2,
+                explanation: "Periskop memanfaatkan dua buah cermin datar yang dipasang miring 45 derajat untuk memantulkan cahaya dari atas ke mata pengamat di bawah."
+            },
+            {
+                id: 12, session: 0, topic: "Alat Optik",
+                question: "Kaca pembesar atau lup menggunakan lensa cembung yang dapat membantu tukang reparasi jam tangan melihat komponen kecil karena sifatnya ....",
+                options: ["Memperkecil bayangan", "Memperbesar bayangan benda kecil", "Memantulkan cahaya", "Menguraikan warna"],
+                answer: 1,
+                explanation: "Lup menggunakan lensa cembung untuk membentuk bayangan maya, tegak, dan diperbesar dari benda-benda berukuran kecil."
+            },
+            {
+                id: 13, session: 0, topic: "Indra Penglihatan",
+                question: "Bagian mata yang berfungsi mengatur banyak sedikitnya cahaya yang masuk ke dalam mata dengan cara membesar dan mengecil adalah ....",
+                options: ["Kornea", "Pupil", "Retina", "Saraf optik"],
+                answer: 1,
+                explanation: "Pupil akan mengecil saat berada di tempat sangat terang dan membesar saat berada di tempat redup untuk mengatur cahaya yang masuk."
+            },
+            {
+                id: 14, session: 0, topic: "Indra Penglihatan",
+                question: "Bagian mata yang memberi warna pada mata (seperti cokelat, hitam, atau biru) sekaligus mengatur ukuran pupil adalah ....",
+                options: ["Iris (selaput pelangi)", "Lensa mata", "Sklera", "Koroid"],
+                answer: 0,
+                explanation: "Iris adalah bagian berwarna pada mata yang memiliki otot untuk mengatur besar kecilnya lubang pupil."
+            },
+            {
+                id: 15, session: 0, topic: "Indra Penglihatan",
+                question: "Cahaya yang masuk ke mata akan difokuskan oleh lensa mata dan jatuh tepat pada layar penangkap bayangan di bagian belakang mata yang disebut ....",
+                options: ["Kornea", "Iris", "Retina (selaput jala)", "Alis mata"],
+                answer: 2,
+                explanation: "Retina berfungsi menangkap bayangan benda yang dibentuk lensa mata dan mengubahnya menjadi sinyal saraf ke otak."
+            },
+            {
+                id: 16, session: 0, topic: "Indra Penglihatan",
+                question: "Kemampuan lensa mata untuk menebal atau menipis secara otomatis agar bayangan benda jatuh tepat di retina disebut ....",
+                options: ["Daya bias", "Daya akomodasi", "Daya pantul", "Daya dispersi"],
+                answer: 1,
+                explanation: "Daya akomodasi adalah kemampuan lensa mata mencembung (saat melihat dekat) dan memipih (saat melihat jauh)."
+            },
+            {
+                id: 17, session: 0, topic: "Gangguan Penglihatan",
+                question: "Seseorang yang tidak dapat melihat benda-benda yang letaknya jauh dengan jelas (rabun jauh/miopi) dapat ditolong menggunakan kacamata berlensa ....",
+                options: ["Cembung (positif)", "Cekung (negatif)", "Rangkap", "Silinder"],
+                answer: 1,
+                explanation: "Penderita rabun jauh (miopi) dibantu dengan lensa cekung (negatif) agar bayangan benda jauh jatuh tepat di retina."
+            },
+            {
+                id: 18, session: 0, topic: "Gangguan Penglihatan",
+                question: "Kakek membutuhkan kacamata baca untuk membaca koran dari jarak dekat karena menderita rabun dekat (hipermetropi). Kacamata tersebut menggunakan lensa ....",
+                options: ["Cekung", "Cembung", "Datar", "Prisma"],
+                answer: 1,
+                explanation: "Rabun dekat (hipermetropi) ditolong menggunakan kacamata berlensa cembung (positif)."
+            },
+            {
+                id: 19, session: 0, topic: "Sifat Cahaya",
+                question: "Dasar kolam renang yang airnya jernih tampak lebih dangkal daripada kedalaman sebenarnya. Hal ini disebabkan oleh peristiwa ....",
+                options: ["Pemantulan cahaya", "Pembiasan cahaya", "Penyerapan cahaya", "Perambatan lurus cahaya"],
+                answer: 1,
+                explanation: "Cahaya dari dasar kolam yang merambat dari air ke udara mengalami pembiasan menjauhi garis normal sehingga dasar kolam terlihat dangkal."
+            },
+            {
+                id: 20, session: 0, topic: "Sifat Cahaya",
+                question: "Urutan warna pelangi hasil penguraian cahaya putih dari gelombang terpanjang ke terpendek adalah ....",
+                options: ["Ungu, nila, biru, hijau, kuning, jingga, merah", "Merah, jingga, kuning, hijau, biru, nila, ungu", "Merah, kuning, hijau, jingga, biru, ungu, nila", "Hijau, kuning, merah, biru, jingga, nila, ungu"],
+                answer: 1,
+                explanation: "Spektrum warna cahaya tampak disingkat Me-Ji-Ku-Hi-Bi-Ni-U (Merah, Jingga, Kuning, Hijau, Biru, Nila, Ungu)."
+            },
+            {
+                id: 21, session: 0, topic: "Sifat Cahaya",
+                question: "Contoh benda berikut yang termasuk benda bening (transparan) adalah ....",
+                options: ["Karton tebal dan papan kayu", "Kaca jendela dan plastik bening", "Kertas buram dan kain gorden", "Batu bata dan seng"],
+                answer: 1,
+                explanation: "Kaca jendela dan plastik bening meneruskan hampir seluruh cahaya yang mengenainya."
+            },
+            {
+                id: 22, session: 0, topic: "Sifat Cahaya",
+                question: "Benda yang hanya meneruskan sebagian cahaya dan menyebarkan sebagian lainnya sehingga benda di baliknya tampak samar disebut ....",
+                options: ["Benda gelap", "Benda bening", "Benda tembus cahaya (translusen)", "Cermin"],
+                answer: 2,
+                explanation: "Contoh benda tembus cahaya (translusen) adalah kaca buram, kertas minyak, dan kain tipis."
+            },
+            {
+                id: 23, session: 0, topic: "Indra Penglihatan",
+                question: "Bagian luar mata yang berfungsi melindungi bola mata dari debu dan keringat yang mengalir dari dahi adalah ....",
+                options: ["Kornea dan pupil", "Alis mata dan bulu mata", "Retina dan lensa", "Iris dan sklera"],
+                answer: 1,
+                explanation: "Alis mata menahan keringat dari dahi, sedangkan bulu mata menyaring debu dan mengurangi silau cahaya."
+            },
+            {
+                id: 24, session: 0, topic: "Cermin",
+                question: "Dokter gigi menggunakan alat bantu berupa cermin kecil bertangkai untuk memeriksa bagian dalam gigi pasien. Cermin yang digunakan dokter gigi adalah cermin ....",
+                options: ["Datar", "Cembung", "Cekung", "Prisma"],
+                answer: 2,
+                explanation: "Cermin cekung digunakan dokter gigi karena dapat menghasilkan bayangan gigi yang lebih besar dan jelas saat didekatkan."
+            },
+            {
+                id: 25, session: 0, topic: "Sifat Cahaya",
+                question: "Pada siang hari yang terik, bayangan tubuh kita di bawah sinar matahari terlihat pendek, sedangkan pada sore hari bayangan terlihat panjang. Hal ini membuktikan bahwa ....",
+                options: ["Cahaya matahari berbelok saat sore", "Cahaya merambat lurus dan terhalang oleh tubuh kita", "Tubuh kita memancarkan cahaya", "Cahaya matahari menembus tubuh"],
+                answer: 1,
+                explanation: "Bayangan terbentuk karena cahaya merambat lurus dan tidak dapat menembus tubuh kita yang merupakan benda gelap."
+            },
+
+            // =====================================================================
+            // SESI 2: EKOSISTEM & KOMPONENNYA (25 SOAL)
+            // =====================================================================
+            {
+                id: 26, session: 1, topic: "Pengertian Ekosistem",
+                question: "Hubungan timbal balik yang saling memengaruhi antara makhluk hidup dengan lingkungan sekitarnya disebut ....",
+                options: ["Populasi", "Komunitas", "Ekosistem", "Habitat"],
+                answer: 2,
+                explanation: "Ekosistem adalah kesatuan interaksi timbal balik antara komponen biotik (makhluk hidup) dan komponen abiotik (benda tak hidup)."
+            },
+            {
+                id: 27, session: 1, topic: "Komponen Ekosistem",
+                question: "Berikut ini yang merupakan kelompok komponen biotik dalam sebuah ekosistem sawah adalah ....",
+                options: ["Air, tanah, cahaya matahari, dan udara", "Tanaman padi, katak, belalang, dan ular", "Batu, lumpur, suhu udara, dan padi", "Pupuk, air irigasi, cacing, dan udara"],
+                answer: 1,
+                explanation: "Komponen biotik adalah semua makhluk hidup dalam ekosistem, seperti tumbuhan (padi) dan hewan (katak, belalang, ular)."
+            },
+            {
+                id: 28, session: 1, topic: "Komponen Ekosistem",
+                question: "Cahaya matahari, air, udara, suhu, dan kelembapan tanah di dalam ekosistem termasuk ke dalam komponen ....",
+                options: ["Biotik", "Abiotik", "Produsen", "Konsumen"],
+                answer: 1,
+                explanation: "Komponen abiotik adalah komponen fisik dan kimia tak hidup yang mendukung kehidupan makhluk hidup di ekosistem."
+            },
+            {
+                id: 29, session: 1, topic: "Satuan Ekosistem",
+                question: "Seekor burung elang yang sedang terbang sendirian di atas bukit disebut sebagai satu ....",
+                options: ["Populasi", "Komunitas", "Individu", "Ekosistem"],
+                answer: 2,
+                explanation: "Individu adalah satu makhluk hidup tunggal, misalnya seekor burung elang atau sebatang pohon mangga."
+            },
+            {
+                id: 30, session: 1, topic: "Satuan Ekosistem",
+                question: "Kumpulan 20 ekor ikan mujair yang hidup bersama di dalam sebuah kolam pada waktu yang sama disebut ....",
+                options: ["Individu", "Populasi", "Komunitas", "Bioma"],
+                answer: 1,
+                explanation: "Populasi adalah kumpulan individu sejenis (spesies sama) yang menempati suatu daerah tertentu pada waktu yang sama."
+            },
+            {
+                id: 31, session: 1, topic: "Satuan Ekosistem",
+                question: "Di padang rumput terdapat populasi zebra, populasi singa, populasi jerapah, dan populasi rumput yang hidup berdampingan. Kumpulan berbagai populasi ini disebut ....",
+                options: ["Individu", "Habitat", "Komunitas", "Populasi besar"],
+                answer: 2,
+                explanation: "Komunitas adalah kumpulan seluruh populasi makhluk hidup yang berbeda jenis dan hidup bersama di suatu lingkungan."
+            },
+            {
+                id: 32, session: 1, topic: "Jenis Ekosistem",
+                question: "Ekosistem yang terbentuk secara alami tanpa campur tangan manusia adalah ....",
+                options: ["Sawah, waduk, dan akuarium", "Hutan hujan tropis, laut, dan sungai", "Kebun teh, kolam ikan, dan taman kota", "Bendungan, tambak udang, dan ladang jagung"],
+                answer: 1,
+                explanation: "Hutan hujan tropis, laut, sungai, dan gurun merupakan ekosistem alami yang terbentuk oleh alam."
+            },
+            {
+                id: 33, session: 1, topic: "Jenis Ekosistem",
+                question: "Manakah di bawah ini yang termasuk contoh ekosistem buatan manusia?",
+                options: ["Terumbu karang dan rawa", "Danau Toba dan padang sabana", "Sawah, bendungan, dan akuarium", "Hutan bakau dan sungai"],
+                answer: 2,
+                explanation: "Sawah, bendungan, dan akuarium sengaja dibuat serta dikelola manusia untuk memenuhi kebutuhan tertentu."
+            },
+            {
+                id: 34, session: 1, topic: "Simbiosis",
+                question: "Hubungan erat antara dua makhluk hidup berbeda jenis yang saling menguntungkan kedua belah pihak disebut simbiosis ....",
+                options: ["Parasitisme", "Komensalisme", "Mutualisme", "Kompetisi"],
+                answer: 2,
+                explanation: "Pada simbiosis mutualisme, kedua makhluk hidup yang berinteraksi sama-sama mendapatkan keuntungan."
+            },
+            {
+                id: 35, session: 1, topic: "Simbiosis",
+                question: "Kupu-kupu mengisap nektar dari bunga, sedangkan bunga terbantu proses penyerbukannya oleh kupu-kupu. Hubungan ini merupakan contoh simbiosis ....",
+                options: ["Mutualisme", "Komensalisme", "Parasitisme", "Amensalisme"],
+                answer: 0,
+                explanation: "Kupu-kupu mendapat makanan (nektar) dan bunga terbantu penyerbukannya, sehingga keduanya untung (mutualisme)."
+            },
+            {
+                id: 36, session: 1, topic: "Simbiosis",
+                question: "Tanaman anggrek yang menempel pada batang pohon mangga untuk mendapatkan cahaya matahari tanpa merugikan pohon mangga merupakan contoh simbiosis ....",
+                options: ["Mutualisme", "Komensalisme", "Parasitisme", "Predasi"],
+                answer: 1,
+                explanation: "Simbiosis komensalisme terjadi ketika satu pihak diuntungkan (anggrek) dan pihak lain tidak diuntungkan maupun dirugikan (pohon mangga)."
+            },
+            {
+                id: 37, session: 1, topic: "Simbiosis",
+                question: "Ikan remora yang berenang di dekat ikan hiu untuk mendapatkan sisa-sisa makanan dan perlindungan, sementara ikan hiu tidak terganggu, adalah contoh simbiosis ....",
+                options: ["Parasitisme", "Mutualisme", "Komensalisme", "Netralisme"],
+                answer: 2,
+                explanation: "Ikan remora memperoleh keuntungan, sedangkan ikan hiu tidak dirugikan maupun diuntungkan (komensalisme)."
+            },
+            {
+                id: 38, session: 1, topic: "Simbiosis",
+                question: "Tumbuhan benalu yang hidup menempel pada pohon jambu dan menyerap sari makanan dari pohon jambu hingga merugikannya merupakan contoh simbiosis ....",
+                options: ["Mutualisme", "Komensalisme", "Parasitisme", "Saprotrof"],
+                answer: 2,
+                explanation: "Pada simbiosis parasitisme, satu pihak untung (benalu mendapat sari makanan) dan pihak inang dirugikan (pohon jambu kekurangan nutrisi)."
+            },
+            {
+                id: 39, session: 1, topic: "Simbiosis",
+                question: "Contoh lain dari simbiosis parasitisme yang terjadi pada hewan adalah ....",
+                options: ["Burung jalak memakan kutu di punggung kerbau", "Kutu rambut atau caplak yang mengisap darah anjing", "Ikan badut berlindung di anemon laut", "Lebah madu hinggap di bunga matahari"],
+                answer: 1,
+                explanation: "Caplak atau kutu mengisap darah anjing sehingga kutu untung dan anjing dirugikan (gatal/kurang darah)."
+            },
+            {
+                id: 40, session: 1, topic: "Simbiosis",
+                question: "Burung jalak yang hinggap di punggung kerbau untuk memakan kutu kerbau menguntungkan kerbau karena rasa gatalnya hilang. Hubungan ini disebut ....",
+                options: ["Simbiosis parasitisme", "Simbiosis komensalisme", "Simbiosis mutualisme", "Rantai makanan"],
+                answer: 2,
+                explanation: "Burung jalak kenyang memakan kutu, dan kerbau bebas dari kutu. Keduanya saling diuntungkan (mutualisme)."
+            },
+            {
+                id: 41, session: 1, topic: "Adaptasi Makhluk Hidup",
+                question: "Tumbuhan kaktus memiliki daun berbentuk duri dan batang tebal berlapis lilin sebagai bentuk penyesuaian diri di ekosistem ....",
+                options: ["Hutan hujan tropis", "Rawa gambut", "Gurun pasir yang kering", "Pantai berlumpur"],
+                answer: 2,
+                explanation: "Daun berduri mengurangi penguapan air, dan batang tebal menyimpan cadangan air di gurun yang panas dan kering."
+            },
+            {
+                id: 42, session: 1, topic: "Adaptasi Makhluk Hidup",
+                question: "Tumbuhan teratai hidup mengapung di ekosistem air tawar dan memiliki daun yang lebar serta tipis dengan tujuan untuk ....",
+                options: ["Menyimpan cadangan air", "Mempercepat penguapan air dan mengapung", "Melindungi diri dari ikan", "Menangkap serangga"],
+                answer: 1,
+                explanation: "Daun teratai yang lebar dan tipis mempercepat penguapan (transpirasi) dan membantu daun mengapung di permukaan air."
+            },
+            {
+                id: 43, session: 1, topic: "Adaptasi Makhluk Hidup",
+                question: "Pohon bakau di ekosistem pantai memiliki akar tunjang yang kuat dan mencuat ke permukaan air untuk ....",
+                options: ["Menyimpan buah", "Menahan hempasan ombak dan membantu bernapas saat pasang", "Menarik burung laut", "Mengurangi penguapan"],
+                answer: 1,
+                explanation: "Akar bakau yang kuat menahan abrasi ombak laut sekaligus memiliki akar napas untuk mengambil oksigen."
+            },
+            {
+                id: 44, session: 1, topic: "Komponen Ekosistem",
+                question: "Jika komponen abiotik berupa air di suatu ekosistem kolam mengering akibat kemarau panjang, dampak yang terjadi pada komponen biotik adalah ....",
+                options: ["Populasi ikan meningkat pesat", "Ikan dan tumbuhan air akan mati atau berpindah", "Tidak ada perubahan apa pun", "Katak berubah menjadi hewan gurun"],
+                answer: 1,
+                explanation: "Komponen abiotik sangat memengaruhi kelangsungan hidup komponen biotik. Tanpa air, ikan dan tumbuhan air tidak dapat bertahan hidup."
+            },
+            {
+                id: 45, session: 1, topic: "Interaksi Ekosistem",
+                question: "Singa dan hyena di padang sabana sama-sama memburu zebra sebagai makanannya. Interaksi antara singa dan hyena dalam memperebutkan makanan disebut ....",
+                options: ["Mutualisme", "Komensalisme", "Kompetisi (persaingan)", "Simbiosis"],
+                answer: 2,
+                explanation: "Kompetisi terjadi ketika dua makhluk hidup bersaing memperebutkan sumber daya yang sama (makanan, wilayah, atau pasangan)."
+            },
+            {
+                id: 46, session: 1, topic: "Interaksi Ekosistem",
+                question: "Hubungan antara kucing yang memangsa tikus di lingkungan rumah atau sawah disebut peristiwa ....",
+                options: ["Predasi", "Komensalisme", "Mutualisme", "Parasitisme"],
+                answer: 0,
+                explanation: "Predasi adalah hubungan antara pemangsa (predator, yaitu kucing) dan hewan yang dimangsa (prey, yaitu tikus)."
+            },
+            {
+                id: 47, session: 1, topic: "Jenis Ekosistem",
+                question: "Ekosistem darat yang didominasi oleh hamparan rumput luas dengan diselingi beberapa pohon akasia yang tumbuh menyebar disebut ....",
+                options: ["Tundra", "Taiga", "Sabana", "Hutan bakau"],
+                answer: 2,
+                explanation: "Sabana (savana) adalah padang rumput yang diselingi pepohonan seperti akasia dan palem, banyak ditemukan di Nusa Tenggara Timur."
+            },
+            {
+                id: 48, session: 1, topic: "Simbiosis",
+                question: "Tali putri merupakan tumbuhan berwarna kuning jingga seperti mi yang melilit tumbuhan inang dan mengisap sarinya. Tali putri berinteraksi secara ....",
+                options: ["Mutualisme", "Komensalisme", "Parasitisme", "Predasi"],
+                answer: 2,
+                explanation: "Tali putri tidak memiliki klorofil sehingga mengambil makanan langsung dari tumbuhan inang dan merugikannya (parasitisme)."
+            },
+            {
+                id: 49, session: 1, topic: "Komponen Ekosistem",
+                question: "Cahaya matahari merupakan komponen abiotik terpenting di bumi karena menjadi sumber energi utama bagi tumbuhan hijau untuk melakukan ....",
+                options: ["Respirasi", "Fotosintesis", "Penguapan", "Penyerbukan"],
+                answer: 1,
+                explanation: "Tumbuhan hijau membutuhkan energi cahaya matahari untuk mengubah air dan karbon dioksida menjadi makanan (glukosa) dan oksigen melalui fotosintesis."
+            },
+            {
+                id: 50, session: 1, topic: "Keseimbangan Ekosistem",
+                question: "Tindakan manusia yang dapat merusak keseimbangan ekosistem sungai adalah ....",
+                options: ["Menanam pohon di bantaran sungai", "Membuang limbah pabrik dan sampah plastik ke sungai", "Melakukan tebang pilih di hulu sungai", "Membuat daerah resapan air"],
+                answer: 1,
+                explanation: "Limbah beracun dan sampah mencemari air sungai sehingga meracuni ikan serta merusak ekosistem perairan."
+            },
+
+            // =====================================================================
+            // SESI 3: RANTAI MAKANAN & JARING-JARING MAKANAN (25 SOAL)
+            // =====================================================================
+            {
+                id: 51, session: 2, topic: "Rantai Makanan",
+                question: "Peristiwa makan dan dimakan antar makhluk hidup dengan urutan tertentu di dalam suatu ekosistem disebut ....",
+                options: ["Simbiosis", "Rantai makanan", "Adaptasi", "Metamorfosis"],
+                answer: 1,
+                explanation: "Rantai makanan adalah perjalanan peristiwa makan dan dimakan dengan urutan tertentu dari produsen hingga pengurai."
+            },
+            {
+                id: 52, session: 2, topic: "Peran dalam Rantai Makanan",
+                question: "Makhluk hidup yang mampu membuat makanannya sendiri melalui proses fotosintesis sehingga berperan sebagai produsen adalah ....",
+                options: ["Jamur dan bakteri", "Tumbuhan hijau dan fitoplankton", "Belalang dan ulat", "Elang dan harimau"],
+                answer: 1,
+                explanation: "Tumbuhan hijau di darat dan fitoplankton di perairan memiliki klorofil untuk berfotosintesis sehingga berperan sebagai produsen."
+            },
+            {
+                id: 53, session: 2, topic: "Peran dalam Rantai Makanan",
+                question: "Hewan pemakan tumbuhan (herbivora) yang memakan langsung produsen dalam rantai makanan menempati kedudukan sebagai ....",
+                options: ["Produsen", "Konsumen tingkat I (primer)", "Konsumen tingkat II (sekunder)", "Pengurai"],
+                answer: 1,
+                explanation: "Konsumen tingkat I adalah hewan herbivora atau omnivora yang memperoleh energi langsung dengan memakan produsen."
+            },
+            {
+                id: 54, session: 2, topic: "Peran dalam Rantai Makanan",
+                question: "Perhatikan rantai makanan berikut: Rumput → Kelinci → Ular → Elang. Makhluk hidup yang berperan sebagai konsumen tingkat II adalah ....",
+                options: ["Rumput", "Kelinci", "Ular", "Elang"],
+                answer: 2,
+                explanation: "Rumput = produsen, Kelinci = konsumen tingkat I, Ular = konsumen tingkat II, dan Elang = konsumen tingkat III (puncak)."
+            },
+            {
+                id: 55, session: 2, topic: "Peran dalam Rantai Makanan",
+                question: "Jamur dan bakteri pengurai di dalam tanah memiliki peran sangat penting dalam rantai makanan, yaitu sebagai ....",
+                options: ["Produsen utama", "Konsumen puncak", "Dekomposer (pengurai) sisa makhluk hidup yang telah mati", "Pemangsa hewan herbivora"],
+                answer: 2,
+                explanation: "Dekomposer menguraikan bangkai tumbuhan dan hewan menjadi zat hara yang menyuburkan tanah bagi produsen."
+            },
+            {
+                id: 56, session: 2, topic: "Rantai Makanan Sawah",
+                question: "Urutan rantai makanan yang tepat pada ekosistem sawah adalah ....",
+                options: ["Padi → Ular → Tikus → Elang", "Padi → Tikus → Ular → Elang", "Tikus → Padi → Elang → Ular", "Elang → Ular → Tikus → Padi"],
+                answer: 1,
+                explanation: "Padi (produsen) dimakan tikus (konsumen I), tikus dimakan ular (konsumen II), dan ular dimakan elang (konsumen III)."
+            },
+            {
+                id: 57, session: 2, topic: "Rantai Makanan Laut",
+                question: "Pada ekosistem laut, makhluk hidup mikroskopis yang berperan sebagai produsen utama adalah ....",
+                options: ["Ikan teri", "Zooplankton", "Fitoplankton", "Udang kecil"],
+                answer: 2,
+                explanation: "Fitoplankton adalah tumbuhan air berukuran mikroskopis yang berfotosintesis dan menjadi sumber makanan utama di laut."
+            },
+            {
+                id: 58, session: 2, topic: "Rantai Makanan Laut",
+                question: "Perhatikan rantai makanan laut: Fitoplankton → Zooplankton → Ikan kecil → Ikan tuna → Hiu. Konsumen tingkat III pada rantai makanan tersebut adalah ....",
+                options: ["Zooplankton", "Ikan kecil", "Ikan tuna", "Hiu"],
+                answer: 2,
+                explanation: "Fitoplankton (produsen) → Zooplankton (konsumen I) → Ikan kecil (konsumen II) → Ikan tuna (konsumen III) → Hiu (konsumen IV)."
+            },
+            {
+                id: 59, session: 2, topic: "Dampak Perubahan Populasi",
+                question: "Dalam rantai makanan Padi → Belalang → Katak → Ular, apabila populasi katak menurun drastis karena diburu manusia, maka yang akan terjadi adalah ....",
+                options: ["Populasi belalang menurun dan padi tumbuh subur", "Populasi belalang meningkat pesat dan hasil panen padi menurun", "Populasi ular meningkat pesat", "Tidak terjadi perubahan apa pun di sawah"],
+                answer: 1,
+                explanation: "Jika katak berkurang, pemangsa belalang hilang sehingga populasi belalang meledak dan memakan banyak tanaman padi."
+            },
+            {
+                id: 60, session: 2, topic: "Dampak Perubahan Populasi",
+                question: "Masih pada rantai makanan Padi → Tikus → Ular → Elang. Jika ular banyak diburu untuk diambil kulitnya, akibat yang langsung dirasakan petani adalah ....",
+                options: ["Hama tikus merajalela dan merusak tanaman padi", "Populasi elang bertambah banyak", "Tanaman padi bebas dari hama", "Populasi tikus ikut punah"],
+                answer: 0,
+                explanation: "Ular adalah pemangsa alami tikus. Jika ular berkurang, tikus berkembang biak tak terkendali dan merusak padi."
+            },
+            {
+                id: 61, session: 2, topic: "Jaring-Jaring Makanan",
+                question: "Kumpulan dari beberapa rantai makanan yang saling berhubungan dan tumpang tindih dalam suatu ekosistem disebut ....",
+                options: ["Piramida energi", "Jaring-jaring makanan", "Simbiosis ekosistem", "Siklus air"],
+                answer: 1,
+                explanation: "Di alam, satu jenis makhluk hidup tidak hanya memakan satu jenis makanan saja, sehingga membentuk jaring-jaring makanan."
+            },
+            {
+                id: 62, session: 2, topic: "Aliran Energi",
+                question: "Sumber energi awal yang menggerakkan seluruh aliran energi pada rantai makanan di bumi berasal dari ....",
+                options: ["Bumi", "Air laut", "Cahaya matahari", "Angin"],
+                answer: 2,
+                explanation: "Energi cahaya matahari ditangkap produsen saat fotosintesis, lalu mengalir ke konsumen I, konsumen II, dan seterusnya."
+            },
+            {
+                id: 63, session: 2, topic: "Aliran Energi",
+                question: "Pada rantai makanan, energi berpindah dari produsen ke konsumen tingkat I, lalu ke konsumen tingkat II. Semakin tinggi tingkatan konsumen, jumlah energi yang diperoleh akan ....",
+                options: ["Semakin besar", "Semakin berkurang", "Selalu sama rata", "Berlipat ganda"],
+                answer: 1,
+                explanation: "Sebagian energi digunakan makhluk hidup untuk bergerak, tumbuh, dan panas tubuh, sehingga energi yang diteruskan ke tingkat berikutnya makin berkurang."
+            },
+            {
+                id: 64, session: 2, topic: "Piramida Makanan",
+                question: "Dalam sebuah piramida makanan yang seimbang, kelompok makhluk hidup yang menempati bagian dasar (paling bawah dan jumlahnya paling banyak) adalah ....",
+                options: ["Konsumen puncak", "Konsumen tingkat II", "Konsumen tingkat I", "Produsen"],
+                answer: 3,
+                explanation: "Produsen harus memiliki jumlah populasi dan biomassa paling besar agar mampu mencukupi kebutuhan makanan tingkat di atasnya."
+            },
+            {
+                id: 65, session: 2, topic: "Piramida Makanan",
+                question: "Bagian puncak (paling atas) pada piramida makanan ditempati oleh konsumen puncak yang jumlah populasinya ....",
+                options: ["Paling banyak", "Paling sedikit", "Sama dengan produsen", "Tidak terbatas"],
+                answer: 1,
+                explanation: "Konsumen puncak (seperti elang, harimau, atau hiu) menempati puncak piramida dengan jumlah populasi paling sedikit."
+            },
+            {
+                id: 66, session: 2, topic: "Rantai Makanan Hutan",
+                question: "Perhatikan rantai makanan di ekosistem hutan: Daun tumbuhan → Ulat → Burung pipit → Ular pohon. Jika populasi burung pipit meningkat, maka ....",
+                options: ["Populasi ulat berkurang dan daun tumbuhan lebih rimbun", "Populasi ulat meningkat tajam", "Ular pohon kekurangan makanan", "Daun tumbuhan habis dimakan ulat"],
+                answer: 0,
+                explanation: "Bertambahnya burung pipit menyebabkan lebih banyak ulat yang dimakan, sehingga populasi ulat turun dan tumbuhan tumbuh subur."
+            },
+            {
+                id: 67, session: 2, topic: "Peran dalam Rantai Makanan",
+                question: "Hewan berikut yang termasuk kelompok konsumen tingkat I (herbivora) adalah ....",
+                options: ["Harimau, singa, dan serigala", "Sapi, kelinci, dan ulat daun", "Elang, ular, dan buaya", "Katak, ikan hiu, dan laba-laba"],
+                answer: 1,
+                explanation: "Sapi, kelinci, dan ulat daun memakan tumbuhan secara langsung sehingga berperan sebagai konsumen tingkat I."
+            },
+            {
+                id: 68, session: 2, topic: "Peran dalam Rantai Makanan",
+                question: "Ayam memakan biji-bijian (tumbuhan) sekaligus memakan cacing dan belalang. Berdasarkan jenis makanannya, ayam tergolong hewan ....",
+                options: ["Herbivora", "Karnivora", "Omnivora", "Dekomposer"],
+                answer: 2,
+                explanation: "Omnivora adalah hewan pemakan tumbuhan maupun hewan lain, sehingga dapat menempati lebih dari satu tingkat konsumen."
+            },
+            {
+                id: 69, session: 2, topic: "Rantai Makanan Kebun",
+                question: "Di kebun sayur terdapat sawi, ulat, ayam, dan musang. Urutan rantai makanan yang benar di kebun tersebut adalah ....",
+                options: ["Sawi → Ayam → Ulat → Musang", "Sawi → Ulat → Ayam → Musang", "Ulat → Sawi → Musang → Ayam", "Musang → Ayam → Ulat → Sawi"],
+                answer: 1,
+                explanation: "Sawi (produsen) dimakan ulat (konsumen I), ulat dimakan ayam (konsumen II), dan ayam dimakan musang (konsumen III)."
+            },
+            {
+                id: 70, session: 2, topic: "Peran Dekomposer",
+                question: "Apa yang akan terjadi di bumi apabila semua pengurai (bakteri dan jamur) musnah?",
+                options: ["Tanah menjadi sangat subur", "Bangkai makhluk hidup dan sampah organik akan menumpuk dan tidak membusuk", "Tumbuhan tumbuh lebih cepat", "Rantai makanan berjalan lebih lancar"],
+                answer: 1,
+                explanation: "Tanpa dekomposer, sisa makhluk hidup yang mati tidak akan terurai menjadi zat hara sehingga sampah organik menumpuk dan tanah menjadi miskin nutrisi."
+            },
+            {
+                id: 71, session: 2, topic: "Rantai Makanan Padang Rumput",
+                question: "Pada ekosistem padang rumput: Rumput → Zebra → Singa. Jika rumput mengalami kekeringan hebat dan mati, dampak yang terjadi adalah ....",
+                options: ["Populasi zebra meningkat", "Populasi zebra dan singa akan menurun karena kekurangan sumber makanan", "Populasi singa bertambah banyak", "Zebra memakan singa"],
+                answer: 1,
+                explanation: "Ketika produsen (rumput) mati, zebra kehilangan makanan sehingga berkurang, dan singa pun ikut kekurangan mangsa."
+            },
+            {
+                id: 72, session: 2, topic: "Rantai Makanan Kolam",
+                question: "Rantai makanan yang terjadi di ekosistem kolam air tawar adalah ....",
+                options: ["Lumut → Ikan kecil → Ikan gabus → Burung bangau", "Ikan gabus → Lumut → Ikan kecil → Bangau", "Bangau → Ikan gabus → Lumut → Ikan kecil", "Lumut → Burung bangau → Ikan kecil → Ikan gabus"],
+                answer: 0,
+                explanation: "Lumut berperan sebagai produsen di kolam, dimakan ikan kecil (konsumen I), dimakan ikan gabus (konsumen II), lalu dimakan bangau (konsumen III)."
+            },
+            {
+                id: 73, session: 2, topic: "Jaring-Jaring Makanan",
+                question: "Perbedaan utama antara rantai makanan dan jaring-jaring makanan adalah ....",
+                options: ["Rantai makanan hanya terjadi di laut, jaring makanan di darat", "Rantai makanan merupakan satu jalur lurus, sedangkan jaring-jaring makanan gabungan dari banyak rantai makanan", "Jaring-jaring makanan tidak memiliki produsen", "Rantai makanan tidak memiliki pengurai"],
+                answer: 1,
+                explanation: "Rantai makanan menggambarkan satu alur makan-dimakan tunggal, sedangkan jaring-jaring makanan menunjukkan hubungan makan-dimakan yang kompleks."
+            },
+            {
+                id: 74, session: 2, topic: "Keseimbangan Rantai Makanan",
+                question: "Penggunaan pestisida kimia secara berlebihan di sawah dapat merusak rantai makanan karena ....",
+                options: ["Menyuburkan tanah selamanya", "Ikut membunuh predator alami hama seperti katak, burung, dan laba-laba", "Membuat padi kebal dari segala penyakit", "Menambah populasi ikan di sawah"],
+                answer: 1,
+                explanation: "Pestisida berlebihan meracuni ekosistem sawah dan membunuh hewan pemangsa alami hama sehingga keseimbangan ekosistem terganggu."
+            },
+            {
+                id: 75, session: 2, topic: "Peran dalam Rantai Makanan",
+                question: "Cacing tanah, keluwing, dan kutu kayu yang memakan serpihan daun kering serta sisa makhluk hidup membusuk disebut juga sebagai ....",
+                options: ["Produsen", "Detritivor (pemakan bangkai/serpihan organik)", "Herbivora", "Karnivora puncak"],
+                answer: 1,
+                explanation: "Detritivor adalah organisme yang memakan remah-remah atau serpihan sisa makhluk hidup yang telah mati (detritus)."
+            },
+
+            // =====================================================================
+            // SESI 4: ATMOSFER & PERMUKAAN BUMI (25 SOAL)
+            // =====================================================================
+            {
+                id: 76, session: 3, topic: "Atmosfer Bumi",
+                question: "Lapisan selimut gas atau udara yang menyelimuti planet Bumi dan berfungsi melindungi makhluk hidup dari radiasi matahari adalah ....",
+                options: ["Litosfer", "Hidrosfer", "Atmosfer", "Biosfer"],
+                answer: 2,
+                explanation: "Atmosfer adalah lapisan udara yang menyelimuti bumi, menyediakan oksigen, dan melindungi bumi dari sinar berbahaya serta benda langit."
+            },
+            {
+                id: 77, session: 3, topic: "Lapisan Atmosfer",
+                question: "Lapisan atmosfer paling bawah yang paling dekat dengan permukaan bumi dan menjadi tempat terjadinya peristiwa cuaca seperti hujan, angin, dan petir adalah ....",
+                options: ["Troposfer", "Stratosfer", "Mesosfer", "Termosfer"],
+                answer: 0,
+                explanation: "Troposfer adalah lapisan atmosfer terbawah (0–12 km) tempat makhluk hidup bernapas dan terjadinya segala fenomena cuaca."
+            },
+            {
+                id: 78, session: 3, topic: "Lapisan Atmosfer",
+                question: "Pesawat terbang komersial sering terbang di bagian bawah lapisan stratosfer karena ....",
+                options: ["Banyak awan badai dan hujan deras", "Udaranya tenang, stabil, dan bebas dari gangguan cuaca/awan badai", "Paling dekat dengan luar angkasa", "Suhunya sangat panas membakar"],
+                answer: 1,
+                explanation: "Lapisan stratosfer memiliki kondisi udara yang kering dan tenang tanpa awan badai sehingga aman untuk penerbangan."
+            },
+            {
+                id: 79, session: 3, topic: "Lapisan Ozon",
+                question: "Di dalam lapisan stratosfer terdapat lapisan ozon (O3) yang sangat penting bagi kehidupan di bumi karena berfungsi untuk ....",
+                options: ["Menghasilkan hujan es", "Menyerap sebagian besar radiasi sinar ultraviolet (UV) berbahaya dari matahari", "Memantulkan gelombang radio", "Membakar meteor yang jatuh"],
+                answer: 1,
+                explanation: "Lapisan ozon berperan sebagai perisai bumi yang menyerap sinar ultraviolet (UV) agar tidak merusak kulit dan makhluk hidup."
+            },
+            {
+                id: 80, session: 3, topic: "Lapisan Atmosfer",
+                question: "Lapisan atmosfer yang sangat dingin dan berfungsi membakar serta mengikis batuan meteor yang jatuh menuju bumi sehingga terlihat sebagai 'bintang jatuh' adalah ....",
+                options: ["Troposfer", "Stratosfer", "Mesosfer", "Eksosfer"],
+                answer: 2,
+                explanation: "Mesosfer adalah lapisan atmosfer ketiga yang menjadi pelindung bumi dari jatuhan meteor dengan membakarnya akibat gesekan udara."
+            },
+            {
+                id: 81, session: 3, topic: "Lapisan Atmosfer",
+                question: "Lapisan atmosfer yang memiliki suhu sangat tinggi, terdapat lapisan ionosfer pemantul gelombang radio, serta tempat munculnya cahaya indah aurora adalah ....",
+                options: ["Troposfer", "Stratosfer", "Mesosfer", "Termosfer"],
+                answer: 3,
+                explanation: "Termosfer (ionosfer) memiliki suhu sangat panas, memantulkan gelombang komunikasi radio, dan menjadi tempat terjadinya aurora."
+            },
+            {
+                id: 82, session: 3, topic: "Lapisan Atmosfer",
+                question: "Lapisan atmosfer paling luar yang berbatasan langsung dengan ruang angkasa dan menjadi tempat mengorbitnya satelit buatan adalah ....",
+                options: ["Eksosfer", "Mesosfer", "Troposfer", "Stratosfer"],
+                answer: 0,
+                explanation: "Eksosfer adalah lapisan terluar atmosfer dengan gaya gravitasi bumi yang sangat lemah, tempat satelit cuaca dan komunikasi mengorbit."
+            },
+            {
+                id: 83, session: 3, topic: "Lapisan Atmosfer",
+                question: "Urutan lapisan atmosfer bumi dari yang paling bawah (dekat permukaan bumi) hingga paling atas (luar angkasa) adalah ....",
+                options: [
+                    "Troposfer - Stratosfer - Mesosfer - Termosfer - Eksosfer",
+                    "Eksosfer - Termosfer - Mesosfer - Stratosfer - Troposfer",
+                    "Stratosfer - Troposfer - Mesosfer - Eksosfer - Termosfer",
+                    "Troposfer - Mesosfer - Stratosfer - Termosfer - Eksosfer"
+                ],
+                answer: 0,
+                explanation: "Urutan lapisan atmosfer dari bawah ke atas adalah Troposfer, Stratosfer, Mesosfer, Termosfer, dan Eksosfer."
+            },
+            {
+                id: 84, session: 3, topic: "Cuaca & Iklim",
+                question: "Keadaan atmosfer di suatu tempat tertentu dalam jangka waktu yang singkat dan dapat berubah-ubah setiap jam atau hari disebut ....",
+                options: ["Iklim", "Musim", "Cuaca", "Atmosfer"],
+                answer: 2,
+                explanation: "Cuaca adalah kondisi udara (cerah, berawan, hujan, berangin) di wilayah sempit dalam waktu singkat."
+            },
+            {
+                id: 85, session: 3, topic: "Cuaca & Iklim",
+                question: "Indonesia terletak di garis khatulistiwa sehingga memiliki iklim tropis dengan dua musim utama setiap tahunnya, yaitu musim ....",
+                options: ["Semi dan gugur", "Dingin dan panas", "Hujan dan kemarau", "Salju dan kemarau"],
+                answer: 2,
+                explanation: "Wilayah beriklim tropis seperti Indonesia mendapatkan sinar matahari sepanjang tahun dan mengalami musim hujan serta musim kemarau."
+            },
+            {
+                id: 86, session: 3, topic: "Struktur Lapisan Bumi",
+                question: "Lapisan terluar bumi yang tipis, padat, terdiri atas batuan serta tanah, dan menjadi tempat tinggal seluruh makhluk hidup disebut ....",
+                options: ["Inti dalam bumi", "Inti luar bumi", "Mantel bumi (selimut bumi)", "Kerak bumi (litosfer)"],
+                answer: 3,
+                explanation: "Kerak bumi adalah lapisan terluar bumi yang padat dan terbagi menjadi kerak benua (daratan) serta kerak samudra (dasar laut)."
+            },
+            {
+                id: 87, session: 3, topic: "Struktur Lapisan Bumi",
+                question: "Lapisan bumi yang terletak di bawah kerak bumi, memiliki ketebalan paling besar, dan berisi batuan panas kental (magma) disebut ....",
+                options: ["Kerak bumi", "Mantel bumi (selimut bumi)", "Inti luar", "Atmosfer"],
+                answer: 1,
+                explanation: "Mantel bumi merupakan lapisan terbesar penyusun volume bumi yang bersuhu sangat panas dan mengandung magma."
+            },
+            {
+                id: 88, session: 3, topic: "Struktur Lapisan Bumi",
+                question: "Bagian paling tengah (pusat) dari struktur lapisan bumi yang bersuhu sangat panas dan tersusun atas logam besi dan nikel adalah ....",
+                options: ["Kerak benua", "Mantel atas", "Inti bumi (core)", "Troposfer"],
+                answer: 2,
+                explanation: "Inti bumi terbagi menjadi inti luar (cair) dan inti dalam (padat) yang kaya akan kandungan besi dan nikel."
+            },
+            {
+                id: 89, session: 3, topic: "Permukaan Bumi (Daratan)",
+                question: "Wilayah daratan luas yang memiliki ketinggian lebih dari 600 meter di atas permukaan laut dan berudara sejuk (contohnya Dieng dan Puncak) disebut ....",
+                options: ["Dataran rendah", "Dataran tinggi (plato)", "Lembah", "Pantai"],
+                answer: 1,
+                explanation: "Dataran tinggi adalah wilayah datar yang terletak pada ketinggian di atas 600 mdpl, cocok untuk perkebunan teh dan sayuran."
+            },
+            {
+                id: 90, session: 3, topic: "Permukaan Bumi (Daratan)",
+                question: "Wilayah daratan yang memiliki ketinggian 0 hingga 200 meter di atas permukaan laut dan banyak dimanfaatkan untuk permukiman, industri, serta sawah adalah ....",
+                options: ["Pegunungan", "Dataran rendah", "Ngarai", "Bukit kapur"],
+                answer: 1,
+                explanation: "Dataran rendah memiliki permukaan relatif datar dengan ketinggian 0–200 mdpl sehingga memudahkan pembangunan jalan dan permukiman."
+            },
+            {
+                id: 91, session: 3, topic: "Permukaan Bumi (Daratan)",
+                question: "Rangkaian atau gugusan beberapa gunung yang saling menyambung menjadi satu kesatuan yang memanjang disebut ....",
+                options: ["Bukit", "Lembah", "Pegunungan", "Tanjung"],
+                answer: 2,
+                explanation: "Pegunungan adalah kumpulan atau barisan gunung yang bersambungan, seperti Pegunungan Bukit Barisan di Sumatra."
+            },
+            {
+                id: 92, session: 3, topic: "Permukaan Bumi (Daratan)",
+                question: "Daratan yang menjorok ke arah laut disebut tanjung (semenanjung), sedangkan bagian laut yang menjorok masuk ke arah daratan disebut ....",
+                options: ["Selat", "Teluk", "Palung", "Delta"],
+                answer: 1,
+                explanation: "Teluk adalah laut yang menjorok ke daratan (contoh: Teluk Jakarta), sedangkan selat adalah laut sempit di antara dua pulau."
+            },
+            {
+                id: 93, session: 3, topic: "Permukaan Bumi (Perairan)",
+                question: "Perairan laut yang sempit yang terletak di antara dua buah pulau (misalnya antara Pulau Jawa dan Pulau Sumatra) disebut ....",
+                options: ["Teluk", "Selat", "Samudra", "Danau"],
+                answer: 1,
+                explanation: "Selat adalah perairan sempit yang memisahkan dua pulau, seperti Selat Sunda antara Jawa dan Sumatra."
+            },
+            {
+                id: 94, session: 3, topic: "Permukaan Bumi (Perairan)",
+                question: "Cekungan luas di daratan yang terisi oleh air tawar atau air asin dalam jumlah besar (contohnya Danau Toba) disebut ....",
+                options: ["Sungai", "Rawa", "Danau", "Selat"],
+                answer: 2,
+                explanation: "Danau adalah genangan air yang sangat luas yang dikelilingi oleh daratan."
+            },
+            {
+                id: 95, session: 3, topic: "Permukaan Bumi (Perairan)",
+                question: "Endapan tanah subur berbentuk segitiga yang terbentuk di muara sungai tempat pertemuan aliran sungai dengan laut disebut ....",
+                options: ["Hulu sungai", "Delta", "Palung laut", "Tanjung"],
+                answer: 1,
+                explanation: "Delta terbentuk dari pengendapan lumpur dan pasir yang dibawa aliran sungai saat bermuara ke laut."
+            },
+            {
+                id: 96, session: 3, topic: "Siklus Air",
+                question: "Perputaran air secara terus-menerus dari bumi ke atmosfer dan kembali lagi ke bumi disebut siklus air. Tahap penguapan air laut dan sungai akibat panas matahari disebut ....",
+                options: ["Kondensasi", "Evaporasi", "Presipitasi", "Infiltrasi"],
+                answer: 1,
+                explanation: "Evaporasi adalah proses penguapan air dari permukaan bumi (laut, danau, sungai) menjadi uap air karena panas matahari."
+            },
+            {
+                id: 97, session: 3, topic: "Siklus Air",
+                question: "Pada siklus air, uap air yang naik ke atmosfer yang dingin akan berubah menjadi titik-titik air membentuk awan. Proses ini disebut ....",
+                options: ["Evaporasi", "Transpirasi", "Kondensasi (pengembunan)", "Infiltrasi"],
+                answer: 2,
+                explanation: "Kondensasi adalah perubahan wujud uap air menjadi titik-titik air kecil di udara dingin yang berkumpul membentuk awan."
+            },
+            {
+                id: 98, session: 3, topic: "Siklus Air",
+                question: "Ketika awan sudah terlalu berat menampung titik-titik air, titik air tersebut jatuh ke permukaan bumi sebagai hujan. Tahap ini disebut ....",
+                options: ["Presipitasi", "Evaporasi", "Kondensasi", "Transpirasi"],
+                answer: 0,
+                explanation: "Presipitasi adalah proses jatuhnya air dari atmosfer ke permukaan bumi dalam bentuk hujan, salju, atau hujan es."
+            },
+            {
+                id: 99, session: 3, topic: "Siklus Air",
+                question: "Air hujan yang jatuh ke tanah sebagian akan meresap ke dalam pori-pori tanah melalui akar tumbuhan menjadi air tanah. Proses penyerapan ini disebut ....",
+                options: ["Evaporasi", "Kondensasi", "Infiltrasi", "Presipitasi"],
+                answer: 2,
+                explanation: "Infiltrasi adalah proses meresapnya air hujan ke dalam tanah yang membantu menjaga cadangan air bersih."
+            },
+            {
+                id: 100, session: 3, topic: "Perubahan Permukaan Bumi",
+                question: "Perubahan bentuk permukaan bumi yang terjadi secara alami akibat pengikisan tanah oleh aliran air hujan atau gelombang laut secara terus-menerus disebut ....",
+                options: ["Erosi dan abrasi", "Reboisasi", "Terasering", "Evaporasi"],
+                answer: 0,
+                explanation: "Erosi adalah pengikisan tanah oleh air/angin, sedangkan abrasi adalah pengikisan pantai oleh gelombang air laut."
+            }
+        ];
+
+        // Metadata untuk setiap sesi
+        const SESSION_INFO = [
+            { title: "Sesi 1: Cahaya & Alat Optik", short: "Sesi 1 (Cahaya)", color: "amber" },
+            { title: "Sesi 2: Ekosistem & Simbiosis", short: "Sesi 2 (Ekosistem)", color: "emerald" },
+            { title: "Sesi 3: Rantai & Jaring Makanan", short: "Sesi 3 (Rantai Makanan)", color: "lime" },
+            { title: "Sesi 4: Atmosfer & Permukaan Bumi", short: "Sesi 4 (Atmosfer & Bumi)", color: "sky" }
+        ];
+
+        // State Aplikasi
+        let state = {
+            studentName: "",
+            currentSessionIndex: 0, // 0-3 untuk sesi reguler, 99 untuk sesi acak
+            activeQuestions: [],
+            currentIndex: 0,
+            userAnswers: [], // array berisi index pilihan (0-3) atau null
+            isReviewMode: false,
+            soundEnabled: true
+        };
+
+        // Audio Context (Web Audio API untuk efek suara tanpa file eksternal)
+        let audioCtx = null;
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'finish') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
+                    osc.frequency.setValueAtTime(783.99, now + 0.2);
+                    osc.frequency.setValueAtTime(1046.50, now + 0.3);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                    osc.start(now);
+                    osc.stop(now + 0.55);
+                }
+            } catch (e) {
+                // Abaikan jika browser memblokir audio
+            }
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = state.soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-slate-400';
+            if (state.soundEnabled) playSound('click');
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            const savedName = localStorage.getItem('ipas5_student_name');
+            if (savedName) {
+                state.studentName = savedName;
+                document.getElementById('input-student-name').value = savedName;
+                updateHeaderName();
+            }
+            loadSavedScores();
+        };
+
+        function saveStudentName() {
+            const input = document.getElementById('input-student-name').value.trim();
+            state.studentName = input || "Siswa Hebat";
+            localStorage.setItem('ipas5_student_name', state.studentName);
+            updateHeaderName();
+            playSound('click');
+
+            const feedback = document.getElementById('name-feedback');
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 3000);
+        }
+
+        function updateHeaderName() {
+            const badge = document.getElementById('header-student-badge');
+            const nameSpan = document.getElementById('header-student-name');
+            if (state.studentName) {
+                nameSpan.textContent = state.studentName;
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+            }
+        }
+
+        function loadSavedScores() {
+            for (let i = 0; i < 4; i++) {
+                const best = localStorage.getItem(`ipas5_best_score_${i}`);
+                const badge = document.getElementById(`badge-score-${i}`);
+                if (best !== null && badge) {
+                    badge.innerHTML = `<i class="fa-solid fa-star text-amber-500 mr-1"></i>Skor Terbaik: ${best}`;
+                    badge.className = "text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg";
+                }
+            }
+        }
+
+        // Navigasi View
+        function switchView(viewId) {
+            ['view-home', 'view-quiz', 'view-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mulai Sesi Reguler (0, 1, 2, 3)
+        function startSession(sessionIdx) {
+            const inputVal = document.getElementById('input-student-name').value.trim();
+            if (inputVal) {
+                state.studentName = inputVal;
+                localStorage.setItem('ipas5_student_name', state.studentName);
+            } else if (!state.studentName) {
+                state.studentName = "Siswa Hebat";
+            }
+            updateHeaderName();
+
+            state.currentSessionIndex = sessionIdx;
+            state.activeQuestions = QUESTION_BANK.filter(q => q.session === sessionIdx);
+            state.currentIndex = 0;
+            state.userAnswers = new Array(state.activeQuestions.length).fill(null);
+            state.isReviewMode = false;
+
+            document.getElementById('quiz-session-title').textContent = SESSION_INFO[sessionIdx].title;
+            playSound('click');
+            buildNavGrid();
+            renderQuestion();
+            switchView('view-quiz');
+        }
+
+        // Mulai Sesi Acak 25 Soal dari 100 Soal
+        function startRandomSession() {
+            const inputVal = document.getElementById('input-student-name').value.trim();
+            if (inputVal) {
+                state.studentName = inputVal;
+                localStorage.setItem('ipas5_student_name', state.studentName);
+            } else if (!state.studentName) {
+                state.studentName = "Siswa Hebat";
+            }
+            updateHeaderName();
+
+            state.currentSessionIndex = 99;
+            // Acak 100 soal lalu ambil 25 soal
+            const shuffled = [...QUESTION_BANK].sort(() => Math.random() - 0.5);
+            state.activeQuestions = shuffled.slice(0, 25);
+            state.currentIndex = 0;
+            state.userAnswers = new Array(25).fill(null);
+            state.isReviewMode = false;
+
+            document.getElementById('quiz-session-title').textContent = "Simulasi Acak (25 Soal Campuran)";
+            playSound('click');
+            buildNavGrid();
+            renderQuestion();
+            switchView('view-quiz');
+        }
+
+        // Bangun Grid Nomor Soal 1-25
+        function buildNavGrid() {
+            const grid = document.getElementById('question-nav-grid');
+            grid.innerHTML = '';
+            state.activeQuestions.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `nav-num-${idx}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => jumpToQuestion(idx);
+                btn.className = "h-10 rounded-xl font-display font-bold text-sm border-2 transition flex items-center justify-center";
+                grid.appendChild(btn);
+            });
+            updateNavGridStyles();
+        }
+
+        function updateNavGridStyles() {
+            state.activeQuestions.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-num-${idx}`);
+                if (!btn) return;
+                const ans = state.userAnswers[idx];
+                const isCurrent = idx === state.currentIndex;
+
+                let baseClass = "h-10 rounded-xl font-display font-bold text-sm border-2 transition flex items-center justify-center ";
+                if (ans === null) {
+                    baseClass += isCurrent
+                        ? "bg-sky-100 border-sky-600 text-sky-900 ring-2 ring-sky-300"
+                        : "bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200";
+                } else if (ans === q.answer) {
+                    baseClass += isCurrent
+                        ? "bg-emerald-500 border-emerald-700 text-white ring-2 ring-emerald-300"
+                        : "bg-emerald-500 border-emerald-500 text-white";
+                } else {
+                    baseClass += isCurrent
+                        ? "bg-rose-500 border-rose-700 text-white ring-2 ring-rose-300"
+                        : "bg-rose-500 border-rose-500 text-white";
+                }
+                btn.className = baseClass;
+            });
+        }
+
+        // Render Soal Saat Ini
+        function renderQuestion() {
+            const idx = state.currentIndex;
+            const total = state.activeQuestions.length;
+            const q = state.activeQuestions[idx];
+            const selectedAnswer = state.userAnswers[idx];
+            const isAnswered = selectedAnswer !== null;
+
+            // Update Header & Progress
+            document.getElementById('q-badge-number').textContent = `Soal No. ${idx + 1}`;
+            document.getElementById('q-badge-topic').textContent = q.topic;
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('current-q-num').textContent = idx + 1;
+
+            const answeredCount = state.userAnswers.filter(a => a !== null).length;
+            const correctCount = state.userAnswers.filter((a, i) => a !== null && a === state.activeQuestions[i].answer).length;
+            document.getElementById('answered-count').textContent = answeredCount;
+            document.getElementById('live-correct-count').textContent = correctCount;
+            document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+
+            // Render Pilihan A, B, C, D
+            const letters = ['A', 'B', 'C', 'D'];
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.disabled = isAnswered; // Kunci jawaban setelah memilih agar instant feedback jelas
+                btn.onclick = () => selectAnswer(optIdx);
+
+                let btnStyle = "option-btn w-full text-left p-4 rounded-2xl border-2 font-semibold flex items-center gap-3.5 ";
+                let badgeStyle = "w-9 h-9 rounded-xl font-display font-bold flex items-center justify-center shrink-0 text-sm ";
+                let statusIcon = "";
+
+                if (!isAnswered) {
+                    btnStyle += "bg-slate-50 hover:bg-sky-50 border-slate-200 hover:border-sky-400 text-slate-800 cursor-pointer";
+                    badgeStyle += "bg-white border border-slate-300 text-sky-700";
+                } else {
+                    if (optIdx === q.answer) {
+                        // Jawaban yang benar selalu disorot hijau
+                        btnStyle += "bg-emerald-50 border-emerald-500 text-emerald-950 font-bold shadow-sm";
+                        badgeStyle += "bg-emerald-500 text-white";
+                        statusIcon = '<i class="fa-solid fa-circle-check text-emerald-600 text-xl ml-auto"></i>';
+                    } else if (optIdx === selectedAnswer && selectedAnswer !== q.answer) {
+                        // Jawaban salah yang dipilih siswa disorot merah
+                        btnStyle += "bg-rose-50 border-rose-500 text-rose-950 font-bold";
+                        badgeStyle += "bg-rose-500 text-white";
+                        statusIcon = '<i class="fa-solid fa-circle-xmark text-rose-600 text-xl ml-auto"></i>';
+                    } else {
+                        // Opsi lainnya meredup
+                        btnStyle += "bg-slate-50/60 border-slate-200 text-slate-400 opacity-75";
+                        badgeStyle += "bg-slate-200 text-slate-500";
+                    }
+                }
+
+                btn.className = btnStyle;
+                btn.innerHTML = `
+                    <span class="${badgeStyle}">${letters[optIdx]}</span>
+                    <span class="text-sm sm:text-base leading-snug">${optText}</span>
+                    ${statusIcon}
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Tampilkan Instant Feedback jika sudah dijawab
+            const feedbackBox = document.getElementById('feedback-box');
+            if (isAnswered) {
+                const isCorrect = selectedAnswer === q.answer;
+                feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+
+                const fIcon = document.getElementById('feedback-icon');
+                const fTitle = document.getElementById('feedback-title');
+                const fExp = document.getElementById('feedback-explanation');
+
+                if (isCorrect) {
+                    feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300');
+                    fIcon.className = "w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center text-white text-lg shrink-0 mt-0.5";
+                    fIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    fTitle.className = "font-display font-bold text-base sm:text-lg mb-1 text-emerald-800";
+                    fTitle.textContent = "Hebat! Jawabanmu Benar!";
+                } else {
+                    feedbackBox.classList.add('bg-rose-50', 'border-rose-300');
+                    fIcon.className = "w-9 h-9 rounded-xl bg-rose-500 flex items-center justify-center text-white text-lg shrink-0 mt-0.5";
+                    fIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    fTitle.className = "font-display font-bold text-base sm:text-lg mb-1 text-rose-800";
+                    fTitle.textContent = `Kurang Tepat! Jawaban yang benar adalah ${letters[q.answer]}.`;
+                }
+                fExp.textContent = q.explanation;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Atur Tombol Back & Next
+            const btnPrev = document.getElementById('btn-prev');
+            btnPrev.disabled = idx === 0;
+
+            const btnNextText = document.getElementById('btn-next-text');
+            const btnNextIcon = document.getElementById('btn-next-icon');
+            const btnNext = document.getElementById('btn-next');
+
+            if (idx === total - 1) {
+                btnNextText.textContent = "Selesai & Lihat Nilai";
+                btnNextIcon.className = "fa-solid fa-trophy";
+                btnNext.className = "px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold flex items-center gap-2 shadow-md transition";
+            } else {
+                btnNextText.textContent = "Selanjutnya";
+                btnNextIcon.className = "fa-solid fa-arrow-right";
+                btnNext.className = "px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-display font-bold flex items-center gap-2 shadow-md transition";
+            }
+
+            updateNavGridStyles();
+        }
+
+        // Pilih Jawaban (Instant Feedback)
+        function selectAnswer(optIdx) {
+            if (state.userAnswers[state.currentIndex] !== null) return;
+            state.userAnswers[state.currentIndex] = optIdx;
+
+            const isCorrect = optIdx === state.activeQuestions[state.currentIndex].answer;
+            playSound(isCorrect ? 'correct' : 'wrong');
+
+            renderQuestion();
+        }
+
+        // Navigasi Back, Next, & Lompat Nomor
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                playSound('click');
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < state.activeQuestions.length - 1) {
+                state.currentIndex++;
+                playSound('click');
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            state.currentIndex = idx;
+            playSound('click');
+            renderQuestion();
+        }
+
+        // Selesaikan Kuis & Hitung Nilai
+        function finishQuiz() {
+            const unanswered = state.userAnswers.filter(a => a === null).length;
+            if (unanswered > 0 && !state.isReviewMode) {
+                showModal(
+                    "Masih Ada Soal Kosong",
+                    `Kamu masih memiliki ${unanswered} soal yang belum dijawab. Yakin ingin mengakhiri latihan dan melihat nilai sekarang?`,
+                    () => {
+                        closeModal();
+                        calculateAndShowResult();
+                    }
+                );
+            } else {
+                calculateAndShowResult();
+            }
+        }
+
+        function calculateAndShowResult() {
+            const total = state.activeQuestions.length;
+            let correct = 0;
+            let wrong = 0;
+            let empty = 0;
+
+            state.userAnswers.forEach((ans, i) => {
+                if (ans === null) empty++;
+                else if (ans === state.activeQuestions[i].answer) correct++;
+                else wrong++;
+            });
+
+            const score = Math.round((correct / total) * 100);
+
+            // Simpan skor terbaik ke localStorage
+            if (state.currentSessionIndex >= 0 && state.currentSessionIndex <= 3) {
+                const key = `ipas5_best_score_${state.currentSessionIndex}`;
+                const prevBest = parseInt(localStorage.getItem(key) || "0", 10);
+                if (score > prevBest) {
+                    localStorage.setItem(key, score);
+                }
+                loadSavedScores();
+            }
+
+            // Tampilkan data ke halaman hasil
+            const sessionLabel = state.currentSessionIndex === 99
+                ? "Simulasi Acak (25 Soal)"
+                : SESSION_INFO[state.currentSessionIndex].title;
+
+            document.getElementById('result-student-info').textContent = `${state.studentName} • ${sessionLabel}`;
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+            document.getElementById('stat-empty').textContent = empty;
+
+            // Predikat & Bintang
+            const starsEl = document.getElementById('result-stars');
+            const predEl = document.getElementById('result-predicate');
+
+            if (score >= 85) {
+                starsEl.innerHTML = '<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>';
+                predEl.textContent = "Luar Biasa! Predikat: SANGAT BAIK (A). Kamu siap menghadapi ujian IPAS!";
+            } else if (score >= 70) {
+                starsEl.innerHTML = '<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>';
+                predEl.textContent = "Bagus Sekali! Predikat: BAIK (B). Sedikit lagi menuju nilai sempurna!";
+            } else {
+                starsEl.innerHTML = '<i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>';
+                predEl.textContent = "Tetap Semangat! Yuk baca kembali pembahasan dan ulangi sesinya agar makin paham.";
+            }
+
+            playSound('finish');
+            switchView('view-result');
+        }
+
+        // Fitur Share Hasil ke WhatsApp
+        function shareToWhatsApp() {
+            const total = state.activeQuestions.length;
+            const correct = state.userAnswers.filter((a, i) => a !== null && a === state.activeQuestions[i].answer).length;
+            const wrong = state.userAnswers.filter((a, i) => a !== null && a !== state.activeQuestions[i].answer).length;
+            const score = Math.round((correct / total) * 100);
+
+            const sessionTitle = state.currentSessionIndex === 99
+                ? "Simulasi Acak (25 Soal Campuran)"
+                : SESSION_INFO[state.currentSessionIndex].title;
+
+            let predikat = "Perlu Latihan Lagi 💪";
+            if (score >= 85) predikat = "Sangat Baik (Bintang 3) ⭐⭐⭐";
+            else if (score >= 70) predikat = "Baik (Bintang 2) ⭐⭐";
+
+            const today = new Date().toLocaleDateString('id-ID', {
+                day: 'numeric', month: 'long', year: 'numeric'
+            });
+
+            const message =
+`*LAPORAN HASIL LATIHAN IPAS KELAS 5 SD*
+_Kurikulum Merdeka T.A. 2026/2027_
+
+👤 *Nama Siswa:* ${state.studentName}
+📚 *Materi Sesi:* ${sessionTitle}
+📅 *Tanggal:* ${today}
+
+🏆 *SKOR AKHIR: ${score} / 100*
+✅ Jawaban Benar: ${correct} dari ${total} soal
+❌ Jawaban Salah: ${wrong} soal
+🏅 *Predikat:* ${predikat}
+
+_Ayo semangat belajar IPAS (Cahaya, Ekosistem, Rantai Makanan, Atmosfer & Permukaan Bumi)!_`;
+
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // Cek Pembahasan Kembali
+        function reviewQuiz() {
+            state.isReviewMode = true;
+            state.currentIndex = 0;
+            renderQuestion();
+            switchView('view-quiz');
+        }
+
+        // Ulangi Sesi Saat Ini
+        function retrySession() {
+            if (state.currentSessionIndex === 99) {
+                startRandomSession();
+            } else {
+                startSession(state.currentSessionIndex);
+            }
+        }
+
+        // Kembali ke Menu Utama dengan Konfirmasi jika sedang mengerjakan
+        function confirmGoHome() {
+            const isQuizVisible = !document.getElementById('view-quiz').classList.contains('hidden');
+            const hasAnswered = state.userAnswers.some(a => a !== null);
+
+            if (isQuizVisible && hasAnswered && !state.isReviewMode) {
+                showModal(
+                    "Kembali ke Menu Utama?",
+                    "Progres pengerjaan sesi ini akan tereset jika kamu kembali ke menu utama.",
+                    () => {
+                        closeModal();
+                        goHome();
+                    }
+                );
+            } else {
+                goHome();
+            }
+        }
+
+        function goHome() {
+            playSound('click');
+            switchView('view-home');
+        }
+
+        // Modal Helper
+        function showModal(title, message, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            confirmBtn.onclick = onConfirm;
+
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
 </body>
 </html>
+```
